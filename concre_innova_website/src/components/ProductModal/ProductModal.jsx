@@ -8,12 +8,14 @@ function ProductModal({ product, mode, onClose, onAddToCart, onRemoveFromCart })
   if (!product) return null;
 
   const isCart = mode === "cart";
-  const images = product.images || [product.img];
+  const images = Array.isArray(product.images)
+    ? product.images.filter(Boolean)
+    : [product.img].filter(Boolean);
   const productName = product.nombre || product.name || "Producto";
 
   const stock = Number(product.stock);
   const hasNumericStock = !Number.isNaN(stock);
-  const availabilityText = product.availability || "Sin disponibilidad";
+  const availabilityText = product.availability || "";
   const normalizedAvailabilityText = String(availabilityText).trim().toLowerCase();
 
   let availabilityClass = "availability-out";
@@ -33,30 +35,38 @@ function ProductModal({ product, mode, onClose, onAddToCart, onRemoveFromCart })
           x
         </button>
 
-        <div className="modal-image-wrap">
-          <img
-            src={images[currentImg]}
-            alt={productName}
-            className="main-img"
-          />
-        </div>
-
-        <div className="img-gallery">
-          {images.map((img, index) => (
+        {images.length > 0 && (
+          <div className="modal-image-wrap">
             <img
-              key={index}
-              src={img}
-              alt={`${productName} vista ${index + 1}`}
-              className={currentImg === index ? "active" : ""}
-              onClick={() => setCurrentImg(index)}
+              src={images[currentImg]}
+              alt={productName}
+              className="main-img"
             />
-          ))}
-        </div>
+          </div>
+        )}
+
+        {images.length > 1 && (
+          <div className="img-gallery">
+            {images.map((img, index) => (
+              <img
+                key={index}
+                src={img}
+                alt={`${productName} vista ${index + 1}`}
+                className={currentImg === index ? "active" : ""}
+                onClick={() => setCurrentImg(index)}
+              />
+            ))}
+          </div>
+        )}
 
         <span className="product-category">Interior | Decoracion</span>
         <h2>{productName}</h2>
         <p>{product.description || "Maseta color negro"}</p>
-        <p className={`product-availability ${availabilityClass}`}>{availabilityText}</p>
+        {availabilityText && (
+          <p className={`product-availability ${availabilityClass}`}>
+            {availabilityText}
+          </p>
+        )}
 
         <h3>{formatCatalogPrice(product.price)}</h3>
 

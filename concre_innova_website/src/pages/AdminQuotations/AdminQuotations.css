@@ -466,6 +466,95 @@
   gap: 8px;
 }
 
+/* The quotation workspace follows the active application theme. */
+.admin-quotations-list,
+.admin-quotation-detail {
+  background: var(--paper);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.admin-quotations-list-header h2,
+.admin-quotation-detail-header h2,
+.admin-quotation-products h3,
+.admin-quotation-item-top h3,
+.admin-quotation-info strong,
+.admin-quotation-history h3,
+.admin-quotation-response label {
+  color: var(--ink);
+}
+
+.admin-quotation-filters input,
+.admin-quotation-filters select,
+.admin-quotation-offer-row select,
+.admin-quotation-offer-row input,
+.admin-quotation-response textarea {
+  background: var(--paper);
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.admin-quotation-filters select option,
+.admin-quotation-offer-row select option {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.admin-quotation-filters button,
+.admin-quotation-section-heading button,
+.admin-quotation-pagination button,
+.admin-quotation-offer-row button {
+  background: var(--surface-muted-soft);
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.admin-quotation-item,
+.admin-quotation-info,
+.admin-quotation-history li {
+  background: var(--surface-muted-soft);
+  border-color: var(--line);
+}
+
+.admin-quotation-summary,
+.admin-quotation-pagination,
+.admin-quotation-offer-total,
+.admin-quotation-state,
+.admin-quotation-attachments {
+  color: var(--muted);
+}
+
+.admin-quotation-requested,
+.admin-quotation-amount {
+  color: var(--clay);
+}
+
+.admin-quotation-response textarea::placeholder {
+  color: var(--soft);
+}
+
+.quotation-status.pendiente {
+  background: var(--surface-accent);
+  color: var(--warning);
+}
+
+.quotation-status.respondida {
+  background: var(--sage-100);
+  color: var(--success);
+}
+
+.quotation-status.aceptada,
+.quotation-status.aprobada {
+  background: var(--surface-muted);
+  color: var(--laurel);
+}
+
+.quotation-status.rechazada,
+.quotation-status.cerrada {
+  background: rgba(155, 47, 34, 0.12);
+  color: var(--danger);
+}
+
 .admin-quotation-actions button:disabled {
   cursor: not-allowed;
   opacity: 0.5;

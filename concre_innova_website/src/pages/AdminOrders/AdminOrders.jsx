@@ -1,5 +1,5 @@
 import "./AdminOrders.css";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import AdminLayout from "../../components/AdminLayout/AdminLayout";
 import PaginationControls from "../../components/PaginationControls/PaginationControls";
@@ -56,11 +56,7 @@ function AdminOrders() {
   const [editEstado, setEditEstado] = useState("");
   const [saving, setSaving] = useState(false);
 
-  useEffect(() => {
-    loadOrders(orderPage);
-  }, [orderPage, busqueda, estadoSeleccionado]);
-
-  const loadOrders = async (page = orderPage) => {
+  const loadOrders = useCallback(async (page = orderPage) => {
     setLoading(true);
     setError("");
 
@@ -86,7 +82,11 @@ function AdminOrders() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [busqueda, estadoSeleccionado, orderPage]);
+
+  useEffect(() => {
+    loadOrders(orderPage);
+  }, [loadOrders, orderPage]);
 
   const openViewModal = async (order) => {
     setShowViewModal(true);
@@ -355,11 +355,6 @@ function AdminOrders() {
                 </div>
               )}
 
-              <div className="admin-modal-actions">
-                <button type="button" className="order-action-btn secondary" onClick={closeViewModal}>
-                  Cerrar
-                </button>
-              </div>
             </div>
           </div>
         )}

@@ -437,40 +437,45 @@ function AdminInventory() {
             inmediato en el catálogo.
           </p>
 
-          <label>
-            Cantidad disponible
-            <input
-              type="number"
-              min="0"
-              step="1"
-              value={adjustForm.cantidadDisponible}
-              onChange={(event) =>
-                setAdjustForm((previo) => ({
-                  ...previo,
-                  cantidadDisponible: event.target.value,
-                }))
-              }
-              required
-            />
-          </label>
+          <div className="admin-inventory-form-fields">
+            <label>
+              Cantidad disponible
+              <input
+                type="number"
+                min="0"
+                step="1"
+                value={adjustForm.cantidadDisponible}
+                onChange={(event) =>
+                  setAdjustForm((previo) => ({
+                    ...previo,
+                    cantidadDisponible: event.target.value,
+                  }))
+                }
+                required
+              />
+            </label>
 
-          <label>
-            Cantidad mínima
-            <input
-              type="number"
-              min="0"
-              step="1"
-              value={adjustForm.cantidadMinima}
-              onChange={(event) =>
-                setAdjustForm((previo) => ({
-                  ...previo,
-                  cantidadMinima: event.target.value,
-                }))
-              }
-              required
-            />
-            <small>Por debajo de este valor el producto se marca como stock bajo.</small>
-          </label>
+            <label>
+              Cantidad mínima
+              <input
+                type="number"
+                min="0"
+                step="1"
+                value={adjustForm.cantidadMinima}
+                onChange={(event) =>
+                  setAdjustForm((previo) => ({
+                    ...previo,
+                    cantidadMinima: event.target.value,
+                  }))
+                }
+                required
+              />
+            </label>
+          </div>
+
+          <small className="admin-inventory-form-fields-hint">
+            Por debajo de este valor el producto se marca como stock bajo.
+          </small>
 
           <div className="admin-inventory-form-actions">
             <button

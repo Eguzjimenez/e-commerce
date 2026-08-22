@@ -26,7 +26,7 @@
 }
 
 .admin-invoice-card strong {
-  color: var(--forest-ink);
+  color: var(--ink);
   font-size: 1.5rem;
   line-height: 1.1;
 }
@@ -128,7 +128,28 @@
 .admin-invoices-table {
   width: 100%;
   border-collapse: collapse;
+  table-layout: fixed;
 }
+
+.admin-invoices-table th:nth-child(1),
+.admin-invoices-table td:nth-child(1) { width: 11%; }
+
+.admin-invoices-table th:nth-child(2),
+.admin-invoices-table td:nth-child(2) { width: 20%; }
+
+.admin-invoices-table th:nth-child(3),
+.admin-invoices-table td:nth-child(3),
+.admin-invoices-table th:nth-child(4),
+.admin-invoices-table td:nth-child(4) { width: 14%; }
+
+.admin-invoices-table th:nth-child(5),
+.admin-invoices-table td:nth-child(5) { width: 13%; }
+
+.admin-invoices-table th:nth-child(6),
+.admin-invoices-table td:nth-child(6) { width: 13%; text-align: center; }
+
+.admin-invoices-table th:nth-child(7),
+.admin-invoices-table td:nth-child(7) { width: 15%; text-align: center; }
 
 .admin-invoices-table th,
 .admin-invoices-table td {
@@ -136,6 +157,11 @@
   text-align: left;
   border-bottom: 1px solid var(--line);
   vertical-align: top;
+}
+
+.admin-invoices-table th {
+  color: var(--ink);
+  font-weight: 800;
 }
 
 .admin-content .admin-invoices-table td {
@@ -156,7 +182,7 @@
 }
 
 .admin-content .admin-invoices-table th.admin-invoices-numeric {
-  text-align: right;
+  text-align: center;
 }
 
 .admin-invoice-badge {
@@ -187,6 +213,48 @@
   cursor: pointer;
   font-size: 0.84rem;
   font-weight: 700;
+}
+
+:root[data-theme="oscuro"] .admin-invoice-card strong,
+:root[data-theme="oscuro"] .admin-invoice-row-foot strong,
+:root[data-theme="oscuro"] .admin-invoice-detail-head strong {
+  color: var(--ink);
+}
+
+:root[data-theme="oscuro"] .admin-invoice-action {
+  background: var(--surface-muted);
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+:root[data-theme="oscuro"] .admin-invoice-action:hover:not(:disabled) {
+  background: var(--clay);
+  border-color: var(--clay);
+  color: var(--soil-black);
+}
+
+:root[data-theme="oscuro"] .admin-invoice-action.secondary {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.admin-content .admin-invoices-table th,
+.admin-content .admin-invoices-table td {
+  border-color: var(--line);
+}
+
+.admin-content .admin-invoices-table th:nth-child(5),
+.admin-content .admin-invoices-table td:nth-child(5),
+.admin-content .admin-invoices-table th:nth-child(6),
+.admin-content .admin-invoices-table td:nth-child(6),
+.admin-content .admin-invoices-table th:nth-child(7),
+.admin-content .admin-invoices-table td:nth-child(7) {
+  text-align: center;
+}
+
+:root[data-theme="oscuro"] .admin-invoice-badge.is-review {
+  background: var(--surface-muted);
+  color: var(--laurel);
 }
 
 .admin-invoice-action:hover:not(:disabled) {
@@ -342,4 +410,40 @@
   .admin-invoice-detail-actions .admin-invoice-action {
     width: 100%;
   }
+}
+
+:root[data-theme="oscuro"] .app-modal .admin-invoice-detail-head strong,
+:root[data-theme="oscuro"] .app-modal .admin-invoice-specs dd,
+:root[data-theme="oscuro"] .app-modal .admin-invoice-lines li,
+:root[data-theme="oscuro"] .app-modal .admin-invoice-offer-total {
+  color: var(--ink);
+}
+
+:root[data-theme="oscuro"] .app-modal .admin-invoice-block h4 {
+  color: var(--clay);
+}
+
+:root[data-theme="oscuro"] .app-modal .admin-invoices-field > span,
+:root[data-theme="oscuro"] .app-modal .admin-invoices-sub {
+  color: var(--muted);
+}
+
+:root[data-theme="oscuro"] .app-modal .admin-invoices-field input,
+:root[data-theme="oscuro"] .app-modal .admin-invoices-field select,
+:root[data-theme="oscuro"] .app-modal .admin-invoices-field textarea {
+  background: var(--paper);
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+:root[data-theme="oscuro"] .app-modal .admin-invoice-action {
+  background: var(--surface-muted);
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+:root[data-theme="oscuro"] .app-modal .admin-invoice-action:hover:not(:disabled) {
+  background: var(--clay);
+  border-color: var(--clay);
+  color: var(--soil-black);
 }

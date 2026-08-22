@@ -1,5 +1,5 @@
 import "./AdminReports.css";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Swal from "sweetalert2";
 import AdminLayout from "../../components/AdminLayout/AdminLayout";
 import PaginationControls from "../../components/PaginationControls/PaginationControls";
@@ -63,7 +63,7 @@ function formatShortDate(value) {
 }
 
 function AdminReports() {
-  const initialRange = defaultRange();
+  const initialRange = useMemo(() => defaultRange(), []);
 
   const [fechaDesde, setFechaDesde] = useState(initialRange.desde);
   const [fechaHasta, setFechaHasta] = useState(initialRange.hasta);
@@ -85,21 +85,16 @@ function AdminReports() {
   const [error, setError] = useState("");
   const [comparando, setComparando] = useState(false);
 
-  useEffect(() => {
-    loadCategories();
-    loadReport(initialRange.desde, initialRange.hasta, "");
-  }, []);
-
-  const loadCategories = async () => {
+  const loadCategories = useCallback(async () => {
     try {
       const response = await getCatalogCategories();
       setCategorias(normalizeCatalogCategories(response));
     } catch {
       setCategorias([]);
     }
-  };
+  }, []);
 
-  const loadReport = async (desde, hasta, categoria) => {
+  const loadReport = useCallback(async (desde, hasta, categoria) => {
     setLoading(true);
     setError("");
 
@@ -121,7 +116,12 @@ function AdminReports() {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    loadCategories();
+    loadReport(initialRange.desde, initialRange.hasta, "");
+  }, [initialRange.desde, initialRange.hasta, loadCategories, loadReport]);
 
   const handleGenerate = (event) => {
     event.preventDefault();

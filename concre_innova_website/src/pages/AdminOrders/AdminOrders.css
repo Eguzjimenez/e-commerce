@@ -116,6 +116,10 @@
   cursor: not-allowed;
 }
 
+:root[data-theme="oscuro"] .order-action-btn {
+  border: 1px solid #ffffff;
+}
+
 .admin-modal-backdrop {
   position: fixed;
   inset: 0;
@@ -192,16 +196,80 @@
 }
 
 .admin-view-order {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
-  color: #22382b;
   margin-bottom: 14px;
 }
 
+.admin-view-order > p {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-muted-soft);
+  color: var(--ink);
+  line-height: 1.45;
+  text-align: justify;
+}
+
+.admin-view-order > p strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 .admin-view-order table {
-  color: #22382b;
+  grid-column: 1 / -1;
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100%;
+  color: var(--ink);
   margin-top: 8px;
+}
+
+.admin-view-order table th,
+.admin-view-order table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.admin-view-order table th {
+  background: var(--surface-muted-soft);
+  color: var(--ink);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+}
+
+.admin-view-order table th:nth-child(1),
+.admin-view-order table td:nth-child(1) {
+  width: 46%;
+  text-align: left;
+}
+
+.admin-view-order table th:nth-child(2),
+.admin-view-order table td:nth-child(2) {
+  width: 16%;
+  text-align: center;
+}
+
+.admin-view-order table th:nth-child(3),
+.admin-view-order table td:nth-child(3),
+.admin-view-order table th:nth-child(4),
+.admin-view-order table td:nth-child(4) {
+  width: 19%;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-view-order table tbody tr:last-child td {
+  border-bottom: 0;
 }
 
 @media (max-width: 900px) {
@@ -226,5 +294,9 @@
 
   .admin-orders-table {
     min-width: 850px;
+  }
+
+  .admin-view-order {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

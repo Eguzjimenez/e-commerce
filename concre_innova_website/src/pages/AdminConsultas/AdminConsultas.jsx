@@ -265,14 +265,6 @@ function AdminConsultas() {
               </label>
 
               <div className="consultas-form-acciones">
-                <button
-                  type="button"
-                  className="consultas-acción secundaria"
-                  onClick={cerrarRespuesta}
-                  disabled={enviando}
-                >
-                  Cancelar
-                </button>
                 <button type="submit" className="consultas-accion" disabled={enviando}>
                   {enviando ? "Enviando..." : "Enviar respuesta"}
                 </button>
