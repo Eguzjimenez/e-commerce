@@ -14,16 +14,45 @@
 }
 
 .catalog-collection-header {
-  padding: 26px 28px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 32px 34px;
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  min-height: 76px;
+  min-height: 152px;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 24px;
   margin-bottom: 28px;
+}
+
+.catalog-collection-header::before,
+.catalog-collection-header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.catalog-collection-header::before {
+  z-index: -2;
+  background: url("../../img/Catalogo_Banner_Header.jpg") center / cover no-repeat;
+  filter: blur(1px);
+  opacity: 1;
+  transform: scale(1.04);
+}
+
+.catalog-collection-header::after {
+  z-index: -1;
+  background: rgba(var(--paper-rgb), 0.35);
+}
+
+.catalog-collection-header > * {
+  position: relative;
+  z-index: 1;
 }
 
 .catalog-collection-kicker {

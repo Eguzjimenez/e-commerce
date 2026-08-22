@@ -8,6 +8,7 @@ import {
   PDFDownloadLink,
 } from "@react-pdf/renderer";
 import { desglosarImpuesto } from "../../services/pricingService";
+import "./ComprobantePedido.css";
 
 const styles = StyleSheet.create({
   page: {
@@ -398,7 +399,7 @@ function ComprobantePedido({ pedido }) {
   }
 
   return (
-    <div style={{ display: "flex", justifyContent: "center", marginTop: "4px" }}>
+    <div className="comprobante-download-wrapper">
       <PDFDownloadLink
         document={<DocumentoComprobante pedido={pedido} />}
         fileName={`Comprobante-Pedido-${pedido.idPedido}.pdf`}
@@ -408,21 +409,7 @@ function ComprobantePedido({ pedido }) {
           <button
             type="button"
             disabled={loading}
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: "8px",
-              padding: "11px 18px",
-              border: "none",
-              borderRadius: "8px",
-              backgroundColor: loading ? "#9AA7AD" : "#1F4E5F",
-              color: "#FFFFFF",
-              fontSize: "14px",
-              fontWeight: "600",
-              cursor: loading ? "not-allowed" : "pointer",
-              minWidth: "220px",
-            }}
+            className="comprobante-download-button"
           >
             <span>{loading ? "Generando PDF..." : "Descargar comprobante PDF"}</span>
           </button>

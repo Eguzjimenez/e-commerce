@@ -263,11 +263,11 @@ function AdminProducts() {
     setViewProduct(null);
   };
 
-  const closeAddModal = () => {
+  const closeAddModal = useCallback(() => {
     if (!saving) {
       setShowAddModal(false);
     }
-  };
+  }, [saving]);
 
   const handleNewProductChange = (event) => {
     const { name, value } = event.target;
@@ -845,12 +845,8 @@ function AdminProducts() {
         <Modal
           open={showViewModal && Boolean(viewProduct)}
           onClose={closeViewModal}
+          className="admin-view-modal"
           title="Detalle del producto"
-          footer={
-            <button type="button" className="admin-product-btn secondary" onClick={closeViewModal}>
-              Cerrar
-            </button>
-          }
         >
           {viewProduct && (
             <div className="admin-view-product">
@@ -863,16 +859,15 @@ function AdminProducts() {
 
               <div className="admin-view-product-info">
                 <p><strong>Nombre:</strong> {viewProduct.nombre || "-"}</p>
-                <p><strong>Descripción:</strong> {viewProduct.descripcion || "-"}</p>
                 <p><strong>Categoría:</strong> {viewProduct.category || "-"}</p>
                 <p><strong>Tipo:</strong> {viewProduct.typeName || "-"}</p>
                 <p><strong>Tamaño:</strong> {viewProduct.tamano || "-"}</p>
                 <p><strong>Material:</strong> {viewProduct.material || "-"}</p>
-                <p><strong>Caracteristicas:</strong> {viewProduct.caracteristicas || "-"}</p>
                 <p><strong>Precio:</strong> ${viewProduct.price.toFixed(2)}</p>
                 <p><strong>Cantidad disponible:</strong> {viewProduct.cantidadDisponible}</p>
                 <p><strong>Estado:</strong> {viewProduct.estado || "Activo"}</p>
-                <p><strong>Imagen:</strong> {viewProduct.imagen || "-"}</p>
+                <p><strong>Caracteristicas:</strong> {viewProduct.caracteristicas || "-"}</p>
+                <p><strong>Descripción:</strong> {viewProduct.descripcion || "-"}</p>
               </div>
             </div>
           )}
