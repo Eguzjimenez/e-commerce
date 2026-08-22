@@ -2,13 +2,16 @@
   width: min(1400px, calc(100% - 48px));
   max-width: none;
   box-sizing: border-box;
-  padding-block: 32px 56px;
+  padding-block: 40px 64px;
+  font-family: Arial, sans-serif;
 }
 
 .my-account-header h1 {
   margin: 8px 0;
   color: var(--ink);
-  font-size: clamp(2.2rem, 4vw, 3.3rem);
+  font-size: clamp(3.5rem, 4.6vw, 3.7rem);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
 }
 
 .my-account-title {
@@ -51,75 +54,233 @@
 }
 
 .my-account-layout {
-  margin-top: 18px;
+  margin-top: 24px;
+  display: flex;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.my-account-left-column {
+  width: 236px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.my-account-right-column {
+  flex: 1;
+  display: flex;
+}
+
+.my-account-profile-card {
+  background: var(--paper);
+  border: 0.5px solid var(--line);
+  border-radius: 12px;
+  padding: 18px 16px;
+  text-align: center;
+}
+
+.my-account-avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 999px;
+  background: #9c6b4a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  flex-shrink: 0;
+  margin: 0 auto;
+}
+
+.my-account-profile-meta {
+  display: grid;
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.my-account-profile-meta h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 28px;
+  font-weight: 500;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.my-account-profile-meta p,
+.my-account-profile-meta span {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-family: Arial, sans-serif;
+}
+
+.my-account-summary-card {
+  background: var(--paper);
+  border: 0.5px solid var(--line);
+  border-radius: 12px;
+  padding: 18px 16px;
+  display: grid;
+  gap: 8px;
+  text-decoration: none;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.my-account-summary-card:hover,
+.my-account-summary-card:focus-visible {
+  border-color: #cfc6b1;
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.my-account-summary-label {
+  color: var(--soft);
+  font-size: 15px;
+  letter-spacing: 0.03em;
+  font-family: Arial, sans-serif;
+  font-weight: 700;
+}
+
+.my-account-summary-value {
+  color: var(--ink);
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.my-account-summary-meta {
+  color: var(--muted);
+  font-size: 15px;
+  font-family: Arial, sans-serif;
 }
 
 .my-account-form {
   background: var(--paper);
-  border: 1px solid rgba(15, 27, 45, 0.08);
-  border-radius: 16px;
+  border: 0.5px solid var(--line);
+  border-radius: 12px;
   box-shadow: none;
-  padding: 32px;
+  padding: 24px 28px;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
 .my-account-form h2 {
-  margin: 0 0 18px;
+  margin: 10px 0 30px 8px;
+  margin-left: 8px;
   color: var(--ink);
-  font-size: 1.5rem;
+  font-size: 20px;
+  font-weight: 500;
+  font-family: Georgia, "Times New Roman", serif;
 }
 
 .my-account-form form {
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
   gap: 20px;
-  margin-top: 20px;
-  margin-bottom: 20px;
-  margin-left: 4px;
-  margin-right: 4px;
+  padding-inline: 12px;
 }
 
 .my-account-grid-3x2 {
   display: grid;
-  gap: 24px;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
 }
 
 .my-account-form label {
   display: grid;
-  gap: 7px;
-  color: #41564c;
-  font-size: 1.04rem;
-  font-weight: 800;
-  margin-block: 6px;
-  margin-inline: 12px;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 600;
+  font-family: Arial, sans-serif;
+  width: 100%;
+  min-width: 0;
+  margin-inline: 1px;
 }
 
 .my-account-form label span {
   color: var(--muted);
-  font-size: 1.09rem;
-  font-weight: 800;
-  letter-spacing: 0.01em;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
 
 .my-account-form input,
 .my-account-form textarea {
   background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 12px;
+  border: 0.5px solid var(--line-strong);
+  border-radius: 8px;
   color: var(--ink);
-  font: inherit;
-  margin-block: 4px;
-  min-height: 50px;
-  margin-inline: 4px;
-  padding: 12px 14px;
-  font-size: 1.08rem;
+  font-family: Arial, sans-serif;
+  min-height: 48px;
+  padding: 10px 14px;
+  font-size: 17px;
+  width: 100%;
+  box-sizing: border-box;
+  margin-inline: 2px;
 }
 
 .my-account-form input:focus,
 .my-account-form textarea:focus {
-  border-color: var(--forest-600);
-  box-shadow: 0 0 0 4px rgba(47, 111, 78, 0.12);
+  border-color: #9c927f;
+  box-shadow: 0 0 0 3px rgba(220, 213, 196, 0.45);
   outline: none;
+}
+
+.my-account-security {
+  margin: 22px 0 16px;
+  border-top: 0.5px solid var(--line);
+  padding-top: 16px;
+}
+
+.my-account-security-title {
+  margin: 0 0 14px 2px;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 500;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.my-account-security-context {
+  margin: 0 0 14px 2px;
+  color: var(--muted);
+  font-size: 12px;
+  font-family: Arial, sans-serif;
+}
+
+.my-account-security-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.my-account-security-grid input[type="password"] {
+  margin-bottom: 0;
+}
+
+.my-account-form-footer {
+  border-top: 0.5px solid var(--line);
+  padding-top: 18px;
+  padding-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.my-account-last-update {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-family: Arial, sans-serif;
 }
 
 .my-account-status,
@@ -128,21 +289,123 @@
 }
 
 .my-account-error {
-  color: #a62121;
+  color: var(--danger);
 }
 
-.my-account-form .btn {
-  min-height: 46px;
-  align-self: center;
-  justify-self: center;
-  min-width: 180px;
-  margin-top: 6px;
-  padding-inline: 20px;
+.my-account-submit {
+  border: 0;
+  background: #1f2a1c;
+  color: #ffffff;
+  border-radius: 8px;
+  min-height: 42px;
+  padding: 11px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: Arial, sans-serif;
+  cursor: pointer;
+  margin-top: 4px;
+  margin-right: 14px;
+  margin-bottom: 4px;
+}
+
+.my-account-submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.my-account-submit:hover:not(:disabled),
+.my-account-submit:focus-visible {
+  background: #151d13;
+  outline: none;
+}
+
+:root[data-theme="oscuro"] .my-account-avatar {
+  background: var(--clay);
+  color: var(--soil-black);
+}
+
+:root[data-theme="oscuro"] .my-account-summary-card:hover,
+:root[data-theme="oscuro"] .my-account-summary-card:focus-visible {
+  border-color: var(--line-strong);
+}
+
+:root[data-theme="oscuro"] .my-account-submit {
+  background: var(--clay);
+  color: var(--soil-black);
+}
+
+:root[data-theme="oscuro"] .my-account-submit:hover:not(:disabled),
+:root[data-theme="oscuro"] .my-account-submit:focus-visible {
+  background: var(--terracotta-dark);
 }
 
 @media (max-width: 680px) {
+  .my-account-layout {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .my-account-left-column,
+  .my-account-right-column {
+    width: 100%;
+  }
+
+  .my-account-left-column {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    gap: 12px;
+  }
+
+  .my-account-profile-card {
+    padding: 16px;
+  }
+
   .my-account-grid-3x2 {
     grid-template-columns: 1fr;
   }
 
+  .my-account-form-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .my-account-security-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .my-account-form form {
+    padding-inline: 0;
+  }
+
+}
+
+@media (min-width: 681px) and (max-width: 980px) {
+  .my-account-layout {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .my-account-left-column,
+  .my-account-right-column {
+    width: 100%;
+  }
+
+  .my-account-left-column {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .my-account-profile-card {
+    grid-column: 1 / -1;
+  }
+
+  .my-account-grid-3x2 {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .my-account-security-grid {
+    grid-template-columns: 1fr 1fr;
+  }
 }

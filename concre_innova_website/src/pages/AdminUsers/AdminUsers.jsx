@@ -17,7 +17,7 @@ import { getAuth } from "../../services/authService";
 import { getPasswordPolicyMessage } from "../../services/passwordPolicyService";
 import { DEFAULT_PAGINATION, normalizePaginatedResponse } from "../../services/paginationService";
 
-const ADMIN_USERS_PAGE_SIZE = 25;
+const ADMIN_USERS_PAGE_SIZE = 10;
 
 const roleNames = {
   1: "Administrador",

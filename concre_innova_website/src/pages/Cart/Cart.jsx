@@ -54,8 +54,15 @@ function Cart() {
   useEffect(() => {
     const syncCart = () => {
       const cartProducts = getCart().map((item) => {
-        const imageCandidates =
-          getProductImageCandidates(item.imagen) || [];
+        const imageCandidates = [item.imagen, item.imageName, item.img]
+          .filter(Boolean)
+          .flatMap((imageSource) => getProductImageCandidates(imageSource))
+          .filter((image, index, candidates) => {
+            return (
+              !/maceta-negra/i.test(image) &&
+              candidates.indexOf(image) === index
+            );
+          });
 
         return {
           id: item.idProducto,
@@ -66,9 +73,7 @@ function Cart() {
           price: Number(item.precio) || 0,
           precio: Number(item.precio) || 0,
           img: imageCandidates[0] || IMAGEN,
-          images: imageCandidates.length
-            ? [...imageCandidates, IMAGEN]
-            : [IMAGEN],
+          images: imageCandidates,
           description: item.descripcion,
           descripcion: item.descripcion,
           quantity: Number(item.cantidad) || 1,
@@ -359,23 +364,27 @@ function Cart() {
                   className="cart-product-preview"
                   onClick={() => setSelectedProduct(product)}
                 >
-                  <img src={product.img} alt={product.name} />
+                  <span className="cart-product-image-frame">
+                    <img src={product.img} alt={product.name} />
+                  </span>
 
                   <div className="cart-info">
                     <h3>{product.name}</h3>
                     {attributes.length > 0 && (
                       <p className="cart-attributes">
-                        {attributes.join(" | ")}
+                        {attributes.join(" · ")}
                       </p>
                     )}
-                    <p>Precio unitario: {formatCatalogPrice(unitPrice)}</p>
                   </div>
                 </button>
 
                 <div className="cart-purchase-controls">
-                  <strong className="cart-subtotal">
-                    {formatCatalogPrice(subtotal)}
-                  </strong>
+                  <div className="cart-price-hierarchy">
+                    <strong className="cart-subtotal">
+                      {formatCatalogPrice(subtotal)}
+                    </strong>
+                    <span>{formatCatalogPrice(unitPrice)} c/u</span>
+                  </div>
 
                   <div className="cart-quantity-control">
                     <button
@@ -450,7 +459,12 @@ function Cart() {
             <span>{formatCatalogPrice(desgloseCarrito.subtotal)}</span>
           </div>
 
-          <div className="summary-total">
+          <div className="summary-total summary-total--shipping">
+            <span>Envío</span>
+            <span>Gratis</span>
+          </div>
+
+          <div className="summary-total summary-total--tax">
             <span>IVA ({formatearPorcentajeImpuesto(desgloseCarrito.tasa)})</span>
             <span>{formatCatalogPrice(desgloseCarrito.impuesto)}</span>
           </div>
@@ -459,6 +473,8 @@ function Cart() {
             <span>Total a pagar</span>
             <strong>{formatCatalogPrice(desgloseCarrito.total)}</strong>
           </div>
+
+          <p className="summary-tax-note">Impuesto (IVA 13%) incluido</p>
 
           {products.length > 0 && stockSummary.message && (
             <p

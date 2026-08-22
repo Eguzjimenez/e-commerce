@@ -1,28 +1,172 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
+import { UserRound } from "lucide-react";
 import Swal from "sweetalert2";
-import { getUserId } from "../../services/authService";
+import { getAuth, getUserId } from "../../services/authService";
+import { getFavoriteCountAsync } from "../../services/favoriteService";
+import { getMyOrders } from "../../services/orderService";
+import { getMyQuotations } from "../../services/quotationService";
+import { PRIVATE_ROUTES, PUBLIC_ROUTES } from "../../routes/routes";
 import { getUserInfo, updateUserInfo } from "../../services/userService";
 import "./MyAccount.css";
+
+const ACCOUNT_AUDIT_STORAGE_KEY = "concre_innova_account_audit";
+
+function readAccountAudit() {
+  try {
+    const raw = localStorage.getItem(ACCOUNT_AUDIT_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function getLastProfileUpdateForUser(userId) {
+  const audit = readAccountAudit();
+  return audit?.[String(userId)]?.lastProfileUpdateAt || "";
+}
+
+function storeLastProfileUpdateForUser(userId, value) {
+  if (!Number.isInteger(userId) || userId <= 0) {
+    return;
+  }
+
+  const audit = readAccountAudit();
+  audit[String(userId)] = {
+    ...(audit[String(userId)] || {}),
+    lastProfileUpdateAt: value,
+  };
+  localStorage.setItem(ACCOUNT_AUDIT_STORAGE_KEY, JSON.stringify(audit));
+}
+
+function formatProfileDate(value) {
+  if (!value) {
+    return "Fecha de registro no disponible";
+  }
+
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) {
+    return "Fecha de registro no disponible";
+  }
+
+  return `Miembro desde ${date.toLocaleDateString("es-CR", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  })}`;
+}
+
+function formatLastUpdate(value) {
+  if (!value) {
+    return "Ultima actualizacion: sin registros";
+  }
+
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) {
+    return "Ultima actualizacion: sin registros";
+  }
+
+  return `Ultima actualizacion: ${date.toLocaleString("es-CR", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  })}`;
+}
+
+function formatLastLoginSummary(profile) {
+  const loginDate =
+    profile?.ultimoInicioSesion ||
+    profile?.fechaUltimoInicioSesion ||
+    profile?.lastLoginAt;
+  const loginLocation =
+    profile?.ubicacionUltimoInicioSesion ||
+    profile?.ultimaUbicacionInicioSesion ||
+    profile?.lastLoginLocation;
+
+  if (!loginDate && !loginLocation) {
+    return "Ultimo inicio de sesion: sin registro reciente";
+  }
+
+  const date = loginDate ? new Date(loginDate) : null;
+  const readableDate = date && !Number.isNaN(date.getTime())
+    ? date.toLocaleString("es-CR", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    })
+    : "fecha no disponible";
+
+  const readableLocation = String(loginLocation || "ubicacion no disponible");
+  return `Ultimo inicio de sesion: ${readableDate}, ${readableLocation}`;
+}
+
+function formatLastLoginSummaryWithFallback(profile, sessionLoginDate) {
+  const profileSummary = formatLastLoginSummary(profile);
+
+  if (profileSummary !== "Ultimo inicio de sesion: sin registro reciente") {
+    return profileSummary;
+  }
+
+  if (!sessionLoginDate) {
+    return profileSummary;
+  }
+
+  const date = new Date(sessionLoginDate);
+  if (Number.isNaN(date.getTime())) {
+    return profileSummary;
+  }
+
+  const readableDate = date.toLocaleString("es-CR", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+
+  return `Ultimo inicio de sesion: ${readableDate}`;
+}
 
 function MyAccount() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [profile, setProfile] = useState(null);
+  const [summaryLoading, setSummaryLoading] = useState(true);
+  const [summary, setSummary] = useState({
+    pedidos: 0,
+    cotizaciones: 0,
+    favoritos: 0,
+  });
+  const [localLastUpdateAt, setLocalLastUpdateAt] = useState("");
   const [form, setForm] = useState({
     nombre: "",
     apellido: "",
     correo: "",
     telefono: "",
-    direccion: "",
+    contrasenaActual: "",
     contrasena: "",
   });
 
   const userId = useMemo(() => Number(getUserId()), []);
+  const authSession = useMemo(() => getAuth(), []);
+
+  useEffect(() => {
+    if (!Number.isInteger(userId) || userId <= 0) {
+      return;
+    }
+
+    setLocalLastUpdateAt(getLastProfileUpdateForUser(userId));
+  }, [userId]);
 
   const loadUserProfile = useCallback(async () => {
     if (!Number.isInteger(userId) || userId <= 0) {
-      setError("No se pudo identificar al usuario de la sesión.");
+      setError("No se pudo identificar al usuario de la sesion.");
       setLoading(false);
       return;
     }
@@ -38,11 +182,11 @@ function MyAccount() {
         apellido: String(response?.apellido || ""),
         correo: String(response?.correo || ""),
         telefono: String(response?.telefono || ""),
-        direccion: String(response?.direccion || ""),
+        contrasenaActual: "",
         contrasena: "",
       });
     } catch (loadError) {
-      setError(loadError?.message || "No se pudo cargar la información de la cuenta.");
+      setError(loadError?.message || "No se pudo cargar la informacion de la cuenta.");
       setProfile(null);
     } finally {
       setLoading(false);
@@ -52,6 +196,64 @@ function MyAccount() {
   useEffect(() => {
     loadUserProfile();
   }, [loadUserProfile]);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    const loadSummary = async () => {
+      setSummaryLoading(true);
+
+      try {
+        const [ordersResponse, quotationsResponse, favoriteCount] = await Promise.all([
+          getMyOrders(),
+          getMyQuotations({ page: 1, pageSize: 1 }),
+          getFavoriteCountAsync(),
+        ]);
+
+        if (!isMounted) {
+          return;
+        }
+
+        const orders = Array.isArray(ordersResponse?.pedidos)
+          ? ordersResponse.pedidos.length
+          : Array.isArray(ordersResponse)
+            ? ordersResponse.length
+            : 0;
+
+        const quotations = Number(quotationsResponse?.totalItems) ||
+          (Array.isArray(quotationsResponse?.items)
+            ? quotationsResponse.items.length
+            : 0);
+
+        setSummary({
+          pedidos: orders,
+          cotizaciones: quotations,
+          favoritos: Number(favoriteCount) || 0,
+        });
+      } catch {
+        if (isMounted) {
+          setSummary({ pedidos: 0, cotizaciones: 0, favoritos: 0 });
+        }
+      } finally {
+        if (isMounted) {
+          setSummaryLoading(false);
+        }
+      }
+    };
+
+    loadSummary();
+
+    const handleFavoritesChange = () => {
+      loadSummary();
+    };
+
+    window.addEventListener("favoriteschange", handleFavoritesChange);
+
+    return () => {
+      isMounted = false;
+      window.removeEventListener("favoriteschange", handleFavoritesChange);
+    };
+  }, []);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -72,23 +274,26 @@ function MyAccount() {
         apellido: form.apellido.trim(),
         correo: form.correo.trim(),
         telefono: form.telefono.trim(),
-        direccion: form.direccion.trim(),
         contrasena: form.contrasena.trim(),
       };
 
       const response = await updateUserInfo(payload);
 
       if (Number(response?.codigo) !== 1) {
-        throw new Error(response?.mensaje || "No se pudo actualizar la información.");
+        throw new Error(response?.mensaje || "No se pudo actualizar la informacion.");
       }
 
       await Swal.fire({
         icon: "success",
-        title: "Información actualizada",
+        title: "Informacion actualizada",
         text: response?.mensaje || "Los cambios se guardaron correctamente.",
         timer: 1600,
         showConfirmButton: false,
       });
+
+      const nowIso = new Date().toISOString();
+      setLocalLastUpdateAt(nowIso);
+      storeLastProfileUpdateForUser(userId, nowIso);
 
       await loadUserProfile();
     } catch (saveError) {
@@ -105,83 +310,166 @@ function MyAccount() {
   return (
     <div className="my-account-page container">
       <header className="my-account-header">
-        <h1 className="my-account-title">
-          <span className="my-account-title-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" role="presentation" focusable="false">
-              <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5Zm0 2c-4.42 0-8 2.24-8 5v1c0 .55.45 1 1 1h14c.55 0 1-.45 1-1v-1c0-2.76-3.58-5-8-5Z" />
-            </svg>
-          </span>
-          Mi cuenta
-        </h1>
-        <p>Consulta y actualiza la información de tu cuenta de cliente.</p>
+        <h1 className="my-account-title">Mi cuenta</h1>
+        <p>Consulta y actualiza la informacion de tu cuenta de cliente.</p>
       </header>
 
-      {loading && <div className="my-account-status">Cargando información...</div>}
+      {loading && <div className="my-account-status">Cargando informacion...</div>}
 
       {!loading && error && <div className="my-account-error">{error}</div>}
 
       {!loading && !error && profile && (
         <div className="my-account-layout">
-          <section className="my-account-form card">
-            <form onSubmit={handleSubmit}>
-              <div className="my-account-grid-3x2">
-                <label>
-                  <span>Nombre</span>
-                  <input
-                    name="nombre"
-                    value={form.nombre}
-                    onChange={handleChange}
-                    required
-                  />
-                </label>
-
-                <label>
-                  <span>Apellido</span>
-                  <input
-                    name="apellido"
-                    value={form.apellido}
-                    onChange={handleChange}
-                    required
-                  />
-                </label>
-
-                <label>
-                  <span>Correo</span>
-                  <input
-                    type="email"
-                    name="correo"
-                    value={form.correo}
-                    onChange={handleChange}
-                    required
-                  />
-                </label>
-
-                <label>
-                  <span>Teléfono</span>
-                  <input
-                    name="telefono"
-                    value={form.telefono}
-                    onChange={handleChange}
-                  />
-                </label>
-
-                <label>
-                  <span>Nueva contraseña</span>
-                  <input
-                    type="password"
-                    name="contrasena"
-                    value={form.contrasena}
-                    onChange={handleChange}
-                    placeholder="••••••••"
-                  />
-                </label>
-
-                <button className="btn my-account-submit" type="submit" disabled={saving}>
-                  {saving ? "Guardando..." : "Guardar cambios"}
-                </button>
+          <aside className="my-account-left-column" aria-label="Resumen de cuenta">
+            <section className="my-account-profile-card" aria-label="Perfil">
+              <div className="my-account-avatar" aria-hidden="true">
+                <UserRound size={24} strokeWidth={1.9} />
               </div>
-            </form>
-          </section>
+
+              <div className="my-account-profile-meta">
+                <h2>{`${form.nombre} ${form.apellido}`.trim() || "Mi cuenta"}</h2>
+                <p>{form.correo}</p>
+                <span>{formatProfileDate(profile?.fechaRegistro || profile?.fechaCreacion)}</span>
+              </div>
+            </section>
+
+            <Link to={PRIVATE_ROUTES.MY_ORDERS} className="my-account-summary-card">
+              <span className="my-account-summary-label">MIS PEDIDOS</span>
+              <strong className="my-account-summary-value">
+                {summaryLoading ? "-" : summary.pedidos}
+              </strong>
+              <span className="my-account-summary-meta">
+                {summaryLoading
+                  ? "Actualizando..."
+                  : summary.pedidos === 1
+                    ? "1 pedido registrado"
+                    : `${summary.pedidos} pedidos registrados`}
+              </span>
+            </Link>
+
+            <Link to={PRIVATE_ROUTES.MY_QUOTATIONS} className="my-account-summary-card">
+              <span className="my-account-summary-label">MIS COTIZACIONES</span>
+              <strong className="my-account-summary-value">
+                {summaryLoading ? "-" : summary.cotizaciones}
+              </strong>
+              <span className="my-account-summary-meta">
+                {summaryLoading
+                  ? "Actualizando..."
+                  : summary.cotizaciones === 1
+                    ? "1 cotizacion enviada"
+                    : `${summary.cotizaciones} cotizaciones enviadas`}
+              </span>
+            </Link>
+
+            <Link to={PUBLIC_ROUTES.FAVORITES} className="my-account-summary-card">
+              <span className="my-account-summary-label">MIS FAVORITOS</span>
+              <strong className="my-account-summary-value">
+                {summaryLoading ? "-" : summary.favoritos}
+              </strong>
+              <span className="my-account-summary-meta">
+                {summaryLoading
+                  ? "Actualizando..."
+                  : summary.favoritos === 1
+                    ? "1 producto guardado"
+                    : `${summary.favoritos} productos guardados`}
+              </span>
+            </Link>
+          </aside>
+
+          <div className="my-account-right-column">
+            <section className="my-account-form card">
+              <h2>Datos personales</h2>
+              <form onSubmit={handleSubmit}>
+                <div className="my-account-grid-3x2">
+                  <label>
+                    <span>Nombre</span>
+                    <input
+                      name="nombre"
+                      value={form.nombre}
+                      onChange={handleChange}
+                      required
+                    />
+                  </label>
+
+                  <label>
+                    <span>Apellido</span>
+                    <input
+                      name="apellido"
+                      value={form.apellido}
+                      onChange={handleChange}
+                      required
+                    />
+                  </label>
+
+                  <label>
+                    <span>Correo</span>
+                    <input
+                      type="email"
+                      name="correo"
+                      value={form.correo}
+                      onChange={handleChange}
+                      required
+                    />
+                  </label>
+
+                  <label>
+                    <span>Telefono</span>
+                    <input
+                      name="telefono"
+                      value={form.telefono}
+                      onChange={handleChange}
+                    />
+                  </label>
+                </div>
+
+                <div className="my-account-security" aria-label="Seguridad de la cuenta">
+                  <h3 className="my-account-security-title">Seguridad de la cuenta</h3>
+                  <p className="my-account-security-context">
+                    {formatLastLoginSummaryWithFallback(profile, authSession?.loggedAt)}
+                  </p>
+
+                  <div className="my-account-security-grid">
+                    <label>
+                      <span>Contrasena actual</span>
+                      <input
+                        type="password"
+                        name="contrasenaActual"
+                        value={form.contrasenaActual}
+                        onChange={handleChange}
+                        placeholder="••••••••"
+                      />
+                    </label>
+
+                    <label>
+                      <span>Nueva contrasena</span>
+                      <input
+                        type="password"
+                        name="contrasena"
+                        value={form.contrasena}
+                        onChange={handleChange}
+                        placeholder="••••••••"
+                      />
+                    </label>
+                  </div>
+                </div>
+
+                <div className="my-account-form-footer">
+                  <p className="my-account-last-update">
+                    {formatLastUpdate(
+                      profile?.fechaActualizacion ||
+                      profile?.fechaModificacion ||
+                      profile?.updatedAt ||
+                      localLastUpdateAt
+                    )}
+                  </p>
+
+                  <button className="my-account-submit" type="submit" disabled={saving}>
+                    {saving ? "Guardando..." : "Guardar cambios"}
+                  </button>
+                </div>
+              </form>
+            </section>
+          </div>
         </div>
       )}
     </div>

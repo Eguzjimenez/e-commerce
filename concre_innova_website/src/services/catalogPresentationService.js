@@ -151,7 +151,7 @@ export function buildCatalogModalProduct(product) {
     price: Number(product.precio) || 0,
     precio: Number(product.precio) || 0,
     img: imageCandidates[0] || IMAGEN,
-    images: imageCandidates.length ? [...imageCandidates, IMAGEN] : [IMAGEN],
+    images: imageCandidates,
     description: product.descripcion,
     descripcion: product.descripcion,
     imagen: product.imagen,

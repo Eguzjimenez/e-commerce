@@ -6,7 +6,7 @@ import { getBitacora } from "../../services/bitacoraService";
 import { DEFAULT_PAGINATION, normalizePaginatedResponse } from "../../services/paginationService";
 import "./AdminBitacora.css";
 
-const BITACORA_PAGE_SIZE = 50;
+const BITACORA_PAGE_SIZE = 10;
 
 // Etiquetas con color por tipo de operación
 const OPERACION_BADGE = {

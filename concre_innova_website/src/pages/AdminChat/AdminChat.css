@@ -234,7 +234,9 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  padding: 0 22px 14px;
+  margin-top: 18px;
+  padding: 16px 22px 14px;
+  border-top: 1px solid rgba(191, 219, 199, 0.12);
 }
 
 .admin-chat-filters button {
@@ -306,6 +308,48 @@
 .admin-secondary-button {
   background: rgba(255, 255, 255, 0.08);
   color: #dbe7d7;
+}
+
+:root[data-theme="oscuro"] .admin-chat-filters {
+  border-top-color: var(--line);
+}
+
+:root[data-theme="oscuro"] .admin-chat-filters button {
+  background: var(--surface-muted);
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+:root[data-theme="oscuro"] .admin-chat-filters button.active {
+  background: var(--clay);
+  border-color: var(--clay);
+  color: var(--soil-black);
+}
+
+:root[data-theme="oscuro"] .admin-chat-close-button {
+  background: rgba(221, 160, 120, 0.2);
+  border-color: var(--clay);
+  color: var(--clay);
+}
+
+:root[data-theme="oscuro"] .admin-chat-input-area textarea {
+  background: var(--paper);
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+:root[data-theme="oscuro"] .admin-chat-input-area textarea::placeholder {
+  color: var(--muted);
+}
+
+:root[data-theme="oscuro"] .admin-chat-input-area .admin-primary-button {
+  background: var(--clay);
+  color: var(--soil-black);
+}
+
+:root[data-theme="oscuro"] .admin-chat-input-area .admin-secondary-button {
+  background: var(--surface-muted);
+  color: var(--ink);
 }
 
 @media (max-width: 1000px) {
