@@ -1,95 +1,218 @@
+/* Identidad tomada de Mis cotizaciones: tarjetas claras con borde fino, radio
+   compartido, etiquetas legibles y control primario en terracota. */
 .admin-permissions-page {
   display: grid;
-  gap: 24px;
+  gap: 22px;
 }
 
 .admin-permissions-toolbar {
   display: flex;
-  align-items: end;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 18px;
+  flex-wrap: wrap;
+  padding: 22px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
 }
 
 .admin-permissions-toolbar label {
   display: grid;
   gap: 8px;
-  min-width: 260px;
+  min-width: 280px;
   color: var(--ink);
-  font-weight: 800;
+  font-size: 0.88rem;
+  font-weight: 700;
 }
 
 .admin-permissions-toolbar select {
-  border: 1px solid rgba(15, 27, 45, 0.12);
-  border-radius: 8px;
-  padding: 12px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
   background: var(--paper);
   color: var(--ink);
   font: inherit;
+  font-size: 0.94rem;
+}
+
+.admin-permissions-toolbar select:focus {
+  border-color: var(--clay);
+  outline: none;
+}
+
+.admin-permissions-toolbar .admin-primary-button {
+  min-height: 46px;
+  padding: 0 22px;
+  border: 1px solid var(--clay);
+  border-radius: var(--radius-sm);
+  background: var(--clay);
+  box-shadow: none;
+  color: var(--on-dark);
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+
+.admin-permissions-toolbar .admin-primary-button:hover:not(:disabled) {
+  background: var(--terracotta-dark);
+  border-color: var(--terracotta-dark);
+  transform: none;
 }
 
 .admin-permissions-status,
 .admin-permissions-error {
-  border-radius: 8px;
-  padding: 18px;
+  padding: 18px 22px;
   background: var(--paper);
-  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: none;
+  color: var(--muted);
+  font-size: 0.94rem;
 }
 
 .admin-permissions-error {
-  color: #a23a2a;
+  border-color: rgba(155, 47, 34, 0.28);
+  background: rgba(155, 47, 34, 0.08);
+  color: var(--danger);
 }
 
 .admin-permissions-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 18px;
 }
 
 .admin-permission-group {
   display: grid;
-  gap: 12px;
-  border: 1px solid rgba(15, 27, 45, 0.08);
-  border-radius: 8px;
-  padding: 18px;
+  align-content: start;
+  gap: 14px;
+  padding: 22px;
   background: var(--paper);
-  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: none;
 }
 
 .admin-permission-group h2 {
-  margin: 0;
-  color: var(--ink);
-  font-size: 1.05rem;
+  margin: 0 0 2px;
+  color: var(--forest-ink);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 600;
 }
 
 .admin-permission-item {
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 10px;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
   align-items: start;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-muted-soft);
   color: var(--ink);
+  cursor: pointer;
+  transition: border-color 160ms ease;
+}
+
+.admin-permission-item:hover {
+  border-color: var(--clay);
 }
 
 .admin-permission-item input {
-  margin-top: 4px;
+  margin-top: 3px;
+  accent-color: var(--forest-700);
+  width: 17px;
+  height: 17px;
 }
 
 .admin-permission-item span {
   display: grid;
   gap: 4px;
+  min-width: 0;
+  font-size: 0.94rem;
+  font-weight: 600;
 }
 
 .admin-permission-item small {
   color: var(--muted);
-  line-height: 1.35;
+  font-size: 0.84rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+
+/* La barra queda a la vista mientras se recorren los modulos: antes habia que
+   volver arriba para guardar. */
+.admin-permissions-toolbar {
+  position: sticky;
+  top: 92px;
+  z-index: 2;
+}
+
+.admin-permissions-count {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  margin-inline-end: auto;
+  padding-inline-start: 22px;
+  border-inline-start: 1px solid var(--line);
+}
+
+.admin-permissions-count strong {
+  color: var(--forest-ink);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.admin-permissions-count span {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+/* Cabecera de modulo con su contador: da orden a la reja y evita contar
+   casillas para saber que lleva asignado el rol. */
+.admin-permission-group-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.admin-permission-group-header span {
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-muted-soft);
+  color: var(--soft);
+  font-size: 0.78rem;
+  font-weight: 700;
 }
 
 @media (max-width: 720px) {
   .admin-permissions-toolbar {
+    position: static;
     align-items: stretch;
     flex-direction: column;
   }
 
+  .admin-permissions-count {
+    margin-inline-end: 0;
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+
   .admin-permissions-toolbar label {
     min-width: 0;
+  }
+
+  .admin-permissions-toolbar .admin-primary-button {
+    width: 100%;
   }
 }

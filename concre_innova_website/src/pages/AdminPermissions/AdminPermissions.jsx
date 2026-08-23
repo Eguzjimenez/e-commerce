@@ -51,6 +51,9 @@ function AdminPermissions() {
     }, {});
   }, [selectedRole]);
 
+  const totalPermissions = selectedRole?.permisos?.length || 0;
+  const moduleCount = Object.keys(permissionsByModule).length;
+
   const handleRoleChange = (event) => {
     const roleId = event.target.value;
     const role = roles.find((item) => String(item.idRol) === String(roleId));
@@ -117,6 +120,15 @@ function AdminPermissions() {
             </select>
           </label>
 
+          {/* Cuantos permisos lleva el rol: sin este dato habia que contar las
+              casillas modulo por modulo. */}
+          <p className="admin-permissions-count">
+            <strong>{selectedPermissionIds.size}</strong>
+            <span>
+              de {totalPermissions} permisos activos en {moduleCount} módulos
+            </span>
+          </p>
+
           <button
             type="button"
             className="admin-primary-button"
@@ -134,7 +146,17 @@ function AdminPermissions() {
           <div className="admin-permissions-grid">
             {Object.entries(permissionsByModule).map(([moduleName, permissions]) => (
               <section className="admin-permission-group" key={moduleName}>
-                <h2>{moduleName}</h2>
+                <header className="admin-permission-group-header">
+                  <h2>{moduleName}</h2>
+                  <span>
+                    {
+                      permissions.filter((permission) =>
+                        selectedPermissionIds.has(permission.idPermiso)
+                      ).length
+                    }
+                    /{permissions.length}
+                  </span>
+                </header>
                 {permissions.map((permission) => (
                   <label className="admin-permission-item" key={permission.idPermiso}>
                     <input

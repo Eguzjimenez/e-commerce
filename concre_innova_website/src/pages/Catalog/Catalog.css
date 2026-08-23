@@ -73,13 +73,6 @@
   line-height: 1.08;
 }
 
-.catalog-collection-header h1 span {
-  display: inline-block;
-  font-size: clamp(0.86rem, 1.3vw, 1.12rem);
-  font-weight: 700;
-  transform: translateY(-0.16em);
-}
-
 /* El disparador solo aparece cuando el panel deja de estar fijo en el layout. */
 .catalog-filter-trigger {
   position: relative;
@@ -313,18 +306,22 @@
   animation: catalogOverlayIn 180ms ease both;
 }
 
-/* La columna se muestra completa y acompaña el desplazamiento de la pagina.
-   Con altura limitada quedaba una barra interna que cortaba los grupos por la
-   mitad y obligaba a desplazar dentro del desplazamiento. */
+/* El panel acompaña al usuario mientras recorre la reja de productos: se fija
+   bajo la barra superior y desplaza su propio contenido cuando no cabe. */
 .catalog-filter-panel {
+  position: sticky;
+  top: 96px;
   align-self: start;
   z-index: 1;
+  max-height: calc(100vh - 124px);
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  padding: 24px;
-  background: var(--surface-muted-soft);
+  /* Misma identidad que las tarjetas de Mis cotizaciones. */
+  padding: 22px;
+  background: var(--paper);
   border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   color: var(--soil-black);
 }
 
@@ -377,7 +374,7 @@
   overflow-y: auto;
   padding-bottom: 18px;
   padding-right: 4px;
-  scrollbar-color: var(--laurel) var(--surface-muted-soft);
+  scrollbar-color: var(--line-strong) transparent;
   scrollbar-width: thin;
 }
 
@@ -424,29 +421,32 @@
   margin-bottom: 7px;
 }
 
+/* Etiquetas como las del resumen de cotización: legibles, sin versalitas. */
 .catalog-filter-section-heading span {
-  color: var(--forest-700);
-  font-size: 0.76rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  text-align: center;
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: left;
 }
 
-.catalog-shop-search {
+/* La regla global de `input` pisaba el borde; se acota al panel para que el
+   campo use el mismo tono que el resto de la tarjeta. */
+.catalog-filter-panel .catalog-shop-search {
   width: 100%;
-  min-height: 46px;
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid var(--soil-black);
-  border-radius: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
   color: var(--soil-black);
-  padding: 0;
-  text-align: center;
+  font-size: 0.92rem;
+  text-align: left;
 }
 
-.catalog-shop-search:focus {
-  border-color: var(--catalog-accent);
+.catalog-filter-panel .catalog-shop-search:focus {
+  border-color: var(--clay);
   box-shadow: none;
   outline: none;
 }
@@ -466,7 +466,7 @@
 
 .catalog-option-grid button,
 .catalog-sort-stack button {
-  min-height: 46px;
+  min-height: 42px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -475,7 +475,7 @@
   border: 1px solid var(--line);
   color: var(--soil-black);
   cursor: pointer;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   font-weight: 600;
   line-height: 1.2;
   padding: 6px 12px;
@@ -607,16 +607,16 @@
 
 .catalog-clear-button,
 .catalog-filter-apply {
-  min-height: 44px;
+  min-height: 46px;
   border-radius: var(--radius-sm);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  font-weight: 800;
-  font-size: 0.82rem;
-  padding: 0 14px;
-  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 0.94rem;
+  padding: 0 16px;
+  text-transform: none;
   transition:
     background var(--catalog-motion-fast) ease,
     border-color var(--catalog-motion-fast) ease,
@@ -625,16 +625,16 @@
 }
 
 .catalog-clear-button {
-  background: transparent;
-  border: 1px solid var(--catalog-border);
-  color: var(--soil-black);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--ink);
 }
 
 /* En escritorio el filtro se aplica al instante: el boton solo sirve al cajon. */
 .catalog-filter-apply {
   display: none;
-  background: var(--forest-700);
-  border: 1px solid var(--forest-700);
+  background: var(--clay);
+  border: 1px solid var(--clay);
   color: var(--on-dark);
 }
 
@@ -824,26 +824,28 @@
 }
 
 /* El asesor es otra forma de filtrar, así que vive junto al filtro. */
+/* Comparte la forma de los controles del filtro, pero relleno: es la acción
+   destacada de la pantalla y en versión clara pasaba desapercibida. */
 .catalog-advisor-trigger {
   display: inline-flex;
   align-items: center;
-  position: relative;
-  top: -15px;
   gap: 10px;
-  min-height: 50px;
-  padding: 0 20px;
-  border: 1px solid var(--laurel);
-  border-radius: 999px;
-  background: var(--sage-100);
-  color: var(--forest-800);
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid var(--clay);
+  border-radius: var(--radius-sm);
+  background: var(--clay);
+  box-shadow: 0 10px 22px rgba(143, 89, 55, 0.24);
+  color: var(--on-dark);
   cursor: pointer;
-  font-size: 0.98rem;
-  font-weight: 800;
+  font-size: 0.96rem;
+  font-weight: 700;
 }
 
 .catalog-advisor-trigger:hover {
-  background: var(--laurel);
-  color: var(--paper);
+  background: var(--terracotta-dark);
+  border-color: var(--terracotta-dark);
+  color: var(--on-dark);
 }
 
 .catalog-advisor-trigger:focus-visible {

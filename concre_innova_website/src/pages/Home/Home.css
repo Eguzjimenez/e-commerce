@@ -1,613 +1,412 @@
+/* Identidad compartida con Mis cotizaciones: pagina en tono lino, bloques como
+   tarjetas claras con borde fino y radio comun, titulos serif y accion
+   principal en terracota. */
 .home-page {
+  /* Tono tomado de las esquinas de la fotografia de producto: el plato se
+     confunde con el fondo de la foto y el marco se ve lleno sin recortar. */
+  --home-photo-plate: #dedad5;
   background: var(--linen);
-  overflow: hidden;
+  padding-bottom: 80px;
 }
 
-.home-hero {
-  position: relative;
-  min-height: min(660px, calc(100vh - 210px));
-  color: var(--on-dark);
-  overflow: hidden;
+:root[data-theme="oscuro"] .home-page {
+  --home-photo-plate: #2c332e;
 }
 
-.home-hero-image,
-.home-hero-overlay {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.home-hero-image {
-  object-fit: cover;
-  transform: scale(1.015);
-  animation: homeHeroImageFloat 11200ms ease-in-out infinite alternate;
-}
-
-.home-hero-overlay {
-  background:
-    linear-gradient(90deg, rgba(22, 20, 15, 0.72) 0%, rgba(23, 37, 26, 0.46) 42%, rgba(22, 20, 15, 0.2) 100%),
-    linear-gradient(180deg, rgba(22, 20, 15, 0.14) 0%, rgba(22, 20, 15, 0.42) 100%);
-}
-
-.home-hero-content {
-  position: relative;
-  z-index: 3;
-  width: min(var(--max-page), calc(100% - 40px));
-  margin: 0 auto;
-  padding-top: clamp(88px, 10vw, 124px);
-  padding-bottom: clamp(92px, 9vw, 132px);
-}
-
-.home-eyebrow {
-  align-items: center;
-  background: rgba(var(--paper-rgb), 0.1);
-  border: 1px solid rgba(var(--on-dark-muted-rgb, 239, 231, 215), 0.24);
-  border-radius: 999px;
-  color: var(--on-dark-muted);
-  display: inline-flex;
-  gap: 10px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  margin-bottom: 28px;
-  padding: 9px 13px;
-  text-transform: uppercase;
-}
-
-.home-eyebrow::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  background: var(--clay);
-  border-radius: 999px;
-  box-shadow: 0 0 0 4px rgba(166, 106, 67, 0.18);
-}
-
-.home-hero h1 {
-  color: var(--on-dark);
-  font-size: clamp(4.7rem, 9.3vw, 7.25rem);
-  line-height: 0.9;
-  margin: 0;
-  max-width: 830px;
-  text-shadow: 0 18px 44px rgba(22, 20, 15, 0.24);
-}
-
-.home-hero p {
-  color: var(--on-dark-muted);
-  font-size: clamp(1.12rem, 1.9vw, 1.42rem);
-  line-height: 1.7;
-  margin: 28px 0 0;
-  max-width: 590px;
-  text-align: justify;
-}
-
-.home-showcase-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px;
-  margin-top: 40px;
-}
-
-.home-showcase-actions .btn,
-.home-ghost-btn {
-  min-height: 54px;
-  padding: 0 24px;
-}
-
-.home-ghost-btn {
-  align-items: center;
-  background: rgba(var(--paper-rgb), 0.92);
-  border: 1px solid rgba(var(--paper-rgb), 0.72);
-  border-radius: var(--radius-md);
-  color: var(--ink);
-  display: inline-flex;
-  font-weight: 700;
-  justify-content: center;
-  text-decoration: none;
-  transition: background 180ms ease, color 180ms ease, transform 220ms ease;
-}
-
-.home-ghost-btn:hover {
-  background: var(--forest-ink);
-  color: var(--on-dark);
-  transform: translateY(-1px);
-}
-
-.home-hero-carousel {
-  position: absolute;
-  right: var(--page-gutter);
-  bottom: 60px;
-  z-index: 4;
-  width: min(414px, calc(100% - 48px));
-}
-
-.home-carousel-progress {
-  height: 2px;
-  margin: 0 16px 12px;
-  overflow: hidden;
-  background: rgba(var(--paper-rgb), 0.34);
-}
-
-.home-carousel-progress span {
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: var(--paper);
-  transform-origin: left center;
-  animation: homeCarouselProgress 5600ms linear both;
-}
-
-.home-feature-card {
-  animation: homeSlideIn 620ms cubic-bezier(0.2, 0.72, 0.2, 1) both;
-  background: rgba(var(--paper-rgb), 0.97);
-  border: 1px solid rgba(222, 214, 199, 0.82);
-  border-radius: var(--radius-md);
-  backdrop-filter: blur(12px);
-  box-shadow: var(--shadow-card);
-  color: var(--ink);
-  display: grid;
-  grid-template-columns: 104px minmax(0, 1fr);
-  gap: 16px;
-  min-height: 124px;
-  padding: 10px 18px 10px 10px;
-  will-change: transform, opacity;
-}
-
-.home-feature-media {
-  height: 104px;
-  margin: 0;
-  overflow: hidden;
-  background: var(--surface-muted);
-  border-radius: calc(var(--radius-md) - 1px);
-}
-
-.home-feature-media img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: cover;
-  transition: transform 560ms ease;
-}
-
-.home-feature-card:hover .home-feature-media img {
-  transform: scale(1.06);
-}
-
-.home-feature-copy {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  justify-content: center;
-  gap: 7px;
-}
-
-.home-feature-copy span {
-  color: var(--clay);
-  font-size: 0.74rem;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-
-.home-feature-copy strong {
-  color: var(--ink);
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 1.7rem;
-  font-weight: 600;
-  line-height: 1.1;
-}
-
-.home-feature-copy small {
-  color: var(--muted);
-  font-size: 0.84rem;
-  font-weight: 600;
-}
-
-.home-carousel-control {
-  position: absolute;
-  top: 50%;
-  z-index: 4;
-  width: 34px;
-  height: 34px;
-  align-items: center;
-  background: var(--paper);
-  border: 1px solid var(--forest-ink);
-  border-radius: 999px;
-  box-shadow: 0 10px 22px rgba(22, 20, 15, 0.14);
-  color: var(--ink);
-  cursor: pointer;
-  display: inline-flex;
-  font-size: 1rem;
-  font-weight: 700;
-  justify-content: center;
-  transform: translateY(-50%);
-  transition: background 180ms ease, color 180ms ease;
-}
-
-.home-carousel-control:hover {
-  background: var(--forest-ink);
-  color: var(--on-dark);
-}
-
-.home-carousel-control.previous {
-  left: -17px;
-}
-
-.home-carousel-control.next {
-  right: -17px;
-}
-
-.home-carousel-dots {
-  display: flex;
-  align-items: center;
-  gap: 0;
-  justify-content: center;
-  margin-top: 12px;
-}
-
-.home-carousel-dots button {
-  width: 8px;
-  height: 8px;
-  box-sizing: content-box;
-  padding: 8px;
-  background: rgba(var(--paper-rgb), 0.52);
-  background-clip: content-box;
-  border: 0;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: background 180ms ease, width 180ms ease;
-}
-
-.home-carousel-dots button:focus-visible {
-  outline: 2px solid var(--paper);
-  outline-offset: 1px;
-}
-
-.home-carousel-dots button.active {
-  width: 28px;
-  background: var(--paper);
-  background-clip: content-box;
-}
-
-/* Bandas por seccion: cada bloque toma un tono distinto de la paleta para que
-   la pagina se lea como informacion agrupada y no como un lienzo plano. El
-   relato queda en el tono mas claro y la reja de producto en el mas cerrado. */
+/* La portada va a sangre; el resto del contenido vive en un contenedor
+   centrado. Texto y reja a 1425 px eran demasiado anchos para leerse. */
 .home-section {
-  position: relative;
-  width: min(var(--max-page), calc(100% - 40px));
+  width: min(1320px, 100% - clamp(32px, 5vw, 88px));
   margin: 0 auto;
-  padding: clamp(78px, 9vw, 124px) 0;
+  padding: clamp(52px, 6vw, 78px) 0;
 }
 
-.home-story,
-.featured-section {
+/* Cada seccion pinta su propia banda a lo ancho de la ventana. El tono alterna
+   para que se note donde termina una y empieza la siguiente. */
+.home-band {
+  position: relative;
   clip-path: inset(0 -100vmax);
+  background: var(--linen);
+  box-shadow: 0 0 0 100vmax var(--linen);
 }
 
-.home-story {
+.home-band.is-soft {
   background: var(--paper);
   box-shadow: 0 0 0 100vmax var(--paper);
 }
 
-.featured-section {
-  background: var(--surface-muted);
-  box-shadow: 0 0 0 100vmax var(--surface-muted);
+/* Filo tenue en el limite entre bandas. Ancho acotado al contenedor: con
+   -100vmax la pagina ganaba barra de desplazamiento horizontal. */
+.home-band + .home-band::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--line);
 }
 
-.home-section-heading {
-  display: block;
-  align-items: start;
-  margin-bottom: 32px;
-}
-
-.home-section-heading h2 {
-  font-size: clamp(3rem, 5.4vw, 3.85rem);
-  line-height: 1.02;
-  margin: 16px 0 0;
-}
-
-.home-section-heading p {
-  font-size: 1.24rem;
-  line-height: 1.75;
-  margin: 16px 0 0;
-  text-align: justify;
-}
-
-.home-story-gallery {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 36px;
-}
-
-.home-story-gallery {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px;
-}
-
-/* Tres columnas para los seis destacados: dos filas completas en vez de una de
-   cuatro y otra de dos, y tarjetas con espacio suficiente para la fotografia. */
-.home-product-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px 24px;
-}
-
-.home-product-card,
-.home-story-panel,
-.home-story-gallery figure {
-  background: var(--linen);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  box-shadow: 0 14px 32px rgba(22, 20, 15, 0.055);
-}
-
-.home-product-card:hover,
-.home-product-card:focus-visible,
-.home-story-gallery figure:hover {
-  border-color: var(--clay);
-  box-shadow: var(--shadow-card);
-  outline: none;
-  transform: translateY(-6px);
-}
-
-.featured-section .home-section-heading {
-  grid-template-columns: 1fr;
-  max-width: 760px;
-  margin-left: auto;
-  margin-right: auto;
-  text-align: center;
-}
-
-/* Sobre la banda mas cerrada el acento claro se quedaba en 4.45:1; la variante
-   oscura de la paleta recupera el contraste y a la vez marca la seccion. En tema
-   oscuro la relacion se invierte: ahi el tono claro es el que contrasta. */
-.featured-section .home-section-kicker {
-  color: var(--terracotta-dark);
-  display: inline-block;
-  margin-bottom: 10px;
-  font-size: 1.5rem;
-  letter-spacing: 0.06em;
-  margin-top: -20px;
-}
-
-:root[data-theme="oscuro"] .featured-section .home-section-kicker {
-  color: var(--clay);
-}
-
-/* La reja de producto es un bloque de apoyo, no el relato principal: baja un
-   escalon de tamano para que la jerarquia entre secciones se note. */
-.featured-section .home-section-heading h2 {
-  font-size: clamp(2.2rem, 3.6vw, 2.9rem);
-}
-
-.featured-section .home-section-heading p {
-  margin-left: auto;
-  margin-right: auto;
-  max-width: 620px;
-}
-
-.home-product-card h3,
-.home-story-panel h3 {
-  font-size: 1.9rem;
-  line-height: 1.05;
-  margin-bottom: 20px;
-  text-align: center;
-  margin-top: 10px;
-}
-
-.home-product-card h3 {
-  text-align: justify;
-}
-
-.home-product-card p {
-  line-height: 1.5;
-  margin: 14px 0 0;
-}
-
-.home-story-panel p {
-  margin: 14px 0 0;
-  font-size: 1.09rem;
-  line-height: 1.85;
-  text-align: justify;
-}
-
-.home-story-layout {
-  display: grid;
-  grid-template-columns: minmax(320px, 1.3fr) minmax(230px, 0.72fr) minmax(260px, 0.82fr);
-  gap: 30px;
-  align-items: stretch;
-}
-
-/* La leyenda salio de encima de la fotografia: antes se apoyaba en un velo
-   translucido y el texto competia con la imagen. Ahora ocupa su propia banda
-   inferior, con contraste garantizado y sin recortar la foto. */
-.home-story-photo {
-  margin: 0;
+/* ---- Portada ---- */
+.home-hero {
+  position: relative;
+  isolation: isolate;
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  min-height: clamp(480px, 66vh, 620px);
   overflow: hidden;
-  border-radius: var(--radius-md);
-  background: var(--surface-muted);
-  border: 1px solid var(--line);
 }
 
-.home-story-photo img {
+.home-hero-inner {
+  display: flex;
+  justify-content: center;
+  width: min(1320px, 100% - clamp(32px, 5vw, 88px));
+  margin: 0 auto;
+}
+
+.home-hero-image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
   width: 100%;
-  aspect-ratio: 4 / 3;
-  height: auto;
+  height: 100%;
   object-fit: cover;
   object-position: center;
 }
 
-.home-story-caption {
+/* Tarjeta clara centrada sobre la fotografia, con su contenido tambien
+   centrado. */
+.home-hero-panel {
+  width: min(100%, 520px);
+  text-align: center;
+  padding: clamp(28px, 3vw, 42px);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: 0 24px 60px rgba(22, 20, 15, 0.18);
+  color: var(--ink);
+}
+
+.home-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--terracotta-dark);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.home-hero-panel h1 {
+  margin: 14px 0 0;
+  color: var(--forest-ink);
+  font-size: clamp(2rem, 3.2vw, 2.8rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.home-hero-panel > p {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.home-hero-highlights {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 18px 22px 22px;
-  background: var(--forest-ink);
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 26px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
 }
 
-.home-story-caption span {
-  color: var(--sage);
-  font-size: 0.74rem;
+.home-hero-highlights li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.home-hero-highlights li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--clay);
+}
+
+/* ---- Botones ---- */
+.home-button-primary,
+.home-button-outline,
+.home-button-on-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: var(--radius-sm);
+  font-size: 0.96rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
 }
 
-.home-story-caption p {
-  margin: 0;
-  color: var(--on-dark-muted);
-  font-size: 1.04rem;
-  font-weight: 500;
-  line-height: 1.7;
-  text-align: justify;
-}
-
-.home-story-panel {
-  padding: 28px 26px;
-}
-
-.home-story-panel span {
-  color: var(--clay);
-  font-size: 0.74rem;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-
-.home-story-panel h3 {
-  margin-top: 22px;
-}
-
-.home-story-panel.dark {
-  background: var(--forest-ink);
-  border-color: var(--forest-ink);
-}
-
-.home-story-panel.dark span {
-  color: var(--petal);
-}
-
-.home-story-panel.dark h3,
-.home-story-panel.dark p {
+.home-button-primary {
+  background: var(--clay);
+  border: 1px solid var(--clay);
   color: var(--on-dark);
 }
 
-.home-story-gallery {
-  margin-top: 18px;
+.home-button-primary:hover {
+  background: var(--terracotta-dark);
+  border-color: var(--terracotta-dark);
 }
 
-/* Las fotos no comparten proporcion (una es cuadrada y otra 16:9). Con un
-   recuadro de proporcion fija habria que recortarlas, asi que cada una ocupa
-   todo el ancho de su tarjeta, conserva su altura natural y se centra en el
-   alto comun de la fila: se ven completas y sin aire lateral. */
-.home-story-gallery figure {
+.home-button-outline {
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+}
+
+.home-button-outline:hover {
+  border-color: var(--clay);
+  color: var(--clay);
+}
+
+.home-button-on-dark {
+  background: var(--paper);
+  border: 1px solid var(--paper);
+  color: var(--ink);
+}
+
+.home-button-on-dark:hover {
+  background: var(--clay);
+  border-color: var(--clay);
+  color: var(--on-dark);
+}
+
+/* ---- Encabezados de seccion ---- */
+.home-section-heading {
   display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 26px;
+}
+
+/* Encabezado centrado, como en la referencia. */
+.home-section-heading.is-centered {
   flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.home-section-heading.is-centered h2 {
+  margin: 6px 0 0;
+}
+
+.home-section-heading.is-centered > p {
+  max-width: 52ch;
+}
+
+.home-section-footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+.home-section-kicker {
+  display: block;
+  color: var(--terracotta-dark);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.home-section-heading h2 {
+  margin: 10px 0 0;
+  color: var(--forest-ink);
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1.12;
+}
+
+.home-section-heading > p {
+  max-width: 42ch;
   margin: 0;
-  padding: 12px;
-  transition: border-color 180ms ease, transform 220ms ease;
+  color: var(--muted);
+  font-size: 0.96rem;
+  line-height: 1.55;
 }
 
-.home-story-gallery img {
-  width: 100%;
-  height: auto;
-  margin-block: auto;
-  aspect-ratio: auto;
-  object-fit: contain;
-  background: transparent;
-  border-radius: var(--radius-sm);
+.home-section-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--terracotta-dark);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
-.home-story-gallery span {
-  color: var(--soft);
-  font-size: 0.7rem;
+.home-section-link:hover {
+  text-decoration: underline;
 }
 
-.home-products-status,
-.home-products-error,
-.home-products-empty {
+.home-state {
+  margin: 0;
+  padding: 22px;
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   color: var(--muted);
-  padding: 24px;
+  font-size: 0.94rem;
 }
 
-.home-products-error {
+.home-state.is-error {
+  border-color: rgba(155, 47, 34, 0.28);
+  background: rgba(155, 47, 34, 0.08);
   color: var(--danger);
 }
 
-.home-products-empty {
-  grid-column: 1 / -1;
+/* ---- Colecciones ---- */
+/* Las tarjetas no se estiran cuando hay pocas categorias con producto: se
+   mantienen a un ancho legible y alineadas a la izquierda. */
+.home-collection-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
 }
 
-/* La tarjeta vuelve a ser una superficie: sobre la banda de la seccion, sin
-   fondo ni borde, la reja se leia como una lista de imagenes sueltas. */
-.home-product-card {
-  animation: homeProductReveal 520ms ease both;
-  animation-delay: calc(var(--card-index) * 60ms);
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  box-shadow: none;
-  cursor: pointer;
-  min-height: auto;
-  overflow: hidden;
+/* Con dos categorias, cada mosaico toma la mitad del ancho util en vez de
+   dejar espacio muerto a los lados. */
+.home-collection-grid.has-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.home-collection-card {
+  display: grid;
+  gap: 14px;
+  text-decoration: none;
   transition: transform 220ms ease;
 }
 
-.home-product-card .product-visual {
-  aspect-ratio: 1 / 1;
-  margin: 0;
-  min-height: 0;
-  background: var(--surface-muted-soft);
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  border-radius: 0;
-  box-shadow: none;
+.home-collection-card:hover {
+  transform: translateY(-4px);
 }
 
-.home-product-card .product-visual img {
+/* La fotografia llena el marco, sin franjas de relleno. */
+/* Cuadrado: las fotos del catalogo son casi cuadradas, asi el plato apenas se
+   nota y el mosaico se ve lleno. */
+.home-collection-media {
   display: block;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--home-photo-plate);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.home-collection-card .home-collection-media img {
   width: 100%;
   height: 100%;
-  min-height: 0;
-  padding: 0;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
+  transition: transform 420ms ease;
 }
 
-.home-product-card .product-visual::after {
-  display: none;
+.home-collection-card:hover .home-collection-media img {
+  transform: scale(1.04);
+}
+
+.home-collection-body {
+  display: grid;
+  gap: 3px;
+  text-align: center;
+}
+
+.home-collection-body strong {
+  color: var(--ink);
+  font-size: 1.14rem;
+  font-weight: 600;
+}
+
+.home-collection-body small {
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+/* ---- Productos destacados ---- */
+.home-product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+}
+
+.home-product-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: border-color 180ms ease, transform 220ms ease;
+  animation: homeProductReveal 480ms ease both;
+  animation-delay: calc(var(--card-index) * 55ms);
 }
 
 .home-product-card:hover,
 .home-product-card:focus-visible {
   border-color: var(--clay);
-  box-shadow: var(--shadow-soft);
   outline: none;
   transform: translateY(-4px);
 }
 
-.home-product-card:hover .product-visual img {
-  transform: scale(1.02);
+.home-product-media {
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--home-photo-plate);
+  border-bottom: 1px solid var(--line);
 }
 
-.product-card-body {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 20px 20px 22px;
+.home-product-card .home-product-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  transition: transform 420ms ease;
 }
 
-/* Jerarquia dentro de la tarjeta: nombre, ficha breve y, separados por una
-   linea, el precio junto al llamado a la accion. */
-.home-product-card .product-card-body {
+.home-product-card:hover .home-product-media img {
+  transform: scale(1.03);
+}
+
+.home-product-body {
   display: flex;
   flex: 1;
   flex-direction: column;
   gap: 6px;
-  padding: 16px 6px 6px;
+  padding: 18px 18px 20px;
+}
+
+.home-product-body h3 {
+  margin: 0;
+  color: var(--ink);
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.3;
 }
 
 .home-product-meta {
@@ -627,8 +426,15 @@
   border-top: 1px solid var(--line);
 }
 
+.home-product-price {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.24rem;
+  font-weight: 700;
+}
+
 .home-product-cta {
-  color: var(--clay);
+  color: var(--terracotta-dark);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -640,185 +446,399 @@
   text-decoration: underline;
 }
 
-.product-card-body h3 {
-  color: var(--soil-black);
-  font-family: "DM Sans", system-ui, sans-serif;
-  font-size: clamp(2.12rem, 1.35vw, 1.42rem);
-  font-weight: 500;
-  line-height: 1.3;
-  margin: 0;
-  margin-top: -10px;
-}
-
-.home-product-price {
-  color: var(--soil-black);
-  font-size: clamp(1.25rem, 1.5vw, 1.52rem);
-  font-weight: 700;
-  line-height: 1.2;
-  margin: 0;
-  min-height: 0;
-}
-
-.product-card-footer {
-  align-items: center;
-  border-top: 1px solid var(--line);
-  display: flex;
-  gap: 16px;
-  justify-content: space-between;
-  margin-top: 24px;
-  padding-top: 18px;
-}
-
-.product-card-footer strong {
-  color: var(--ink);
-  font-size: 0.94rem;
-}
-
-.product-card-footer button {
-  background: transparent;
-  border-bottom: 1px solid currentColor;
-  color: var(--clay);
-  cursor: pointer;
-  font-weight: 700;
-  padding: 0;
-}
-
-
-@keyframes homeHeroImageFloat {
-  from {
-    transform: scale(1.015) translateX(0);
-  }
-  to {
-    transform: scale(1.055) translateX(-1.6%);
-  }
-}
-
-@keyframes homeSlideIn {
-  from {
-    opacity: 0;
-    transform: translate3d(18px, 8px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes homeCarouselProgress {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
 @keyframes homeProductReveal {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(12px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-@media (max-width: 1120px) {
-  .home-section-heading {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
+/* ---- Acompanamiento ---- */
+.home-tools {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
 
-  .home-product-grid,
-  .home-story-gallery {
+.home-tool-card {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 30px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.home-tool-card.is-dark {
+  background: var(--forest-ink);
+  border-color: var(--forest-ink);
+}
+
+.home-tool-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--surface-muted-soft);
+  color: var(--clay);
+}
+
+.home-tool-card h3 {
+  margin: 0;
+  color: var(--forest-ink);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.home-tool-card p {
+  max-width: 46ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.96rem;
+  line-height: 1.6;
+}
+
+.home-tool-card.is-dark h3 {
+  color: var(--on-dark);
+}
+
+.home-tool-card.is-dark p {
+  color: var(--on-dark-muted);
+}
+
+.home-tool-card .home-button-primary,
+.home-tool-card .home-button-on-dark {
+  justify-self: start;
+  margin-top: 8px;
+}
+
+/* ---- Origen ---- */
+.home-story {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 32px;
+  align-items: center;
+}
+
+.home-story-copy h2 {
+  margin: 10px 0 0;
+  color: var(--forest-ink);
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1.12;
+}
+
+.home-story-copy p {
+  max-width: 56ch;
+  margin: 16px 0 22px;
+  color: var(--muted);
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+
+.home-story-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.home-story-gallery figure {
+  margin: 0;
+  overflow: hidden;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.home-story-gallery img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  display: block;
+}
+
+/* ---- Garantias ---- */
+.home-values {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px 30px;
+}
+
+.home-values article {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 290px;
+  color: var(--clay);
+}
+
+.home-values strong {
+  display: block;
+  color: var(--ink);
+  font-size: 0.94rem;
+}
+
+.home-values p {
+  max-width: 26ch;
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 1024px) {
+  .home-product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .home-story-layout {
-    grid-template-columns: 1fr;
+  .home-story {
+    grid-template-columns: minmax(0, 1fr);
   }
 
+  .home-values {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
-@media (max-width: 760px) {
-  .home-hero {
-    min-height: 470px;
-    padding-bottom: 18px;
-  }
-
-  .home-hero-content {
-    width: min(100% - 48px, var(--max-page));
-    padding-top: 48px;
-    padding-bottom: 0;
-  }
-
-  .home-hero h1 {
-    font-size: clamp(3.05rem, 13vw, 3.9rem);
-  }
-
-  .home-hero p {
-    font-size: 1rem;
-    line-height: 1.58;
-    margin-top: 20px;
-  }
-
-  .home-showcase-actions {
-    margin-top: 32px;
-  }
-
-  .home-hero-carousel {
-    position: relative;
-    right: auto;
-    bottom: auto;
-    width: min(100% - 48px, 390px);
-    margin: 28px auto 0;
-  }
-
-  .home-carousel-dots button {
-    background: rgba(23, 37, 26, 0.24);
-  }
-
-  .home-carousel-dots button.active {
-    background: var(--forest-ink);
-  }
-
-  .home-section {
-    width: min(100% - 48px, var(--max-page));
-    padding: 54px 0;
-  }
-
-  .home-section-heading {
-    margin-bottom: 32px;
-  }
-
-  .home-section-heading h2 {
-    font-size: 2.6rem;
-  }
-
-  .home-section-heading p {
-    margin-top: 12px;
-  }
-
-  .home-product-grid,
-  .home-story-gallery {
-    grid-template-columns: 1fr;
-  }
-
-  .home-product-card {
-    min-height: auto;
-  }
-
-}
-
-@media (max-width: 480px) {
-  .home-showcase-actions {
-    align-items: stretch;
-    flex-direction: column;
-  }
-
-  .home-showcase-actions .btn,
-  .home-ghost-btn {
+@media (max-width: 900px) {
+  .home-collection-grid,
+  .home-collection-grid.has-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     width: 100%;
+  }
+}
+
+@media (max-width: 720px) {
+  .home-hero-panel {
+    width: 100%;
+  }
+
+  .home-tools {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-values {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-story-gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+@media (max-width: 560px) {
+  .home-collection-grid,
+  .home-collection-grid.has-two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-product-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-product-card {
+    animation: none;
+  }
+}
+
+/* ---- Detalles de acabado ---- */
+
+/* Anillo de foco visible en todo elemento accionable de la portada y la reja. */
+.home-product-card:focus-visible,
+.home-collection-card:focus-visible,
+.home-button-primary:focus-visible,
+.home-button-outline:focus-visible,
+.home-button-on-dark:focus-visible,
+.home-section-link:focus-visible,
+.home-product-quick:focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 3px;
+}
+
+/* La foto de portada se aclara despacio al cargar en vez de aparecer de golpe. */
+.home-hero-image {
+  animation: homeHeroFade 900ms ease both;
+}
+
+@keyframes homeHeroFade {
+  from {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Esqueleto de carga: mantiene la reja en su sitio mientras llega la respuesta
+   y evita el salto de layout de un texto suelto. */
+.home-product-skeleton {
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.home-skeleton-media,
+.home-skeleton-line {
+  display: block;
+  background: linear-gradient(
+    90deg,
+    var(--surface-muted-soft) 25%,
+    var(--surface-muted) 50%,
+    var(--surface-muted-soft) 75%
+  );
+  background-size: 200% 100%;
+  border-radius: var(--radius-sm);
+  animation: homeSkeleton 1.4s ease-in-out infinite;
+}
+
+.home-skeleton-media {
+  aspect-ratio: 1 / 1;
+}
+
+.home-skeleton-line {
+  height: 14px;
+}
+
+.home-skeleton-line.is-short {
+  width: 45%;
+}
+
+@keyframes homeSkeleton {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* La foto de la ficha admite elementos encima. */
+.home-product-media {
+  position: relative;
+}
+
+.home-product-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--forest-ink);
+  color: var(--on-dark);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.home-product-badge.catalog-stock--out {
+  background: var(--danger);
+}
+
+/* Accion rapida: aparece sobre la foto al apuntar la ficha o al llegar con el
+   teclado, sin ocultar la pieza. */
+.home-product-quick {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  border: 1px solid var(--clay);
+  border-radius: var(--radius-sm);
+  background: var(--clay);
+  color: var(--on-dark);
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 700;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 180ms ease, transform 220ms ease, background 180ms ease;
+}
+
+.home-product-card:hover .home-product-quick,
+.home-product-card:focus-within .home-product-quick {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.home-product-quick:hover:not(:disabled) {
+  background: var(--terracotta-dark);
+  border-color: var(--terracotta-dark);
+}
+
+.home-product-quick:disabled {
+  cursor: not-allowed;
+  opacity: 0;
+}
+
+/* En pantallas tactiles no hay estado hover: la accion se muestra siempre. */
+@media (hover: none) {
+  .home-product-quick {
+    opacity: 1;
+    transform: none;
+  }
+
+  .home-product-quick:disabled {
+    opacity: 0.45;
+  }
+}
+
+/* Disponibilidad junto al precio, con el color como apoyo y no como unico
+   indicador: el texto ya dice el estado. */
+.home-product-stock {
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.home-product-stock.catalog-stock--in {
+  color: var(--success);
+}
+
+.home-product-stock.catalog-stock--low {
+  color: var(--warning);
+}
+
+.home-product-stock.catalog-stock--out {
+  color: var(--danger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero-image,
+  .home-skeleton-media,
+  .home-skeleton-line {
+    animation: none;
+  }
+
+  .home-product-quick,
+  .home-collection-card,
+  .home-collection-card .home-collection-media img {
+    transition: none;
   }
 }

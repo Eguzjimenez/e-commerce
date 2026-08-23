@@ -1,104 +1,121 @@
 import "./Home.css";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import {
+  ArrowRight,
+  BadgeCheck,
+  Leaf,
+  MapPin,
+  ShieldCheck,
+  ShoppingBag,
+  Sparkles,
+  Truck,
+} from "lucide-react";
 import Swal from "sweetalert2";
-import { PUBLIC_ROUTES } from "../../routes/routes";
+import { PRIVATE_ROUTES, PUBLIC_ROUTES } from "../../routes/routes";
 import ProductModal from "../../components/ProductModal/ProductModal";
-import { getCatalogProducts } from "../../services/catalogService";
+import {
+  getCatalogCategories,
+  getCatalogProducts,
+} from "../../services/catalogService";
 import { addToCart } from "../../services/cartService";
 import heroBotanicalImage from "../../img/Hero-background.png";
-import macetaNoirImage from "../../img/Maceta-Negra.jpg";
 import naranjoRoadImage from "../../img/Naranjo_1.jpeg";
 import naranjoLandscapeImage from "../../img/Naranjo_2.jpeg";
 import naranjoFarmImage from "../../img/Naranjo_3.jpeg";
-import naranjoHomeImage from "../../img/Naranjo_4.png";
 import {
   buildCatalogModalProduct,
   buildCatalogProductSummary,
   formatCatalogPrice,
+  getCatalogProductAvailabilityClass,
+  getCatalogProductAvailabilityText,
   getCatalogProductImage,
+  getCatalogProductStock,
   getFeaturedCatalogProducts,
   handleCatalogImageFallback,
+  normalizeCatalogCategories,
 } from "../../services/catalogPresentationService";
 
-const homeSlides = [
+const HERO_HIGHLIGHTS = [
+  "Fabricación propia en Naranjo",
+  "Piezas de concreto de larga duración",
+  "Asesoría antes de comprar",
+];
+
+const VALUE_ITEMS = [
   {
-    label: "Floristería y macetas - San Miguel Oeste",
-    title: "Concre Innova",
-    text: "Piezas botánicas, flores y macetas seleccionadas para hogares, terrazas y espacios que buscan una presencia natural, sobria y duradera.",
-    highlight: "Asesoría directa",
+    Icono: ShieldCheck,
+    titulo: "Materiales de alta calidad",
+    detalle: "Concreto arquitectónico de larga duración.",
   },
   {
-    label: "Regalos vivos",
-    title: "Detalles naturales listos para entregar",
-    text: "Sets curados para regalar con planta, maceta, tarjeta y una preparación cuidada desde Naranjo.",
-    highlight: "Listo para regalo",
+    Icono: Leaf,
+    titulo: "Diseños funcionales y estéticos",
+    detalle: "Macetas que elevan y transforman tus espacios.",
   },
   {
-    label: "Espacios con calma",
-    title: "Naturaleza sobria para interiores",
-    text: "Plantas y macetas elegidas por luz, material y uso para integrarse sin exceso visual.",
-    highlight: "Bajo cuidado",
+    Icono: Truck,
+    titulo: "Entregas seguras",
+    detalle: "Empaque especializado para que llegue en perfectas condiciones.",
+  },
+  {
+    Icono: BadgeCheck,
+    titulo: "Asesoría personalizada",
+    detalle: "Te acompañamos en cada paso de tu proyecto.",
   },
 ];
 
-// El primer valor solo identifica la entrada en React: la galeria es decorativa
-// y no lleva pie de foto.
-const storyPhotos = [
-  ["carretera", naranjoRoadImage],
-  ["paisaje", naranjoLandscapeImage],
-  ["finca", naranjoFarmImage],
-  ["hogar", naranjoHomeImage],
-];
+const STORY_PHOTOS = [naranjoRoadImage, naranjoLandscapeImage, naranjoFarmImage];
+
+function getResponseItems(response) {
+  if (Array.isArray(response)) {
+    return response;
+  }
+
+  return Array.isArray(response?.items) ? response.items : [];
+}
 
 function Home() {
   const [products, setProducts] = useState([]);
+  const [categories, setCategories] = useState([]);
   const [selectedProduct, setSelectedProduct] = useState(null);
-  const [mode, setMode] = useState("home");
-  const [activeSlide, setActiveSlide] = useState(0);
   const [isLoadingProducts, setIsLoadingProducts] = useState(true);
   const [productsError, setProductsError] = useState("");
 
   useEffect(() => {
-    const slideTimer = setInterval(() => {
-      setActiveSlide((currentSlide) => (currentSlide + 1) % homeSlides.length);
-    }, 5600);
+    const controller = new AbortController();
 
-    return () => clearInterval(slideTimer);
-  }, []);
-
-  useEffect(() => {
-    let isMounted = true;
-
-    async function loadFeaturedProducts() {
+    const loadCatalog = async () => {
       setIsLoadingProducts(true);
       setProductsError("");
 
       try {
-        const productsResponse = await getCatalogProducts();
+        const [productResponse, categoryResponse] = await Promise.all([
+          getCatalogProducts({
+            page: 1,
+            pageSize: 60,
+            signal: controller.signal,
+          }),
+          getCatalogCategories().catch(() => []),
+        ]);
 
-        if (!isMounted) {
-          return;
-        }
-
-        setProducts(Array.isArray(productsResponse) ? productsResponse : []);
+        setProducts(getResponseItems(productResponse));
+        setCategories(normalizeCatalogCategories(categoryResponse));
       } catch (error) {
-        if (isMounted) {
-          setProductsError(error.message || "No se pudieron cargar los productos destacados.");
-          setProducts([]);
+        if (error?.name !== "AbortError") {
+          setProductsError(
+            error?.message || "No fue posible cargar el catálogo."
+          );
         }
       } finally {
-        if (isMounted) {
+        if (!controller.signal.aborted) {
           setIsLoadingProducts(false);
         }
       }
-    }
-
-    loadFeaturedProducts();
-
-    return () => {
-      isMounted = false;
     };
+
+    loadCatalog();
+    return () => controller.abort();
   }, []);
 
   const featuredProducts = useMemo(
@@ -106,13 +123,27 @@ function Home() {
     [products]
   );
 
-  const currentSlide = homeSlides[activeSlide];
-  const featuredHeroProduct =
-    featuredProducts[activeSlide % Math.max(featuredProducts.length, 1)];
+  /** Cada colección muestra una pieza real de esa categoría como portada. */
+  const collections = useMemo(() => {
+    return categories
+      .filter((category) => category.estado !== "Inactivo")
+      .map((category) => {
+        const productosDeCategoria = products.filter(
+          (product) => String(product.idCategoria) === String(category.id)
+        );
+
+        return {
+          ...category,
+          total: productosDeCategoria.length,
+          portada: productosDeCategoria[0] || null,
+        };
+      })
+      .filter((category) => category.portada)
+      .slice(0, 4);
+  }, [categories, products]);
 
   const openProduct = (product) => {
     setSelectedProduct(buildCatalogModalProduct(product));
-    setMode("home");
   };
 
   const handleAddToCart = async (product) => {
@@ -127,171 +158,107 @@ function Home() {
     });
   };
 
-  const showNextSlide = () => {
-    setActiveSlide((currentSlideIndex) => (currentSlideIndex + 1) % homeSlides.length);
-  };
-
-  const showPreviousSlide = () => {
-    setActiveSlide((currentSlideIndex) =>
-      currentSlideIndex === 0 ? homeSlides.length - 1 : currentSlideIndex - 1
-    );
-  };
-
   return (
     <div className="home-page">
+      {/* ---- Portada ---- */}
       <section className="home-hero">
-        <img className="home-hero-image" src={heroBotanicalImage} alt="" aria-hidden="true" />
-        <div className="home-hero-overlay" />
+        <img
+          className="home-hero-image"
+          src={heroBotanicalImage}
+          alt=""
+          aria-hidden="true"
+        />
 
-        <div className="home-hero-content">
-          <span className="home-eyebrow">{currentSlide.label}</span>
-          <h1>{currentSlide.title}</h1>
-          <p>{currentSlide.text}</p>
+        <div className="home-hero-inner">
+          <div className="home-hero-panel">
+          <span className="home-hero-kicker">
+            <MapPin size={13} strokeWidth={2} aria-hidden="true" />
+            San Miguel Oeste de Naranjo
+          </span>
+          <h1>Macetas de concreto con presencia</h1>
+          <p>
+            Piezas fabricadas a mano para interiores, terrazas y proyectos que
+            buscan naturaleza sin exceso visual.
+          </p>
 
-          <div className="home-showcase-actions">
-            <Link to={PUBLIC_ROUTES.CATALOG} className="btn">
-              Explorar catálogo
-            </Link>
-            <Link to={PUBLIC_ROUTES.CATALOG} className="home-ghost-btn">
-              Armar regalo
-            </Link>
+          <ul className="home-hero-highlights">
+            {HERO_HIGHLIGHTS.map((texto) => (
+              <li key={texto}>{texto}</li>
+            ))}
+          </ul>
           </div>
-
         </div>
+      </section>
 
-        <div className="home-hero-carousel" aria-label="Destacado de temporada">
-          <div className="home-carousel-progress" key={`slide-progress-${activeSlide}`}>
-            <span />
+      {/* ---- Colecciones ---- */}
+      {collections.length > 0 && (
+        <section className="home-section home-band home-collections">
+          <div className="home-section-heading is-centered">
+            <span className="home-section-kicker">Colecciones</span>
+            <h2>Explora por espacio</h2>
+            <p>Cada categoría reúne las piezas pensadas para ese uso.</p>
           </div>
-
-          <button
-            type="button"
-            className="home-carousel-control previous"
-            onClick={showPreviousSlide}
-            aria-label="Ver destacado anterior"
-          >
-            {"<"}
-          </button>
 
           <div
-            className="home-feature-card"
-            key={`${currentSlide.title}-${featuredHeroProduct?.idProducto || activeSlide}`}
+            className={`home-collection-grid ${
+              collections.length === 2 ? "has-two" : ""
+            }`.trim()}
           >
-            <figure className="home-feature-media">
-              <img
-                src={
-                  featuredHeroProduct
-                    ? getCatalogProductImage(featuredHeroProduct)
-                    : macetaNoirImage
-                }
-                alt={featuredHeroProduct?.nombre || "Selección botánica"}
-                onError={(event) => {
-                  if (featuredHeroProduct) {
-                    handleCatalogImageFallback(event, featuredHeroProduct.imagen);
-                  }
-                }}
-              />
-            </figure>
-
-            <div className="home-feature-copy">
-              <span>{currentSlide.highlight}</span>
-              <strong>{featuredHeroProduct?.nombre || "Selección botánica"}</strong>
-              <small>
-                {featuredHeroProduct
-                  ? formatCatalogPrice(featuredHeroProduct.precio)
-                  : "Macetas, plantas y flores"}
-              </small>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            className="home-carousel-control next"
-            onClick={showNextSlide}
-            aria-label="Ver siguiente destacado"
-          >
-            {">"}
-          </button>
-
-          <div className="home-carousel-dots" aria-label="Seleccionar destacado">
-            {homeSlides.map((slide, index) => (
-              <button
-                type="button"
-                key={slide.label}
-                className={activeSlide === index ? "active" : ""}
-                onClick={() => setActiveSlide(index)}
-                aria-label={`Ver ${slide.label}`}
-              />
+            {collections.map((collection) => (
+              <Link
+                className="home-collection-card"
+                key={collection.id}
+                to={`${PUBLIC_ROUTES.CATALOG}?categoria=${collection.id}`}
+              >
+                <span className="home-collection-media">
+                  <img
+                    src={getCatalogProductImage(collection.portada)}
+                    alt=""
+                    aria-hidden="true"
+                    onError={(event) =>
+                      handleCatalogImageFallback(
+                        event,
+                        collection.portada.imagen
+                      )
+                    }
+                  />
+                </span>
+                <span className="home-collection-body">
+                  <strong>{collection.name}</strong>
+                  <small>
+                    {collection.total} pieza{collection.total === 1 ? "" : "s"}
+                  </small>
+                </span>
+              </Link>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      <section className="home-section home-story">
-        <div className="home-section-heading">
-          <div>
-            <span className="home-section-kicker">Nosotros</span>
-            <h2>Un lugar que define nuestra forma de cuidar</h2>
-          </div>
-          <p>
-            La propuesta habla del espacio físico, del origen y de la experiencia de
-            visitar. Aquí el relato se vuelve local, sereno y cercano a San Miguel
-            Oeste de Naranjo.
-          </p>
-        </div>
-
-        <div className="home-story-layout">
-          <figure className="home-story-photo">
-            <img src={heroBotanicalImage} alt="Macetas y plantas en un espacio exterior" />
-            <figcaption className="home-story-caption">
-              <p>Entorno verde, luz natural y macetas como parte de la experiencia de visita.</p>
-            </figcaption>
-          </figure>
-
-          <article className="home-story-panel">
-            <span>Raíces</span>
-            <h3>Del oficio al detalle vivo</h3>
-            <p>
-              Las raíces de la marca nacen del cuidado diario: seleccionar plantas sanas, preparar macetas duraderas y 
-              convertir flores en gestos memorables. Entendemos la botánica como un oficio paciente para llevar vida y 
-              equilibrio a tu hogar.
-            </p>
-          </article>
-
-          <article className="home-story-panel dark">
-            <span>San Miguel Oeste</span>
-            <h3>Una tienda pensada desde el paisaje</h3>
-            <p>
-              Naranjo nos permite crear una experiencia sin prisas. Desde San Miguel Oeste, combinamos el verde cercano y 
-              la luz natural con una selección sobria de plantas y piezas, 
-              pensadas para quienes buscan naturaleza sin exceso visual.
-            </p>
-          </article>
-        </div>
-
-        <div className="home-story-gallery">
-          {storyPhotos.map(([key, image]) => (
-            <figure key={key}>
-              <img src={image} alt="" aria-hidden="true" />
-            </figure>
-          ))}
-        </div>
-      </section>
-
-      <section className="home-section featured-section" id="productos-destacados">
-        <div className="home-section-heading">
-          <div>
-            <span className="home-section-kicker">Selección destacada</span>
-            <h2>Piezas con presencia natural</h2>
-          </div>
+      {/* ---- Productos destacados ---- */}
+      <section className="home-section home-band is-soft home-featured" id="productos-destacados">
+        <div className="home-section-heading is-centered">
+          <span className="home-section-kicker">Selección destacada</span>
+          <h2>Nuestros productos</h2>
+          <p>Precio, material y disponibilidad claros desde el primer vistazo.</p>
         </div>
 
         {isLoadingProducts && (
-          <p className="home-products-status">Cargando productos destacados...</p>
+          <div className="home-product-grid" aria-hidden="true">
+            {[0, 1, 2, 3].map((indice) => (
+              <div className="home-product-skeleton" key={indice}>
+                <span className="home-skeleton-media" />
+                <span className="home-skeleton-line" />
+                <span className="home-skeleton-line is-short" />
+              </div>
+            ))}
+          </div>
         )}
 
         {!isLoadingProducts && productsError && (
-          <p className="home-products-error">{productsError}</p>
+          <p className="home-state is-error" role="alert">
+            {productsError}
+          </p>
         )}
 
         {!isLoadingProducts && !productsError && (
@@ -301,23 +268,57 @@ function Home() {
                 className="home-product-card"
                 key={product.idProducto}
                 style={{ "--card-index": index }}
+                /* Sin role="button": la ficha ya contiene un boton propio y
+                   anidar dos controles rompe la semantica. */
+                aria-label={`Ver detalle de ${product.nombre}`}
                 onClick={() => openProduct(product)}
                 tabIndex={0}
                 onKeyDown={(event) => {
-                  if (event.key === "Enter") {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
                     openProduct(product);
                   }
                 }}
               >
-                <div className="product-visual">
+                <div className="home-product-media">
                   <img
                     src={getCatalogProductImage(product)}
                     alt={product.nombre}
-                    onError={(event) => handleCatalogImageFallback(event, product.imagen)}
+                    onError={(event) =>
+                      handleCatalogImageFallback(event, product.imagen)
+                    }
                   />
+
+                  {/* El distintivo solo aparece cuando dice algo: existencias
+                      bajas o pieza agotada. */}
+                  {getCatalogProductAvailabilityClass(product) !==
+                    "catalog-stock--in" && (
+                    <span
+                      className={`home-product-badge ${getCatalogProductAvailabilityClass(
+                        product
+                      )}`}
+                    >
+                      {getCatalogProductStock(product) > 0
+                        ? "Últimas piezas"
+                        : "Agotado"}
+                    </span>
+                  )}
+
+                  <button
+                    type="button"
+                    className="home-product-quick"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      handleAddToCart(product);
+                    }}
+                    disabled={getCatalogProductStock(product) === 0}
+                  >
+                    <ShoppingBag size={16} aria-hidden="true" />
+                    Agregar al carrito
+                  </button>
                 </div>
 
-                <div className="product-card-body">
+                <div className="home-product-body">
                   <h3>{product.nombre}</h3>
                   {buildCatalogProductSummary(product) && (
                     <p className="home-product-meta">
@@ -326,9 +327,15 @@ function Home() {
                   )}
 
                   <div className="home-product-footer">
-                    <p className="home-product-price">{formatCatalogPrice(product.precio)}</p>
-                    <span className="home-product-cta" aria-hidden="true">
-                      Ver detalle
+                    <p className="home-product-price">
+                      {formatCatalogPrice(product.precio)}
+                    </p>
+                    <span
+                      className={`home-product-stock ${getCatalogProductAvailabilityClass(
+                        product
+                      )}`}
+                    >
+                      {getCatalogProductAvailabilityText(product)}
                     </span>
                   </div>
                 </div>
@@ -336,17 +343,95 @@ function Home() {
             ))}
 
             {featuredProducts.length === 0 && (
-              <div className="home-products-empty">
+              <p className="home-state">
                 No hay productos destacados disponibles.
-              </div>
+              </p>
             )}
           </div>
         )}
+
+        <div className="home-section-footer">
+          <Link to={PUBLIC_ROUTES.CATALOG} className="home-button-outline">
+            Ver todo el catálogo
+            <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
+
+      {/* ---- Acompañamiento ---- */}
+      <section className="home-section home-band home-tools">
+        <article className="home-tool-card">
+          <span className="home-tool-icon" aria-hidden="true">
+            <Sparkles size={22} strokeWidth={1.7} />
+          </span>
+          <h3>¿No sabes cuál elegir?</h3>
+          <p>
+            El asesor inteligente pregunta por el espacio, la luz y el cuidado
+            que puedes dar, y propone las piezas que encajan.
+          </p>
+          <Link to={PUBLIC_ROUTES.CATALOG} className="home-button-primary">
+            Abrir el asesor
+            <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        </article>
+
+        <article className="home-tool-card is-dark">
+          <h3>Proyectos a medida</h3>
+          <p>
+            Cantidades grandes, acabados especiales o entregas coordinadas: arma
+            tu solicitud y el equipo responde con una cotización formal.
+          </p>
+          <Link
+            to={PRIVATE_ROUTES.MY_QUOTATIONS}
+            className="home-button-on-dark"
+          >
+            Solicitar cotización
+            <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        </article>
+      </section>
+
+      {/* ---- Origen ---- */}
+      <section className="home-section home-band is-soft home-story">
+        <div className="home-story-copy">
+          <span className="home-section-kicker">Nosotros</span>
+          <h2>Hecho en Naranjo, pensado para durar</h2>
+          <p>
+            Trabajamos el concreto pieza por pieza en San Miguel Oeste. Cada
+            maceta se cura, se lija y se revisa antes de salir, para que aguante
+            el sol, la lluvia y los años sin perder la forma.
+          </p>
+          <Link to={PUBLIC_ROUTES.CONTACT} className="home-section-link">
+            Conversar con el equipo
+            <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        </div>
+
+        <div className="home-story-gallery">
+          {STORY_PHOTOS.map((foto, indice) => (
+            <figure key={foto}>
+              <img src={foto} alt="" aria-hidden="true" />
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      {/* ---- Garantías ---- */}
+      <section className="home-section home-band home-values" aria-label="Por qué comprar con nosotros">
+        {VALUE_ITEMS.map(({ Icono, titulo, detalle }) => (
+          <article key={titulo}>
+            <Icono size={26} strokeWidth={1.5} aria-hidden="true" />
+            <div>
+              <strong>{titulo}</strong>
+              <p>{detalle}</p>
+            </div>
+          </article>
+        ))}
       </section>
 
       <ProductModal
         product={selectedProduct}
-        mode={mode}
+        mode="home"
         onClose={() => setSelectedProduct(null)}
         onAddToCart={handleAddToCart}
       />
