@@ -1,81 +1,90 @@
 @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;600;700;800&display=swap");
 
 :root {
-  --forest-ink: #17251a;
+  --forest-ink: #262b28;
   --soil-black: #16140f;
-  --laurel: #314d37;
-  --sage: #a7b497;
-  --linen: #f5f0e6;
+  --laurel: #6b9880;
+  --sage: #a9c9b8;
+  --linen: #fbfaf7;
   --paper: #fcfaf6;
-  --clay: #8f5937;
+  --clay: #4a7d63;
   --petal: #cbb6a0;
-  --sand: #efe7d7;
+  --sand: #dce8e0;
   --bark: #302c25;
-  --muted-warm: #5f5749;
-  --soft-warm: #6b604d;
-  --line: #ded6c7;
-  /* Borde de controles: 3.47:1 sobre --paper, cumple WCAG 1.4.11 (minimo 3:1).
+  --muted-warm: #554736;
+  --soft-warm: #6b5940;
+  --line: #dde6e1;
+  /* Borde de controles: 3.61:1 sobre --paper, cumple WCAG 1.4.11 (minimo 3:1).
      --line queda para separadores decorativos, que no exigen ese contraste. */
-  --line-strong: #8e8674;
+  --line-strong: #71897d;
 
   --forest-950: var(--forest-ink);
-  --forest-900: #1d3022;
-  --forest-800: #243a29;
-  --forest-700: #2a4731;
+  --forest-900: #303632;
+  --forest-800: #3b423c;
+  --forest-700: #474f47;
   --forest-600: var(--laurel);
-  --forest-500: #44654b;
+  --forest-500: #5d8a72;
   --sage-300: var(--sage);
-  --sage-200: #c5cfb9;
-  --sage-100: #e7ebdd;
+  --sage-200: #cfe0d6;
+  --sage-100: #e8f0ec;
   --cream-50: var(--paper);
   --cream-100: var(--linen);
   --ink: var(--soil-black);
   --muted: var(--muted-warm);
   --soft: var(--soft-warm);
   --terracotta: var(--clay);
-  --terracotta-dark: #845232;
+  --terracotta-dark: #3a6350;
   --flower: var(--petal);
   --gold: #d8b875;
   --navy-950: var(--forest-ink);
-  --navy-900: #1d3022;
-  --navy-800: #26392a;
-  --navy-700: #314d37;
+  --navy-900: #303632;
+  --navy-800: #3b423c;
+  --navy-700: #6b9880;
   --blue-muted: var(--sand);
   --danger: #9b2f22;
   --success: #256c3d;
   --warning: #8a5a07;
-  --radius: 8px;
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 8px;
-  --radius-xl: 8px;
-  --shadow-soft: 0 18px 40px rgba(22, 20, 15, 0.07);
-  --shadow-card: 0 24px 56px rgba(22, 20, 15, 0.11);
-  --shadow-warm: 0 18px 36px rgba(166, 106, 67, 0.18);
-  --shadow-nav: 0 22px 54px rgba(22, 20, 15, 0.1);
+  --radius: 10px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --shadow-soft: 0 18px 40px rgba(38, 43, 40, 0.08);
+  --shadow-card: 0 24px 56px rgba(38, 43, 40, 0.12);
+  --shadow-warm: 0 18px 36px rgba(74, 125, 99, 0.2);
+  --shadow-nav: 0 22px 54px rgba(38, 43, 40, 0.1);
   --surface-highlight: rgba(var(--paper-rgb), 0.86);
   --max-page: 1248px;
   --page-gutter: clamp(24px, 6.6vw, 96px);
-  --page-gradient-end: #efe7d7;
+  --page-gradient-end: #f7fbf9;
   --paper-rgb: 252, 250, 246;
-  --surface-muted: #e7e2d8;
-  --surface-muted-soft: #eeebe4;
-  --surface-header: #f0eee7;
+  --surface-muted: #dfeae4;
+  --surface-muted-soft: #edf4f0;
+  --surface-header: #e9f1ed;
   --surface-accent: #fff4cc;
-  --catalog-media-bg: #ebe7dd;
+  --catalog-media-bg: #e2ede7;
   --on-dark: #fcfaf6;
-  --on-dark-muted: #efe7d7;
-  --linen-rgb: 245, 240, 230;
+  --on-dark-muted: #dce8e0;
+  --linen-rgb: 251, 250, 247;
+
+  /* Paleta categorica para graficos: tonos vivos y distinguibles entre si,
+     reservada a series de datos (no se usa como color de marca/UI). */
+  --chart-1: #4a7d63;
+  --chart-2: #d6a419;
+  --chart-3: #2f7a52;
+  --chart-4: #9c3b2e;
+  --chart-5: #3b423c;
+  --chart-6: #7fb59a;
 }
 
 :root[data-theme="oscuro"] {
   --forest-ink: #1d2021;
   --soil-black: #f2f1ed;
-  --laurel: #9cbea1;
-  --sage: #c1c9c0;
+  --laurel: #8fb8a2;
+  --sage: #a9c9b8;
   --linen: #242526;
   --paper: #303234;
-  --clay: #dda078;
+  --clay: #6fa88c;
   --petal: #c5aa98;
   --sand: #3c3d3e;
   --bark: #e0e1dc;
@@ -87,10 +96,10 @@
   --forest-900: #26292a;
   --forest-800: #303435;
   --forest-700: #3d4142;
-  --forest-500: #83a88a;
-  --sage-200: #646b65;
-  --sage-100: #4c514d;
-  --terracotta-dark: #d0916d;
+  --forest-500: #6b9c85;
+  --sage-200: #3a4e46;
+  --sage-100: #2a3a34;
+  --terracotta-dark: #578e73;
   --gold: #d8b875;
   --navy-800: #303435;
   --navy-700: #3d4142;
@@ -172,7 +181,7 @@ p {
 }
 
 ::selection {
-  background: rgba(166, 106, 67, 0.22);
+  background: rgba(74, 125, 99, 0.22);
 }
 
 .container {
@@ -254,9 +263,9 @@ p {
 .register-btn,
 .forgot-btn,
 .admin-primary-button {
-  background: var(--forest-ink);
-  border: 1px solid var(--forest-ink);
-  box-shadow: 0 12px 22px rgba(22, 20, 15, 0.12);
+  background: var(--clay);
+  border: 1px solid var(--clay);
+  box-shadow: var(--shadow-warm);
   color: var(--on-dark);
 }
 
@@ -265,8 +274,8 @@ p {
 .register-btn:hover,
 .forgot-btn:hover,
 .admin-primary-button:hover {
-  background: var(--clay);
-  border-color: var(--clay);
+  background: var(--terracotta-dark);
+  border-color: var(--terracotta-dark);
   transform: translateY(-1px);
 }
 
@@ -317,7 +326,7 @@ input:focus,
 select:focus,
 textarea:focus {
   border-color: var(--laurel);
-  box-shadow: 0 0 0 3px rgba(49, 77, 55, 0.45);
+  box-shadow: 0 0 0 3px rgba(107, 152, 128, 0.45);
 }
 
 option,

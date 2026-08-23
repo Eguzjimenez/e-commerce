@@ -1,7 +1,7 @@
 import "./AdminCategories.css";
 import { useEffect, useMemo, useState } from "react";
 import Swal from "sweetalert2";
-import { LayoutGrid, Pencil, Plus, Search, Trash2 } from "lucide-react";
+import { CheckCircle2, LayoutGrid, Pencil, Plus, Search, Tags, Trash2, XCircle } from "lucide-react";
 import AdminLayout from "../../components/AdminLayout/AdminLayout";
 import Modal from "../../components/Modal/Modal";
 import PaginationControls from "../../components/PaginationControls/PaginationControls";
@@ -243,6 +243,7 @@ function AdminCategories() {
   };
 
   const activas = categories.filter((categoria) => categoria.estado === "Activo").length;
+  const inactivas = categories.length - activas;
 
   return (
     <AdminLayout
@@ -250,12 +251,43 @@ function AdminCategories() {
       subtitle="Administra los grupos de productos disponibles en la tienda."
     >
       <div className="admin-categories-page">
+        <div className="admin-categories-stats">
+          <article className="dashboard-card">
+            <span className="dashboard-card-icon icon-clay">
+              <Tags size={20} aria-hidden="true" />
+            </span>
+            <div>
+              <span>Categorías</span>
+              <p>{loading ? "…" : categories.length}</p>
+              <small>Grupos registrados en la tienda</small>
+            </div>
+          </article>
+
+          <article className="dashboard-card">
+            <span className="dashboard-card-icon icon-success">
+              <CheckCircle2 size={20} aria-hidden="true" />
+            </span>
+            <div>
+              <span>Activas</span>
+              <p>{loading ? "…" : activas}</p>
+              <small>Visibles en el catálogo</small>
+            </div>
+          </article>
+
+          <article className="dashboard-card">
+            <span className="dashboard-card-icon icon-danger">
+              <XCircle size={20} aria-hidden="true" />
+            </span>
+            <div>
+              <span>Inactivas</span>
+              <p>{loading ? "…" : inactivas}</p>
+              <small>Ocultas para los clientes</small>
+            </div>
+          </article>
+        </div>
+
         <div className="admin-categories-topbar">
-          <p className="admin-categories-count">
-            {loading
-              ? "Cargando..."
-              : `${categories.length} categoría(s) · ${activas} activa(s)`}
-          </p>
+          <h2 className="admin-categories-heading">Todas las categorías</h2>
 
           <button className="admin-primary-button" onClick={openAddModal} type="button">
             <Plus size={16} strokeWidth={2} aria-hidden="true" />
@@ -320,17 +352,25 @@ function AdminCategories() {
         {!loading && !error && visibles.length > 0 && (
           <>
             <div className="admin-categories-grid">
-              {visibles.map((category) => (
+              {visibles.map((category, index) => (
                 <article className="admin-category-card" key={category.id}>
                   <header className="admin-category-header">
-                    <h3>{category.name}</h3>
                     <span
-                      className={`admin-category-status ${
-                        category.estado === "Activo" ? "activa" : "inactiva"
-                      }`}
+                      className={`admin-category-icon variant-${index % 4}`}
+                      aria-hidden="true"
                     >
-                      {category.estado === "Activo" ? "Activa" : "Inactiva"}
+                      <Tags size={18} />
                     </span>
+                    <div className="admin-category-title">
+                      <h3>{category.name}</h3>
+                      <span
+                        className={`admin-category-status ${
+                          category.estado === "Activo" ? "activa" : "inactiva"
+                        }`}
+                      >
+                        {category.estado === "Activo" ? "Activa" : "Inactiva"}
+                      </span>
+                    </div>
                   </header>
 
                   <p className="admin-category-description">
@@ -339,7 +379,7 @@ function AdminCategories() {
 
                   <footer className="admin-category-actions">
                     <button
-                      className="admin-category-btn"
+                      className="admin-category-btn secondary"
                       type="button"
                       onClick={() => openEditModal(category)}
                     >
@@ -347,12 +387,13 @@ function AdminCategories() {
                       Editar
                     </button>
                     <button
-                      className="admin-category-btn danger"
+                      className="admin-category-icon-btn danger"
                       type="button"
+                      title="Eliminar categoría"
+                      aria-label={`Eliminar ${category.name}`}
                       onClick={() => handleDeleteCategory(category)}
                     >
-                      <Trash2 size={14} strokeWidth={1.9} aria-hidden="true" />
-                      Eliminar
+                      <Trash2 size={16} strokeWidth={1.9} aria-hidden="true" />
                     </button>
                   </footer>
                 </article>

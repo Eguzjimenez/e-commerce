@@ -10,6 +10,7 @@ import {
   updateOrderStatus,
 } from "../../services/orderService";
 import { DEFAULT_PAGINATION, normalizePaginatedResponse } from "../../services/paginationService";
+import { formatCatalogPrice } from "../../services/catalogPresentationService";
 
 const ADMIN_ORDERS_PAGE_SIZE = 10;
 
@@ -255,7 +256,7 @@ function AdminOrders() {
                   <td>{`PED-${String(order.idPedido).padStart(3, "0")}`}</td>
                   <td>{order.nombreCliente}</td>
                   <td>{new Date(order.fechaPedido).toLocaleDateString()}</td>
-                  <td>${Number(order.total).toFixed(2)}</td>
+                  <td>{formatCatalogPrice(order.total)}</td>
                   <td>
                     <span className={`order-status-badge ${getStatusClass(order.estado)}`}>
                       {order.estado}
@@ -326,7 +327,7 @@ function AdminOrders() {
                   <p><strong>Teléfono:</strong> {viewOrder.telefonoCliente || "-"}</p>
                   <p><strong>Dirección de entrega:</strong> {viewOrder.direccionEntrega}</p>
                   <p><strong>Metodo de pago:</strong> {viewOrder.metodoPago || "-"}</p>
-                  <p><strong>Total:</strong> ${Number(viewOrder.total).toFixed(2)}</p>
+                  <p><strong>Total:</strong> {formatCatalogPrice(viewOrder.total)}</p>
 
                   <table className="admin-orders-table">
                     <thead>
@@ -346,8 +347,8 @@ function AdminOrders() {
                               : linea.nombre}
                           </td>
                           <td>{linea.cantidad}</td>
-                          <td>${Number(linea.precioUnitario).toFixed(2)}</td>
-                          <td>${Number(linea.subtotal).toFixed(2)}</td>
+                          <td>{formatCatalogPrice(linea.precioUnitario)}</td>
+                          <td>{formatCatalogPrice(linea.subtotal)}</td>
                         </tr>
                       ))}
                     </tbody>
