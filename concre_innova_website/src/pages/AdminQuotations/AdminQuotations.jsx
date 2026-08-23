@@ -696,11 +696,18 @@ function AdminQuotations() {
             {selectedQuotation.imagenes?.length > 0 && (
               <div className="admin-quotation-images">
                 {selectedQuotation.imagenes.map((image) => (
-                  <img
+                  <a
                     key={image.rutaArchivo}
-                    src={getQuotationImageUrl(image.rutaArchivo)}
-                    alt={image.nombreOriginal || "Referencia del cliente"}
-                  />
+                    href={getQuotationImageUrl(image.rutaArchivo)}
+                    target="_blank"
+                    rel="noreferrer"
+                    title="Abrir en tamaño completo"
+                  >
+                    <img
+                      src={getQuotationImageUrl(image.rutaArchivo)}
+                      alt={image.nombreOriginal || "Referencia del cliente"}
+                    />
+                  </a>
                 ))}
               </div>
             )}

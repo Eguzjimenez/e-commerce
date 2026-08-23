@@ -76,7 +76,7 @@
 .my-account-profile-card {
   background: var(--paper);
   border: 0.5px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   padding: 18px 16px;
   text-align: center;
 }
@@ -119,7 +119,7 @@
 .my-account-summary-card {
   background: var(--paper);
   border: 0.5px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   padding: 18px 16px;
   display: grid;
   gap: 8px;
@@ -159,7 +159,7 @@
 .my-account-form {
   background: var(--paper);
   border: 0.5px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   box-shadow: none;
   padding: 24px 28px;
   width: 100%;
