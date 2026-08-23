@@ -87,7 +87,7 @@
 .my-account-form label {
   display: grid;
   gap: 7px;
-  color: #41564c;
+  color: var(--bark);
   font-size: 1.04rem;
   font-weight: 800;
   margin-block: 6px;
@@ -118,7 +118,7 @@
 .my-account-form input:focus,
 .my-account-form textarea:focus {
   border-color: var(--forest-600);
-  box-shadow: 0 0 0 4px rgba(47, 111, 78, 0.12);
+  box-shadow: 0 0 0 4px rgba(107, 152, 128, 0.12);
   outline: none;
 }
 

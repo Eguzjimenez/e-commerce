@@ -17,6 +17,7 @@ function Modal({
   footer,
   closeOnBackdrop = true,
   closeLabel = "Cerrar",
+  className = "",
 }) {
   const dialogRef = useRef(null);
   const previousFocusRef = useRef(null);
@@ -99,7 +100,7 @@ function Modal({
       }}
     >
       <div
-        className="app-modal"
+        className={`app-modal ${className}`.trim()}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}

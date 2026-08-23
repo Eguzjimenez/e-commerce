@@ -1,5 +1,15 @@
 import { useEffect, useRef, useState } from "react";
-import { ImagePlus, Plus, Send, Trash2 } from "lucide-react";
+import {
+  ClipboardList,
+  Hammer,
+  ImagePlus,
+  Plus,
+  Send,
+  ShieldCheck,
+  Sprout,
+  Trash2,
+  Users,
+} from "lucide-react";
 import Swal from "sweetalert2";
 import { getCatalogProducts } from "../../services/catalogService";
 import { createQuotation } from "../../services/quotationService";
@@ -298,15 +308,20 @@ function QuotationRequest({ embedded = false, onSubmitted } = {}) {
     }
   };
 
+  const selectedProductsCount = requestedProducts.length;
+
   return (
     <main className={`quotation-request-page ${embedded ? "is-embedded" : ""}`.trim()}>
       {/* En el dialogo del historial, el titulo lo pone el propio dialogo. */}
       <header className="quotation-request-header" hidden={embedded}>
         <span>Cotizaciones</span>
         <h1>Nueva cotización</h1>
+        <p>Cuéntanos qué necesitas y nuestro equipo prepara una cotización a la medida.</p>
       </header>
 
       <form className="quotation-request-form" onSubmit={handleSubmit}>
+      <div className="quotation-request-layout">
+      <div className="quotation-request-main">
         <section className="quotation-request-products">
           <div className="quotation-request-section-heading">
             <div>
@@ -474,6 +489,30 @@ function QuotationRequest({ embedded = false, onSubmitted } = {}) {
             ))}
           </div>
         )}
+      </div>
+
+      <aside className="quotation-summary-card">
+        <h2>Resumen de solicitud</h2>
+
+        <div className="quotation-summary-row">
+          <span className="quotation-summary-icon">
+            <ClipboardList size={20} aria-hidden="true" />
+          </span>
+          <div>
+            <span className="quotation-summary-label">Productos seleccionados</span>
+            <strong>{selectedProductsCount} {selectedProductsCount === 1 ? "artículo" : "artículos"}</strong>
+          </div>
+        </div>
+
+        <div className="quotation-summary-row">
+          <span className="quotation-summary-icon">
+            <ShieldCheck size={20} aria-hidden="true" />
+          </span>
+          <div>
+            <span className="quotation-summary-label">Estado de la cotización</span>
+            <strong className="quotation-summary-pending">Pendiente de revisión</strong>
+          </div>
+        </div>
 
         {createdTrackingNumber && (
           <p className="quotation-success" role="status">
@@ -487,9 +526,56 @@ function QuotationRequest({ embedded = false, onSubmitted } = {}) {
           disabled={submitting || loadingProducts || Boolean(productsError)}
         >
           <Send size={18} aria-hidden="true" />
-          {submitting ? "Enviando..." : "Enviar solicitud"}
+          {submitting ? "Enviando..." : "Solicitar cotización"}
         </button>
+
+        <p className="quotation-summary-note">
+          Un asesor revisará tu solicitud y te contactará con los detalles y el precio estimado.
+        </p>
+      </aside>
+      </div>
       </form>
+
+      {!embedded && (
+        <section className="quotation-benefits" aria-label="Beneficios">
+          <div>
+            <span className="quotation-benefit-icon">
+              <Sprout size={22} aria-hidden="true" />
+            </span>
+            <div>
+              <strong>Diseños a medida</strong>
+              <p>Adaptamos cada pieza a tus plantas, espacio y estilo.</p>
+            </div>
+          </div>
+          <div>
+            <span className="quotation-benefit-icon">
+              <Hammer size={22} aria-hidden="true" />
+            </span>
+            <div>
+              <strong>Fabricación en concreto</strong>
+              <p>Material resistente y duradero para interior o exterior.</p>
+            </div>
+          </div>
+          <div>
+            <span className="quotation-benefit-icon">
+              <Users size={22} aria-hidden="true" />
+            </span>
+            <div>
+              <strong>Asesoría personalizada</strong>
+              <p>Nuestro equipo revisa cada solicitud antes de responder.</p>
+            </div>
+          </div>
+          <div>
+            <span className="quotation-benefit-icon">
+              <ShieldCheck size={22} aria-hidden="true" />
+            </span>
+            <div>
+              <strong>Respuesta confiable</strong>
+              <p>Te contactamos por los medios registrados en tu cuenta.</p>
+            </div>
+          </div>
+        </section>
+      )}
     </main>
   );
 }

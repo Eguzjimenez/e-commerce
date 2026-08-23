@@ -498,6 +498,7 @@ function QuotationHistory() {
         open={formularioAbierto}
         onClose={() => setFormularioAbierto(false)}
         title="Nueva cotización"
+        className="app-modal--wide"
       >
         <QuotationRequest
           embedded

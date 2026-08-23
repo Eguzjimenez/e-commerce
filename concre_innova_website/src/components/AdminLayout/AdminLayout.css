@@ -8,28 +8,20 @@
 
 .admin-sidebar {
   margin: 24px 0 24px 24px;
-  background: var(--forest-ink);
-  border: 1px solid rgba(203, 182, 160, 0.18);
-  border-radius: var(--radius-md);
+  background: linear-gradient(165deg, var(--forest-ink) 0%, #0b1712 100%);
+  border: 1px solid rgba(169, 212, 194, 0.18);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
   color: var(--on-dark);
   padding: 26px;
   display: flex;
   flex-direction: column;
   gap: 30px;
-}
-
-.admin-brand-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.admin-brand-mark {
-  width: 34px;
-  height: 34px;
-  background:
-    linear-gradient(135deg, var(--sage), var(--laurel));
-  border: 1px solid rgba(var(--paper-rgb), 0.24);
+  position: sticky;
+  top: 24px;
+  align-self: flex-start;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
 }
 
 .admin-sidebar-brand h2 {
@@ -53,26 +45,46 @@
 
 .admin-nav-link {
   position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
   border: 1px solid transparent;
   border-radius: var(--radius-md);
   color: var(--on-dark-muted);
   font-size: 0.9rem;
   font-weight: 700;
-  padding: 12px 14px;
+  padding: 11px 14px;
   text-decoration: none;
-  transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
+  transition: background 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.admin-nav-icon {
+  flex-shrink: 0;
+  opacity: 0.75;
+  transition: opacity 180ms ease;
 }
 
 .admin-nav-link:hover {
   background: rgba(var(--paper-rgb), 0.08);
-  border-color: rgba(203, 182, 160, 0.18);
+  border-color: rgba(169, 212, 194, 0.18);
   color: var(--on-dark);
+  transform: translateX(2px);
+}
+
+.admin-nav-link:hover .admin-nav-icon {
+  opacity: 1;
 }
 
 .admin-nav-link.active {
   background: var(--paper);
   border-color: var(--paper);
   color: var(--ink);
+  box-shadow: var(--shadow-soft);
+}
+
+.admin-nav-link.active .admin-nav-icon {
+  opacity: 1;
+  color: var(--clay);
 }
 
 .admin-nav-link.active::before {
@@ -82,6 +94,7 @@
   top: 8px;
   bottom: 8px;
   width: 3px;
+  border-radius: 2px;
   background: var(--clay);
 }
 
@@ -206,9 +219,18 @@
 .admin-content .admin-quotation-detail {
   background: var(--paper);
   border: 1px solid var(--line);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   box-shadow: none;
   color: var(--ink);
+  transition: box-shadow 200ms ease;
+}
+
+.admin-content .admin-category-card:hover,
+.admin-content .admin-type-card:hover,
+.admin-content .report-summary-card:hover,
+.admin-content .statistics-summary-card:hover,
+.admin-content .statistics-card:hover {
+  box-shadow: var(--shadow-soft);
 }
 
 .admin-content .admin-category-header h3,
@@ -307,7 +329,7 @@
 .admin-content .order-status-badge,
 .admin-content .quotation-status,
 .admin-content .badge {
-  border-radius: 1px;
+  border-radius: 999px;
   font-weight: 800;
 }
 
@@ -317,7 +339,7 @@
 .admin-content .status-entregado,
 .admin-content .quotation-status.respondida,
 .admin-content .badge-green {
-  background: rgba(37, 108, 61, 0.1);
+  background: rgba(37, 108, 61, 0.16);
   color: var(--success);
 }
 
@@ -325,7 +347,7 @@
 .admin-content .status-pendiente,
 .admin-content .quotation-status.pendiente,
 .admin-content .badge-yellow {
-  background: rgba(154, 101, 8, 0.1);
+  background: rgba(154, 101, 8, 0.18);
   color: var(--warning);
 }
 
@@ -335,7 +357,7 @@
 .admin-content .status-cancelado,
 .admin-content .quotation-status.cerrada,
 .admin-content .badge-red {
-  background: rgba(155, 47, 34, 0.1);
+  background: rgba(155, 47, 34, 0.16);
   color: var(--danger);
 }
 
@@ -343,8 +365,8 @@
 .admin-content .status-enviado,
 .admin-content .badge-blue,
 .admin-content .badge-gray {
-  background: var(--surface-header);
-  color: var(--ink);
+  background: rgba(74, 125, 99, 0.16);
+  color: var(--clay);
 }
 
 .admin-content .admin-category-btn,
@@ -355,13 +377,25 @@
 .admin-content .action-button,
 .admin-content .admin-reports-actions button {
   min-height: 38px;
-  background: var(--forest-ink);
-  border: 1px solid var(--forest-ink);
+  background: var(--clay);
+  border: 1px solid var(--clay);
   border-radius: var(--radius-md);
   color: var(--on-dark);
   cursor: pointer;
   font-weight: 800;
   padding: 0 13px;
+  transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.admin-content .admin-category-btn:hover,
+.admin-content .admin-type-btn:hover,
+.admin-content .inventory-action-btn:hover,
+.admin-content .order-action-btn:hover,
+.admin-content .bitacora-refresh-btn:hover,
+.admin-content .action-button:hover,
+.admin-content .admin-reports-actions button:hover {
+  background: var(--terracotta-dark);
+  border-color: var(--terracotta-dark);
 }
 
 .admin-content .admin-category-btn.secondary,
@@ -371,8 +405,18 @@
 .admin-content .action-button.edit,
 .admin-content .modal-actions .secondary {
   background: var(--paper);
-  border-color: var(--forest-ink);
+  border-color: var(--line-strong);
   color: var(--ink);
+}
+
+.admin-content .admin-category-btn.secondary:hover,
+.admin-content .admin-type-btn.secondary:hover,
+.admin-content .inventory-action-btn.secondary:hover,
+.admin-content .order-action-btn.secondary:hover,
+.admin-content .action-button.edit:hover,
+.admin-content .modal-actions .secondary:hover {
+  border-color: var(--clay);
+  color: var(--clay);
 }
 
 .admin-content .admin-category-btn.danger,
@@ -554,5 +598,85 @@
 
 .admin-content .admin-table-wrapper td .admin-cell-muted {
   color: var(--muted);
+  font-size: 0.82rem;
+}
+
+/* ---------------------------------------------------------------------
+   Tarjeta de estadistica ("stat card"): reutilizada en el panel principal
+   y en cualquier vista que necesite un resumen numerico rapido (icono +
+   etiqueta + cifra + nota).
+   --------------------------------------------------------------------- */
+.dashboard-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  transition: box-shadow 200ms ease, transform 200ms ease;
+}
+
+.dashboard-card:hover {
+  box-shadow: var(--shadow-soft);
+  transform: translateY(-2px);
+}
+
+.dashboard-card > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.dashboard-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--sand);
+  color: var(--clay);
+}
+
+.dashboard-card-icon.icon-clay {
+  background: rgba(74, 125, 99, 0.16);
+  color: var(--clay);
+}
+
+.dashboard-card-icon.icon-warning {
+  background: rgba(154, 101, 8, 0.16);
+  color: var(--warning);
+}
+
+.dashboard-card-icon.icon-success {
+  background: rgba(37, 108, 61, 0.16);
+  color: var(--success);
+}
+
+.dashboard-card-icon.icon-danger {
+  background: rgba(155, 47, 34, 0.14);
+  color: var(--danger);
+}
+
+.dashboard-card span {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 700;
+}
+
+.dashboard-card p {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.dashboard-card small {
+  color: var(--soft);
   font-size: 0.82rem;
 }

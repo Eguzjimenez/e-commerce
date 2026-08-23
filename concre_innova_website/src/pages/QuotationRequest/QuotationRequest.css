@@ -1,34 +1,53 @@
 .quotation-request-page {
-  width: min(860px, calc(100% - 32px));
+  width: min(1080px, calc(100% - 32px));
   margin: 38px auto 64px;
   color: var(--ink);
 }
 
 .quotation-request-header {
-  margin-bottom: 22px;
+  margin-bottom: 28px;
 }
 
 .quotation-request-header span {
-  color: var(--laurel);
+  color: var(--clay);
   font-size: 0.8rem;
   font-weight: 700;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
 .quotation-request-header h1 {
-  margin: 5px 0 0;
+  margin: 6px 0 0;
   font-size: clamp(1.8rem, 4vw, 2.7rem);
   letter-spacing: 0;
 }
 
-.quotation-request-form {
-  padding: 26px;
-  border: 1px solid var(--line);
-  background: var(--paper);
-  box-shadow: 0 12px 32px rgba(31, 43, 47, 0.08);
+.quotation-request-header p {
+  margin: 10px 0 0;
+  max-width: 56ch;
+  color: var(--muted);
 }
 
-.quotation-request-form > label,
+.quotation-request-form {
+  display: block;
+}
+
+.quotation-request-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 24px;
+  align-items: start;
+}
+
+.quotation-request-main {
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  box-shadow: var(--shadow-soft);
+}
+
+.quotation-request-main > label,
 .quotation-images-heading strong {
   display: block;
   margin-bottom: 8px;
@@ -36,8 +55,8 @@
   font-weight: 700;
 }
 
-.quotation-request-form > label:not(:first-of-type) {
-  margin-top: 20px;
+.quotation-request-main > label:not(:first-of-type) {
+  margin-top: 22px;
 }
 
 .quotation-request-products {
@@ -69,13 +88,20 @@
   align-items: center;
   background: var(--paper);
   border: 1px solid var(--line-strong);
-  border-radius: 4px;
-  color: var(--laurel);
+  border-radius: 999px;
+  color: var(--clay);
   cursor: pointer;
   display: inline-flex;
   height: 38px;
   justify-content: center;
   width: 38px;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.quotation-request-section-heading button:hover:not(:disabled),
+.quotation-request-product-row button:hover:not(:disabled) {
+  background: var(--sand);
+  border-color: var(--clay);
 }
 
 .quotation-request-section-heading button:disabled,
@@ -86,24 +112,24 @@
 
 .quotation-request-product-list {
   display: grid;
-  gap: 9px;
-  margin-top: 15px;
+  gap: 10px;
+  margin-top: 16px;
 }
 
 .quotation-request-product-row {
   display: grid;
-  gap: 9px;
+  gap: 10px;
   grid-template-columns: minmax(0, 1fr) 100px 38px;
 }
 
 .quotation-request-product-row select,
 .quotation-request-product-row input {
   border: 1px solid var(--line-strong);
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   color: var(--ink);
   font: inherit;
   min-width: 0;
-  padding: 9px 11px;
+  padding: 10px 12px;
 }
 
 .quotation-request-product-row button {
@@ -120,15 +146,15 @@
   resize: vertical;
   padding: 13px 14px;
   border: 1px solid var(--line-strong);
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   color: var(--ink);
   font: inherit;
   line-height: 1.55;
 }
 
 .quotation-request-form textarea:focus {
-  border-color: var(--forest-500);
-  outline: 2px solid rgba(63, 111, 80, 0.16);
+  border-color: var(--clay);
+  outline: 2px solid rgba(165, 101, 47, 0.16);
 }
 
 .quotation-character-count {
@@ -153,20 +179,25 @@
   font-size: 0.8rem;
 }
 
-.quotation-file-button,
-.quotation-submit-button {
+.quotation-file-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   min-height: 42px;
   padding: 10px 16px;
-  border: 1px solid var(--forest-500);
-  border-radius: 4px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
   background: var(--paper);
-  color: var(--laurel);
+  color: var(--ink);
   cursor: pointer;
   font-weight: 700;
+  transition: border-color 160ms ease, color 160ms ease;
+}
+
+.quotation-file-button:hover {
+  border-color: var(--clay);
+  color: var(--clay);
 }
 
 #quotation-images {
@@ -192,14 +223,14 @@
   min-width: 0;
   padding: 10px;
   border: 1px solid var(--line);
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
 }
 
 .quotation-image-preview img {
   width: 72px;
   height: 62px;
   object-fit: cover;
-  border-radius: 3px;
+  border-radius: var(--radius-sm);
   background: var(--surface-muted-soft);
 }
 
@@ -235,35 +266,179 @@
   cursor: pointer;
 }
 
-.quotation-submit-button {
-  width: 100%;
-  margin-top: 24px;
-  border-color: var(--laurel);
-  background: var(--laurel);
-  color: var(--on-dark);
+/* Panel lateral "Resumen de solicitud", en la misma linea visual que el
+   carrito de cotizacion de referencia: tarjeta clara, filas con icono y
+   accion principal siempre visible. */
+.quotation-summary-card {
+  position: sticky;
+  top: 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  box-shadow: var(--shadow-soft);
 }
 
-.quotation-submit-button:disabled,
+.quotation-summary-card h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.quotation-summary-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.quotation-summary-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--sand);
+  color: var(--clay);
+}
+
+.quotation-summary-row div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.quotation-summary-label {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.quotation-summary-row strong {
+  font-size: 1.02rem;
+}
+
+.quotation-summary-pending {
+  color: var(--clay);
+}
+
+.quotation-summary-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.quotation-submit-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 16px;
+  border: 1px solid var(--clay);
+  border-radius: var(--radius-md);
+  background: var(--clay);
+  box-shadow: var(--shadow-warm);
+  color: var(--on-dark);
+  cursor: pointer;
+  font-weight: 700;
+  transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.quotation-submit-button:hover:not(:disabled) {
+  background: var(--terracotta-dark);
+  border-color: var(--terracotta-dark);
+  transform: translateY(-1px);
+}
+
+.quotation-submit-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
 .quotation-file-button:has(+ input:disabled) {
   cursor: not-allowed;
   opacity: 0.6;
 }
 
 .quotation-success {
-  margin: 20px 0 0;
+  margin: 0;
   padding: 11px 13px;
   border-left: 3px solid var(--success);
+  border-radius: var(--radius-sm);
   background: var(--sage-100);
   color: var(--success);
+  font-size: 0.86rem;
+}
+
+/* Franja de beneficios, al pie de la pagina completa (no aplica embebido). */
+.quotation-benefits {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 36px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
+.quotation-benefits > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.quotation-benefit-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--sand);
+  color: var(--clay);
+}
+
+.quotation-benefits strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.96rem;
+}
+
+.quotation-benefits p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 980px) {
+  .quotation-request-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .quotation-summary-card {
+    position: static;
+  }
+
+  .quotation-benefits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 640px) {
   .quotation-request-page {
-    width: min(100% - 20px, 860px);
+    width: min(100% - 20px, 1080px);
     margin-top: 24px;
   }
 
-  .quotation-request-form {
+  .quotation-request-main,
+  .quotation-summary-card {
     padding: 18px;
   }
 
@@ -279,11 +454,31 @@
   .quotation-request-product-row {
     grid-template-columns: minmax(0, 1fr) 82px 38px;
   }
+
+  .quotation-benefits {
+    grid-template-columns: 1fr;
+  }
 }
 
-/* Dentro del diálogo del historial, el formulario pierde el marco de página. */
+/* Dentro del dialogo del historial, el formulario pierde el marco de pagina
+   y siempre cae a una sola columna: el modal es mas angosto que la pagina
+   completa. */
 .quotation-request-page.is-embedded {
   max-width: none;
   margin: 0;
   padding: 0;
+}
+
+.quotation-request-page.is-embedded .quotation-request-layout {
+  grid-template-columns: 1fr;
+}
+
+.quotation-request-page.is-embedded .quotation-summary-card {
+  position: static;
+}
+
+.quotation-request-page.is-embedded .quotation-request-main {
+  padding: 0;
+  border: 0;
+  box-shadow: none;
 }

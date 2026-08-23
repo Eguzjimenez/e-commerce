@@ -52,17 +52,17 @@ const ESTILOS = `
     align-items: flex-start;
     gap: 24px;
     padding-bottom: 16px;
-    border-bottom: 3px solid #314d37;
+    border-bottom: 3px solid #6b9880;
   }
-  .doc-brand strong { display: block; font-size: 20px; color: #17251a; letter-spacing: -0.01em; }
+  .doc-brand strong { display: block; font-size: 20px; color: #262b28; letter-spacing: -0.01em; }
   .doc-brand span { display: block; color: #5f5749; font-size: 11px; margin-top: 3px; }
   .doc-meta { text-align: right; }
   .doc-meta .doc-type {
     display: inline-block;
     padding: 4px 12px;
     border-radius: 999px;
-    background: #e7ebdd;
-    color: #243a29;
+    background: #e8f0ec;
+    color: #3b423c;
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 0.08em;
@@ -82,7 +82,7 @@ const ESTILOS = `
   .doc-badge.pagada { background: rgba(37,108,61,.14); color: #256c3d; }
   .doc-badge.pendiente { background: rgba(154,101,8,.14); color: #9a6508; }
   .doc-badge.vencida { background: rgba(155,47,34,.14); color: #9b2f22; }
-  .doc-badge.revision { background: rgba(49,77,55,.14); color: #314d37; }
+  .doc-badge.revision { background: rgba(107,74,44,.14); color: #6b9880; }
   .doc-parties { display: flex; gap: 32px; margin: 22px 0 18px; }
   .doc-party { flex: 1; }
   .doc-party h3 {
@@ -90,7 +90,7 @@ const ESTILOS = `
     font-size: 10px;
     letter-spacing: 0.09em;
     text-transform: uppercase;
-    color: #314d37;
+    color: #6b9880;
   }
   .doc-party p { margin: 0; color: #302c25; }
   table { width: 100%; border-collapse: collapse; margin-top: 8px; }
@@ -109,9 +109,9 @@ const ESTILOS = `
   .doc-totals { margin-left: auto; margin-top: 16px; width: 260px; }
   .doc-totals tr td { border: none; padding: 4px 0; color: #5f5749; }
   .doc-totals tr.final td {
-    border-top: 2px solid #314d37;
+    border-top: 2px solid #6b9880;
     padding-top: 9px;
-    color: #17251a;
+    color: #262b28;
     font-size: 15px;
     font-weight: 800;
   }
@@ -260,7 +260,7 @@ function construirFactura(factura) {
 
   ${tablaTotales(factura.total)}
 
-  <h3 style="margin-top:26px;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:#314d37;">
+  <h3 style="margin-top:26px;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:#6b9880;">
     Pagos registrados
   </h3>
   <table>

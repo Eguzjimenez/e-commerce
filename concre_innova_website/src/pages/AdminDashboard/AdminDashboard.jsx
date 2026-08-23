@@ -1,15 +1,10 @@
 import "./AdminDashboard.css";
 import { useEffect, useState } from "react";
+import { AlertTriangle, Clock3, FileClock, Wallet } from "lucide-react";
 import AdminLayout from "../../components/AdminLayout/AdminLayout";
 import { BarChart, DonutChart, HorizontalBars } from "../../components/AdminChart/AdminChart";
 import { getDashboardMetrics, getTopProducts } from "../../services/statisticsService";
-
-function formatCurrency(value) {
-  return `$${Number(value || 0).toLocaleString("es-CR", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })}`;
-}
+import { formatCatalogPrice as formatCurrency } from "../../services/catalogPresentationService";
 
 function formatMonthLabel(periodo) {
   if (!periodo) {
@@ -75,27 +70,47 @@ function AdminDashboard() {
           <>
             <div className="admin-dashboard-cards">
               <article className="dashboard-card">
-                <span>Ventas del mes</span>
-                <p>{formatCurrency(metrics.ventasMes)}</p>
-                <small>Pedidos facturados este mes</small>
+                <span className="dashboard-card-icon icon-clay">
+                  <Wallet size={20} aria-hidden="true" />
+                </span>
+                <div>
+                  <span>Ventas del mes</span>
+                  <p>{formatCurrency(metrics.ventasMes)}</p>
+                  <small>Pedidos facturados este mes</small>
+                </div>
               </article>
 
               <article className="dashboard-card">
-                <span>Pedidos pendientes</span>
-                <p>{metrics.pedidosPendientes}</p>
-                <small>Esperando preparacion</small>
+                <span className="dashboard-card-icon icon-warning">
+                  <Clock3 size={20} aria-hidden="true" />
+                </span>
+                <div>
+                  <span>Pedidos pendientes</span>
+                  <p>{metrics.pedidosPendientes}</p>
+                  <small>Esperando preparacion</small>
+                </div>
               </article>
 
               <article className="dashboard-card">
-                <span>Cotizaciones activas</span>
-                <p>{metrics.cotizacionesPendientes}</p>
-                <small>Requieren seguimiento</small>
+                <span className="dashboard-card-icon icon-success">
+                  <FileClock size={20} aria-hidden="true" />
+                </span>
+                <div>
+                  <span>Cotizaciones activas</span>
+                  <p>{metrics.cotizacionesPendientes}</p>
+                  <small>Requieren seguimiento</small>
+                </div>
               </article>
 
               <article className="dashboard-card">
-                <span>Productos con bajo stock</span>
-                <p>{metrics.productosBajoStock}</p>
-                <small>De {metrics.productosActivos} productos activos</small>
+                <span className="dashboard-card-icon icon-danger">
+                  <AlertTriangle size={20} aria-hidden="true" />
+                </span>
+                <div>
+                  <span>Productos con bajo stock</span>
+                  <p>{metrics.productosBajoStock}</p>
+                  <small>De {metrics.productosActivos} productos activos</small>
+                </div>
               </article>
             </div>
 

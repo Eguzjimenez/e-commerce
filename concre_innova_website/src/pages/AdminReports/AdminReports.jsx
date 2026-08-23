@@ -6,7 +6,10 @@ import PaginationControls from "../../components/PaginationControls/PaginationCo
 import { descargarDocumento } from "../../services/documentService";
 import { AreaChart, BarChart, HorizontalBars } from "../../components/AdminChart/AdminChart";
 import { getCatalogCategories } from "../../services/catalogService";
-import { normalizeCatalogCategories } from "../../services/catalogPresentationService";
+import {
+  formatCatalogPrice as formatCurrency,
+  normalizeCatalogCategories,
+} from "../../services/catalogPresentationService";
 import { getFrequentClients } from "../../services/statisticsService";
 import {
   buildReportCsv,
@@ -42,13 +45,6 @@ function previousRange(desde, hasta) {
   inicioAnterior.setDate(inicioAnterior.getDate() - (dias - 1));
 
   return { desde: toInputDate(inicioAnterior), hasta: toInputDate(finAnterior) };
-}
-
-function formatCurrency(value) {
-  return `$${Number(value || 0).toLocaleString("es-CR", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })}`;
 }
 
 function formatShortDate(value) {

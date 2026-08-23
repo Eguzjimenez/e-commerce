@@ -26,7 +26,7 @@
 
 .home-hero-overlay {
   background:
-    linear-gradient(90deg, rgba(22, 20, 15, 0.72) 0%, rgba(23, 37, 26, 0.46) 42%, rgba(22, 20, 15, 0.2) 100%),
+    linear-gradient(90deg, rgba(22, 20, 15, 0.72) 0%, rgba(38, 43, 40, 0.46) 42%, rgba(22, 20, 15, 0.2) 100%),
     linear-gradient(180deg, rgba(22, 20, 15, 0.14) 0%, rgba(22, 20, 15, 0.42) 100%);
 }
 
@@ -60,7 +60,7 @@
   height: 8px;
   background: var(--clay);
   border-radius: 999px;
-  box-shadow: 0 0 0 4px rgba(166, 106, 67, 0.18);
+  box-shadow: 0 0 0 4px rgba(74, 125, 99, 0.18);
 }
 
 .home-hero h1 {
@@ -776,7 +776,7 @@
   }
 
   .home-carousel-dots button {
-    background: rgba(23, 37, 26, 0.24);
+    background: rgba(38, 43, 40, 0.24);
   }
 
   .home-carousel-dots button.active {

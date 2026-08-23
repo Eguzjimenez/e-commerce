@@ -82,7 +82,7 @@
 
 /* Linea de referencia con el promedio de la serie. */
 .admin-chart-average-line {
-  stroke: var(--clay);
+  stroke: var(--chart-1);
   stroke-width: 1.5;
   stroke-dasharray: 5 4;
 }
@@ -90,7 +90,7 @@
 .admin-chart-average-label {
   font-size: 10px;
   font-weight: 700;
-  fill: var(--clay);
+  fill: var(--chart-1);
 }
 
 .admin-chart-bar {
@@ -137,21 +137,21 @@
 .admin-chart-line-path,
 .admin-chart-area-line {
   fill: none;
-  stroke: var(--laurel);
+  stroke: var(--chart-1);
   stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 .admin-chart-line-area {
-  fill: rgba(49, 77, 55, 0.12);
+  fill: rgba(74, 125, 99, 0.14);
   stroke: none;
 }
 
 .admin-chart-line-dot,
 .admin-chart-area-dot {
   fill: var(--paper);
-  stroke: var(--laurel);
+  stroke: var(--chart-1);
   stroke-width: 3;
   transition: r 160ms ease;
 }
@@ -190,12 +190,12 @@
 
 .admin-chart-donut-track {
   fill: none;
-  stroke: var(--sand);
+  stroke: rgba(138, 90, 7, 0.22);
 }
 
 .admin-chart-donut-value {
   fill: none;
-  stroke: var(--laurel);
+  stroke: var(--success);
   stroke-linecap: round;
   transition: stroke-dasharray 620ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -248,7 +248,7 @@
 }
 
 .admin-chart-hbar-row:first-child .admin-chart-hbar-rank {
-  background: var(--laurel);
+  background: var(--chart-1);
   color: var(--paper);
 }
 
