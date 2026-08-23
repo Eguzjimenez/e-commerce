@@ -411,7 +411,7 @@
   align-items: center;
   gap: 7px;
   margin: 0 0 8px;
-  color: var(--forest-ink);
+  color: var(--heading);
   font-size: 0.92rem;
 }
 

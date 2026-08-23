@@ -30,6 +30,16 @@
   --cream-50: var(--paper);
   --cream-100: var(--linen);
   --ink: var(--soil-black);
+  /* --forest-ink cumplia dos papeles: superficie oscura y color de titular. En
+     el tema oscuro gana el de superficie y los titulares quedaban en 1.07:1.
+     Estos tokens separan el papel de texto del de fondo. */
+  --heading: var(--forest-ink);
+  --accent-text: var(--terracotta-dark);
+  /* Relleno de acento y su texto. El par anterior (--clay con --on-dark) daba
+     4.42:1 en claro y 2.63:1 en oscuro, donde --clay se aclara y el texto
+     seguia siendo casi blanco. Cada tema elige ahora la combinacion legible. */
+  --accent-fill: var(--terracotta-dark);
+  --on-accent: var(--on-dark);
   --muted: var(--muted-warm);
   --soft: var(--soft-warm);
   --terracotta: var(--clay);
@@ -43,7 +53,10 @@
   --blue-muted: var(--sand);
   --danger: #9b2f22;
   --success: #256c3d;
-  --warning: #8a5a07;
+  /* Sobre su propio distintivo tintado, y con la tarjeta seleccionada debajo,
+     #8a5a07 caia a 4.22:1. Este tono cumple con margen (4.91:1 en el peor caso,
+     6.6:1 sobre papel) sin cambio de matiz apreciable. */
+  --warning: #7d5106;
   --radius: 10px;
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -90,6 +103,12 @@
   --bark: #e0e1dc;
   --muted-warm: #c2c6c2;
   --soft-warm: #adb3ae;
+  /* Sobre superficies oscuras el titular usa la tinta clara y el rotulo el
+     verde salvia: 5.9:1 incluso sobre la banda tintada. */
+  --heading: var(--soil-black);
+  --accent-text: var(--sage);
+  --accent-fill: var(--clay);
+  --on-accent: var(--forest-ink);
   --line: #4c4e4f;
   --line-strong: #7b7e7f;
 
@@ -263,10 +282,10 @@ p {
 .register-btn,
 .forgot-btn,
 .admin-primary-button {
-  background: var(--clay);
-  border: 1px solid var(--clay);
+  background: var(--accent-fill);
+  border: 1px solid var(--accent-fill);
   box-shadow: var(--shadow-warm);
-  color: var(--on-dark);
+  color: var(--on-accent);
 }
 
 .btn:hover,
@@ -364,13 +383,17 @@ optgroup {
   white-space: nowrap;
 }
 
+/* Rotulos de seccion. Sobre --paper el verde medio bastaba, pero sobre las
+   superficies tintadas (banda del inicio, tarjetas) caia a 3.87:1, bajo el
+   minimo AA de 4.5:1 para texto normal. El verde profundo cumple sobre ambos
+   fondos: 6.53:1 en papel y 5.53:1 en la banda. */
 .product-category,
 .home-section-kicker,
 .favorites-eyebrow,
 .cart-eyebrow,
 .checkout-eyebrow,
 .auth-heading span {
-  color: var(--clay);
+  color: var(--accent-text);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0;
@@ -435,7 +458,7 @@ optgroup {
 .cart-product-preview img,
 .main-img,
 .img-gallery img {
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
   background: var(--catalog-media-bg);
 }

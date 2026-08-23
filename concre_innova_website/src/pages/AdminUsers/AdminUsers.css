@@ -240,10 +240,10 @@
 }
 
 .admin-primary-button {
-  background: var(--clay);
+  background: var(--accent-fill);
   border: 0;
   border-radius: var(--radius-md);
-  color: var(--on-dark);
+  color: var(--on-accent);
   cursor: pointer;
   font-weight: 800;
   padding: 12px 20px;

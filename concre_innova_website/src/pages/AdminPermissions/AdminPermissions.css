@@ -45,11 +45,11 @@
 .admin-permissions-toolbar .admin-primary-button {
   min-height: 46px;
   padding: 0 22px;
-  border: 1px solid var(--clay);
+  border: 1px solid var(--accent-fill);
   border-radius: var(--radius-sm);
-  background: var(--clay);
+  background: var(--accent-fill);
   box-shadow: none;
-  color: var(--on-dark);
+  color: var(--on-accent);
   font-size: 0.94rem;
   font-weight: 700;
 }
@@ -96,7 +96,7 @@
 
 .admin-permission-group h2 {
   margin: 0 0 2px;
-  color: var(--forest-ink);
+  color: var(--heading);
   font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 1.5rem;
   font-weight: 600;
@@ -161,7 +161,7 @@
 }
 
 .admin-permissions-count strong {
-  color: var(--forest-ink);
+  color: var(--heading);
   font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 1.6rem;
   font-weight: 600;
@@ -190,7 +190,7 @@
   border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--surface-muted-soft);
-  color: var(--soft);
+  color: var(--muted);
   font-size: 0.78rem;
   font-weight: 700;
 }

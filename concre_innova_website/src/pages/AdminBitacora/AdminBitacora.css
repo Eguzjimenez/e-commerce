@@ -47,10 +47,10 @@
 }
 
 .bitacora-refresh-btn {
-  background: var(--clay);
-  border: 1px solid var(--clay);
+  background: var(--accent-fill);
+  border: 1px solid var(--accent-fill);
   border-radius: var(--radius-md);
-  color: var(--on-dark);
+  color: var(--on-accent);
   cursor: pointer;
   font-weight: 800;
   padding: 12px 18px;
@@ -157,7 +157,7 @@
 
 .badge-blue {
   background: rgba(74, 125, 99, 0.16);
-  color: var(--clay);
+  color: var(--accent-text);
 }
 
 .badge-green {

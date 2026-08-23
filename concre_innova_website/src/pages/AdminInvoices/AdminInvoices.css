@@ -302,7 +302,7 @@
 }
 
 .admin-invoice-row-foot strong {
-  color: var(--forest-ink);
+  color: var(--heading);
   font-size: 1.05rem;
 }
 
@@ -322,7 +322,7 @@
 }
 
 .admin-invoice-detail-head strong {
-  color: var(--forest-ink);
+  color: var(--heading);
   font-size: 1.4rem;
 }
 

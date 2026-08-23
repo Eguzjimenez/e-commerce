@@ -31,7 +31,6 @@ const MAX_IMAGES = 5;
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 const MAX_REQUESTED_PRODUCTS = 50;
 const MAX_NOTE_LENGTH = 160;
-const MAX_FINISH_LENGTH = 40;
 const ALLOWED_IMAGE_TYPES = new Set([
   "image/jpeg",
   "image/jpg",
@@ -84,14 +83,15 @@ const TRUST_ITEMS = [
   },
 ];
 
-/** Tonos conocidos del catálogo; cualquier otro texto usa la muestra neutra. */
-const FINISH_SWATCHES = [
-  [/antracit|grafit|negro/i, "#2f3336"],
-  [/arena|beige|crema/i, "#d8c9a3"],
-  [/terracot|ladrillo|rojiz/i, "#a5624a"],
-  [/blanco|marfil/i, "#f2efe9"],
-  [/verde|oliva/i, "#4f6b4f"],
-  [/gris|concreto|natural/i, "#9a9a95"],
+/** Acabados que se pueden pedir. El cliente elige de esta lista en lugar de
+    escribir un texto libre que despues nadie sabe interpretar. */
+const FINISH_OPTIONS = [
+  { nombre: "Concreto natural", color: "#9a9a95" },
+  { nombre: "Antracita", color: "#2f3336" },
+  { nombre: "Arena", color: "#d8c9a3" },
+  { nombre: "Terracota", color: "#a5624a" },
+  { nombre: "Blanco", color: "#f2efe9" },
+  { nombre: "Verde oliva", color: "#4f6b4f" },
 ];
 
 let productRowSequence = 0;
@@ -100,10 +100,9 @@ function formatFileSize(size) {
   return `${(Number(size) / (1024 * 1024)).toFixed(2)} MB`;
 }
 
-function getFinishSwatch(texto) {
-  const valor = String(texto || "").trim();
-  const encontrado = FINISH_SWATCHES.find(([patron]) => patron.test(valor));
-  return encontrado ? encontrado[1] : "var(--surface-muted)";
+function getFinishSwatch(nombre) {
+  const encontrado = FINISH_OPTIONS.find((opcion) => opcion.nombre === nombre);
+  return encontrado ? encontrado.color : "var(--surface-muted)";
 }
 
 function getResponseItems(response) {
@@ -125,13 +124,13 @@ function normalizeProduct(product) {
   };
 }
 
-function createProductRow(idProducto = "", material = "") {
+function createProductRow(idProducto = "") {
   productRowSequence += 1;
   return {
     key: productRowSequence,
     idProducto,
     cantidad: 1,
-    acabado: material,
+    acabado: "",
     nota: "",
     notaAbierta: false,
   };
@@ -252,7 +251,7 @@ function QuotationRequest({ embedded = false, onSubmitted } = {}) {
         setAvailableProducts(products);
         setRequestedProducts(
           products.length > 0
-            ? [createProductRow(products[0].idProducto, products[0].material)]
+            ? [createProductRow(products[0].idProducto)]
             : []
         );
       } catch (error) {
@@ -365,13 +364,9 @@ function QuotationRequest({ embedded = false, onSubmitted } = {}) {
   };
 
   const addProductRow = (idProducto = "") => {
-    const producto = productsById.get(Number(idProducto));
     setRequestedProducts((currentRows) => [
       ...currentRows,
-      createProductRow(
-        idProducto || availableProducts[0]?.idProducto || "",
-        producto?.material || availableProducts[0]?.material || ""
-      ),
+      createProductRow(idProducto || availableProducts[0]?.idProducto || ""),
     ]);
     clearConfirmation();
   };
@@ -510,10 +505,7 @@ function QuotationRequest({ embedded = false, onSubmitted } = {}) {
       setRequestedProducts(
         availableProducts.length > 0
           ? [
-              createProductRow(
-                availableProducts[0].idProducto,
-                availableProducts[0].material
-              ),
+              createProductRow(availableProducts[0].idProducto),
             ]
           : []
       );
@@ -623,21 +615,13 @@ function QuotationRequest({ embedded = false, onSubmitted } = {}) {
                                 aria-label={`Producto ${index + 1}`}
                                 value={row.idProducto}
                                 required
-                                onChange={(event) => {
-                                  const nuevo = productsById.get(
-                                    Number(event.target.value)
-                                  );
+                                onChange={(event) =>
                                   updateProductRow(
                                     row.key,
                                     "idProducto",
                                     event.target.value
-                                  );
-                                  updateProductRow(
-                                    row.key,
-                                    "acabado",
-                                    nuevo?.material || ""
-                                  );
-                                }}
+                                  )
+                                }
                                 disabled={submitting}
                               >
                                 <option value="">Seleccionar producto</option>
@@ -703,11 +687,8 @@ function QuotationRequest({ embedded = false, onSubmitted } = {}) {
                                     background: getFinishSwatch(row.acabado),
                                   }}
                                 />
-                                <input
-                                  type="text"
-                                  maxLength={MAX_FINISH_LENGTH}
+                                <select
                                   aria-label={`Color o acabado ${index + 1}`}
-                                  placeholder="Color o acabado"
                                   value={row.acabado}
                                   onChange={(event) =>
                                     updateProductRow(
@@ -717,7 +698,17 @@ function QuotationRequest({ embedded = false, onSubmitted } = {}) {
                                     )
                                   }
                                   disabled={submitting}
-                                />
+                                >
+                                  <option value="">Elegir color</option>
+                                  {FINISH_OPTIONS.map((opcion) => (
+                                    <option
+                                      key={opcion.nombre}
+                                      value={opcion.nombre}
+                                    >
+                                      {opcion.nombre}
+                                    </option>
+                                  ))}
+                                </select>
                               </div>
                             </td>
 
