@@ -138,12 +138,6 @@
   max-width: 280px;
 }
 
-.bitacora-ip {
-  color: var(--muted);
-  font-family: "Roboto Mono", Consolas, monospace;
-  font-size: 0.86rem;
-}
-
 .badge {
   border-radius: 999px;
   display: inline-block;

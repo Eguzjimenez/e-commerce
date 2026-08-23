@@ -20,9 +20,9 @@ import {
 } from "../../services/catalogService";
 import { addToCart } from "../../services/cartService";
 import heroBotanicalImage from "../../img/Hero-background.png";
-import naranjoRoadImage from "../../img/Naranjo_1.jpeg";
-import naranjoLandscapeImage from "../../img/Naranjo_2.jpeg";
-import naranjoFarmImage from "../../img/Naranjo_3.jpeg";
+import naranjoRoadImage from "../../img/Naranjo_1.png";
+import naranjoLandscapeImage from "../../img/Naranjo_2.png";
+import naranjoFarmImage from "../../img/Naranjo_3.png";
 import {
   buildCatalogModalProduct,
   buildCatalogProductSummary,
@@ -408,9 +408,10 @@ function Home() {
         </div>
 
         <div className="home-story-gallery">
-          {STORY_PHOTOS.map((foto, indice) => (
+          {STORY_PHOTOS.map((foto) => (
             <figure key={foto}>
-              <img src={foto} alt="" aria-hidden="true" />
+              {/* Decorativas y bajo el pliegue: se cargan cuando se acercan. */}
+              <img src={foto} alt="" aria-hidden="true" loading="lazy" decoding="async" />
             </figure>
           ))}
         </div>

@@ -526,11 +526,14 @@
 }
 
 /* ---- Origen ---- */
+/* Repartidas en dos columnas las fotos quedaban en 242 px de ancho. La galeria
+   ocupa ahora una fila propia a todo el ancho de la seccion: cada fotografia
+   pasa de 242x303 a cerca de 390x290, con el texto encima a una medida comoda
+   de lectura. */
 .home-story {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: 32px;
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 34px;
 }
 
 .home-story-copy h2 {
@@ -552,21 +555,22 @@
 .home-story-gallery {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+  gap: 18px;
 }
 
+/* Sin plato ni borde: la fotografia llega al filo del recuadro. */
 .home-story-gallery figure {
   margin: 0;
   overflow: hidden;
-  background: var(--paper);
-  border: 1px solid var(--line);
   border-radius: var(--radius-md);
 }
 
+/* Marco apaisado: son fotografias de paisaje, y en un recuadro vertical se
+   perdia mas de un tercio de la escena. */
 .home-story-gallery img {
   width: 100%;
   height: 100%;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
   display: block;
 }
@@ -621,6 +625,11 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     width: 100%;
   }
+
+  /* Paso intermedio: tres en fila dejaban las fotos en 226 px en tableta. */
+  .home-story-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 720px) {
@@ -636,9 +645,11 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  /* Tres en fila dejaban cada foto en 110 px de ancho. En el telefono se
+     apilan y cada una ocupa el ancho util de la pantalla. */
   .home-story-gallery {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
   }
 }
 

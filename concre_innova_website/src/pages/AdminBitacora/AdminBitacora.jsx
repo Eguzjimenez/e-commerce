@@ -25,6 +25,17 @@ function getBadge(operacion) {
   return OPERACION_BADGE[key] || { label: operacion, color: "badge-gray" };
 }
 
+/**
+ * El API guarda el rol dentro de la descripcion ("... | Rol: Administrador (1)").
+ * El registro completo se conserva en la bitacora; aqui solo se oculta ese
+ * fragmento, que no aporta nada a quien lee la tabla.
+ */
+function sinRol(descripcion) {
+  if (!descripcion) return "-";
+  const limpia = descripcion.replace(/\s*\|\s*Rol:[^|]*/gi, "").trim();
+  return limpia || "-";
+}
+
 function formatFecha(fechaStr) {
   if (!fechaStr) return "-";
   const d = new Date(fechaStr);
@@ -149,17 +160,16 @@ function AdminBitacora() {
                 <th>Operación</th>
                 <th>Tabla afectada</th>
                 <th>Descripción</th>
-                <th>IP</th>
               </tr>
             </thead>
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan="7" className="admin-empty-row">Cargando...</td>
+                  <td colSpan="6" className="admin-empty-row">Cargando...</td>
                 </tr>
               ) : filtered.length === 0 ? (
                 <tr>
-                  <td colSpan="7" className="admin-empty-row">No hay registros.</td>
+                  <td colSpan="6" className="admin-empty-row">No hay registros.</td>
                 </tr>
               ) : (
                 filtered.map((r) => {
@@ -176,8 +186,7 @@ function AdminBitacora() {
                         <span className={`badge ${badge.color}`}>{badge.label}</span>
                       </td>
                       <td>{r.tablaAfectada || "-"}</td>
-                      <td className="bitacora-desc">{r.descripcion || "-"}</td>
-                      <td className="bitacora-ip">{r.ipUsuario || "-"}</td>
+                      <td className="bitacora-desc">{sinRol(r.descripcion)}</td>
                     </tr>
                   );
                 })
