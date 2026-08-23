@@ -145,9 +145,9 @@
 }
 
 .quotation-table th {
-  padding: 13px 12px;
+  padding: 12px 10px;
   background: var(--surface-muted-soft);
-  color: var(--soft);
+  color: var(--muted);
   font-size: 0.88rem;
   font-weight: 700;
   text-align: left;
@@ -163,7 +163,7 @@
 }
 
 .quotation-table td {
-  padding: 14px 12px;
+  padding: 12px 10px;
   border-top: 1px solid var(--line);
   vertical-align: middle;
 }
@@ -178,7 +178,7 @@
   gap: 16px;
   /* Con la miniatura mas grande, el selector se quedaba sin ancho y recortaba
      el nombre del producto. */
-  min-width: 280px;
+  min-width: 196px;
 }
 
 .quotation-thumb {
@@ -186,8 +186,8 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 84px;
-  height: 84px;
+  width: 60px;
+  height: 60px;
   overflow: hidden;
   background: var(--surface-muted-soft);
   border: 1px solid var(--line);
@@ -201,7 +201,7 @@
 }
 
 .quotation-cell-product select {
-  min-width: 150px;
+  min-width: 118px;
   width: 100%;
   min-height: 44px;
   padding: 0 12px;
@@ -220,7 +220,7 @@
 
 .quotation-quantity {
   display: grid;
-  grid-template-columns: 34px 48px 34px;
+  grid-template-columns: 30px 42px 30px;
   height: 42px;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
@@ -267,7 +267,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  min-width: 130px;
+  min-width: 112px;
 }
 
 .quotation-swatch {
@@ -300,7 +300,7 @@
 
 .quotation-table textarea {
   width: 100%;
-  min-width: 170px;
+  min-width: 128px;
   padding: 8px 10px;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
@@ -316,7 +316,7 @@
   align-items: center;
   gap: 7px;
   min-height: 40px;
-  padding: 0 14px;
+  padding: 0 11px;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
   background: var(--paper);
@@ -777,7 +777,7 @@
 }
 
 .quotation-help a {
-  color: var(--terracotta-dark);
+  color: var(--accent-text);
   font-size: 0.82rem;
   font-weight: 700;
 }
@@ -918,5 +918,19 @@
 
   .quotation-suggestion div {
     padding: 0 12px 12px;
+  }
+}
+
+/* A 320 px la barra de progreso no podia encogerse mas y empujaba la pagina
+   dos pixeles hacia la derecha. Los pasos se apilan y la linea conectora
+   desaparece, que a ese ancho ya no ordenaba nada. */
+@media (max-width: 560px) {
+  .quotation-steps {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .quotation-step:not(:last-child)::after {
+    display: none;
   }
 }

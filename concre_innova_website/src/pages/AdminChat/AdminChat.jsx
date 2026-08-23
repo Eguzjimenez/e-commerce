@@ -1,7 +1,8 @@
 import "./AdminChat.css";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Swal from "sweetalert2";
 import AdminLayout from "../../components/AdminLayout/AdminLayout";
+import PaginationControls from "../../components/PaginationControls/PaginationControls";
 import {
   CHAT_SENDERS,
   CHAT_STATES,
@@ -11,6 +12,8 @@ import {
   getSupportConversationsSummary,
   replySupportConversation,
 } from "../../services/chatService";
+
+const CONVERSATIONS_PER_PAGE = 10;
 
 const EMPTY_SUMMARY = {
   activas: 0,
@@ -57,6 +60,29 @@ function AdminChat() {
   const [isClosing, setIsClosing] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [summary, setSummary] = useState(EMPTY_SUMMARY);
+  const [conversationPage, setConversationPage] = useState(1);
+
+  /**
+   * La bandeja acumula conversaciones y la columna crecia sin limite hasta
+   * estirar la pagina. Se recorre por paginas del mismo tamano que el resto
+   * del panel.
+   */
+  const conversationPagination = useMemo(() => {
+    const totalItems = conversations.length;
+    const totalPages = Math.max(1, Math.ceil(totalItems / CONVERSATIONS_PER_PAGE));
+    const pageNumber = Math.min(conversationPage, totalPages);
+
+    return {
+      items: conversations.slice(
+        (pageNumber - 1) * CONVERSATIONS_PER_PAGE,
+        pageNumber * CONVERSATIONS_PER_PAGE
+      ),
+      totalItems,
+      totalPages,
+      pageNumber,
+      pageSize: CONVERSATIONS_PER_PAGE,
+    };
+  }, [conversations, conversationPage]);
 
   const loadSummary = useCallback(async (signal) => {
     try {
@@ -249,7 +275,10 @@ function AdminChat() {
                 key={filter.label}
                 type="button"
                 className={stateFilter === filter.value ? "active" : ""}
-                onClick={() => setStateFilter(filter.value)}
+                onClick={() => {
+                  setStateFilter(filter.value);
+                  setConversationPage(1);
+                }}
               >
                 {filter.label}
               </button>
@@ -267,7 +296,7 @@ function AdminChat() {
           )}
 
           <div className="admin-chat-conversations">
-            {conversations.map((conversation) => (
+            {conversationPagination.items.map((conversation) => (
               <button
                 key={conversation.idChat}
                 className={`admin-chat-conversation ${
@@ -307,6 +336,14 @@ function AdminChat() {
               </button>
             ))}
           </div>
+
+          {conversationPagination.totalItems > CONVERSATIONS_PER_PAGE && (
+            <PaginationControls
+              pagination={conversationPagination}
+              isLoading={isLoadingConversations}
+              onPageChange={setConversationPage}
+            />
+          )}
         </div>
 
         <div className="admin-chat-main">

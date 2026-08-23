@@ -197,7 +197,9 @@
 .admin-invoice-badge.is-paid { background: rgba(37, 108, 61, 0.12); color: var(--success); }
 .admin-invoice-badge.is-pending { background: rgba(154, 101, 8, 0.12); color: var(--warning); }
 .admin-invoice-badge.is-overdue { background: rgba(155, 47, 34, 0.12); color: var(--danger); }
-.admin-invoice-badge.is-review { background: var(--sage-100); color: var(--forest-800); }
+/* Mismo caso que los chips del asesor: en el tema oscuro --sage-100 y
+   --forest-800 son dos tonos oscuros y la etiqueta desaparecia. */
+.admin-invoice-badge.is-review { background: var(--surface-muted); color: var(--ink); }
 
 .admin-invoice-action {
   display: inline-flex;

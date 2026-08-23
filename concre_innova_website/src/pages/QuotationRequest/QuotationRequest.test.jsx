@@ -68,7 +68,7 @@ test("walks the three steps and submits the description and reference image", as
   fireEvent.change(screen.getByLabelText("Preferencias"), {
     target: { value: "Concreto gris y acabado mate" },
   });
-  fireEvent.change(screen.getByLabelText("Adjuntar imagenes"), {
+  fireEvent.change(screen.getByLabelText("Adjuntar imágenes"), {
     target: { files: [referenceImage] },
   });
 

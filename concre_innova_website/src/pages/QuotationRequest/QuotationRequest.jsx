@@ -888,7 +888,7 @@ function QuotationRequest({ embedded = false, onSubmitted } = {}) {
 
                 <div className="quotation-images-heading">
                   <div>
-                    <strong>Imagenes de referencia</strong>
+                    <strong>Imágenes de referencia</strong>
                     <span>
                       {images.length}/{MAX_IMAGES}
                     </span>
@@ -898,7 +898,7 @@ function QuotationRequest({ embedded = false, onSubmitted } = {}) {
                     htmlFor="quotation-images"
                   >
                     <ImagePlus size={18} aria-hidden="true" />
-                    Adjuntar imagenes
+                    Adjuntar imágenes
                   </label>
                   <input
                     ref={fileInputRef}

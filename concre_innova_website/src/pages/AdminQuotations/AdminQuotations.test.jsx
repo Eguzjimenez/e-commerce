@@ -114,7 +114,7 @@ test("allows sales staff to approve and convert an accepted quotation", async ()
     expect(convertQuotationToOrder).toHaveBeenCalledWith(12)
   );
   expect(
-    await screen.findByText("Pedido formal asociado: #31")
+    await screen.findByText("Pedido formal asociado: PED-031")
   ).toBeInTheDocument();
 });
 

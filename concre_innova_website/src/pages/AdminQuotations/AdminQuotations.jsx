@@ -18,6 +18,7 @@ import AdminLayout from "../../components/AdminLayout/AdminLayout";
 import AttendedQuotationsHistory from "../../components/AttendedQuotationsHistory/AttendedQuotationsHistory";
 import { getCatalogProducts } from "../../services/catalogService";
 import { formatCatalogPrice } from "../../services/catalogPresentationService";
+import { formatOrderNumber } from "../../services/orderService";
 import {
   convertQuotationToOrder,
   getAdminQuotations,
@@ -432,7 +433,7 @@ function AdminQuotations() {
       await Swal.fire({
         icon: "success",
         title: "Pedido creado",
-        text: `Pedido #${result.idPedido} creado por ${formatCatalogPrice(
+        text: `${formatOrderNumber(result.idPedido)} creado por ${formatCatalogPrice(
           result.total
         )}.`,
       });
@@ -868,7 +869,7 @@ function AdminQuotations() {
             </div>
             {selectedQuotation.idPedido && (
               <p className="admin-quotation-order">
-                Pedido formal asociado: #{selectedQuotation.idPedido}
+                Pedido formal asociado: {formatOrderNumber(selectedQuotation.idPedido)}
               </p>
             )}
             {!canRespond && !canResolve && !canConvert && !selectedQuotation.idPedido && (

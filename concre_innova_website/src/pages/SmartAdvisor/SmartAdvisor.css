@@ -210,8 +210,10 @@
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: var(--forest-700);
-  color: var(--paper);
+  /* --forest-700 sobre --paper: en el tema oscuro ambos son tonos oscuros y el
+     numero desaparecia. */
+  background: var(--accent-fill);
+  color: var(--on-accent);
   font-size: 0.82rem;
   font-weight: 800;
 }
@@ -535,11 +537,13 @@
   list-style: none;
 }
 
+/* --sage-100 y --forest-700 son ambos tonos oscuros en el tema oscuro: el chip
+   quedaba en 1.16:1, ilegible. */
 .advisor-answer-chips li {
   padding: 4px 11px;
   border-radius: 999px;
-  background: var(--sage-100);
-  color: var(--forest-700);
+  background: var(--surface-muted);
+  color: var(--ink);
   font-size: 0.79rem;
   font-weight: 700;
 }
@@ -639,7 +643,7 @@
 }
 
 .advisor-recommendation-category {
-  color: var(--clay);
+  color: var(--accent-text);
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.08em;

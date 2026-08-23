@@ -872,9 +872,16 @@
   display: none;
 }
 
+/* El dialogo crecia paso a paso (624 px en la bienvenida, 762 en la primera
+   pregunta, 860 en las siguientes) y los botones se movian bajo el cursor.
+   Con una altura estable el marco deja de saltar y el contenido que sobra se
+   desplaza dentro. */
 .advisor-in-modal .advisor-page {
   background: none;
   padding-bottom: 0;
+  min-height: min(82vh, 735px);
+  display: flex;
+  flex-direction: column;
 }
 
 .advisor-in-modal .advisor-body {

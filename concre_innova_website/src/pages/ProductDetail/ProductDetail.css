@@ -15,12 +15,17 @@
    estiraba hasta la altura de la ficha y el relleno sobrante se pintaba con un
    tono distinto al del propio marco, así que la imagen se leía como un bloque
    pegado encima en vez de formar parte de la tarjeta. */
+/* Sin proporcion fija: el recuadro se ajusta a la fotografia. Con 1/1 las fotos
+   apaisadas o verticales perdian hasta un tercio de la pieza, que es justo lo
+   que la persona viene a ver. */
 .product-detail-media {
   width: 100%;
-  aspect-ratio: 1 / 1;
   box-sizing: border-box;
   display: grid;
   place-items: center;
+  /* Sin esto el recuadro se estira a la altura de la columna de datos y queda
+     una franja de fondo bajo la fotografia. */
+  align-self: start;
   padding: 0;
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
@@ -28,11 +33,17 @@
   overflow: hidden;
 }
 
+/* .product-visual impone un recuadro cuadrado que sirve a las tarjetas del
+   catalogo, pero en la ficha recortaba la pieza. Se anula con un selector mas
+   especifico para que el recuadro siga a la fotografia. */
+.product-detail-media.product-visual {
+  aspect-ratio: auto;
+}
+
 .product-detail-media.product-visual img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
+  height: auto;
+  display: block;
   border-radius: var(--radius-sm);
   background: transparent;
 }

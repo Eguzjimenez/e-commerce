@@ -78,9 +78,11 @@
   min-height: 44px;
 }
 
+/* Usaba --ink de fondo con --on-dark de texto: en el tema oscuro --ink es la
+   tinta clara, asi que quedaba texto casi blanco sobre fondo casi blanco. */
 .quotation-history-filters button.search {
-  background: var(--ink);
-  color: var(--on-dark);
+  background: var(--accent-fill);
+  color: var(--on-accent);
   padding: 9px 16px;
 }
 
