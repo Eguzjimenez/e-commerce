@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import Logo from "../../components/Logo/Logo";
 import "./ForgotPassword.css";
 import Swal from "sweetalert2";
 import {
@@ -100,7 +101,7 @@ function ForgotPassword() {
     <div className="forgot-wrapper">
       <div className="forgot-card">
         <div className="forgot-logo">
-          <span className="logo-icon">CI</span>
+          <Logo size={42} className="auth-brand-logo" />
           <span className="logo-text">Concre Innova</span>
         </div>
 

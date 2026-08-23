@@ -5,6 +5,7 @@ import AdminLayout from "../../components/AdminLayout/AdminLayout";
 import PaginationControls from "../../components/PaginationControls/PaginationControls";
 import {
   cancelOrder,
+  formatOrderNumber,
   getAdminOrderDetail,
   getAdminOrders,
   updateOrderStatus,
@@ -165,7 +166,7 @@ function AdminOrders() {
     const result = await Swal.fire({
       icon: "warning",
       title: "Cancelar pedido",
-      text: `Deseas cancelar el pedido #${order.idPedido}?`,
+      text: `Deseas cancelar el ${formatOrderNumber(order.idPedido)}?`,
       showCancelButton: true,
       confirmButtonText: "Si, cancelar",
       cancelButtonText: "Volver",
@@ -253,7 +254,7 @@ function AdminOrders() {
 
               {!loading && orderList.map((order) => (
                 <tr key={order.idPedido}>
-                  <td>{`PED-${String(order.idPedido).padStart(3, "0")}`}</td>
+                  <td>{formatOrderNumber(order.idPedido)}</td>
                   <td>{order.nombreCliente}</td>
                   <td>{new Date(order.fechaPedido).toLocaleDateString()}</td>
                   <td>{formatCatalogPrice(order.total)}</td>
@@ -319,7 +320,7 @@ function AdminOrders() {
 
               {!viewLoading && viewOrder && (
                 <div className="admin-view-order">
-                  <p><strong>Pedido:</strong> {`PED-${String(viewOrder.idPedido).padStart(3, "0")}`}</p>
+                  <p><strong>Pedido:</strong> {formatOrderNumber(viewOrder.idPedido)}</p>
                   <p><strong>Fecha:</strong> {new Date(viewOrder.fechaPedido).toLocaleString()}</p>
                   <p><strong>Estado:</strong> {viewOrder.estado}</p>
                   <p><strong>Cliente:</strong> {viewOrder.nombreCliente}</p>
@@ -364,7 +365,7 @@ function AdminOrders() {
           <div className="admin-modal-backdrop" onClick={closeEditModal}>
             <div className="admin-modal" onClick={(event) => event.stopPropagation()}>
               <div className="admin-modal-header">
-                <h3>{`Actualizar estado - PED-${String(editOrder.idPedido).padStart(3, "0")}`}</h3>
+                <h3>{`Actualizar estado - ${formatOrderNumber(editOrder.idPedido)}`}</h3>
                 <button className="admin-modal-close" onClick={closeEditModal} disabled={saving}>
                   ×
                 </button>

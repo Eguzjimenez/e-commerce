@@ -508,6 +508,51 @@
   }
 }
 
+/* En telefono el menu lateral se apilaba encima del contenido conservando
+   position: sticky y una altura de casi toda la pantalla: para llegar al
+   trabajo habia que recorrer catorce enlaces. Aqui se convierte en una cinta
+   horizontal de secciones y el contenido queda a la vista de inmediato. */
+@media (max-width: 720px) {
+  .admin-sidebar {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    margin: 12px;
+    padding: 16px;
+    gap: 16px;
+    align-self: stretch;
+  }
+
+  .admin-sidebar-brand h2 {
+    font-size: 1.35rem;
+  }
+
+  .admin-sidebar-brand p {
+    margin-top: 4px;
+    font-size: 0.8rem;
+  }
+
+  .admin-sidebar-nav {
+    display: flex;
+    flex-direction: row;
+    grid-template-columns: none;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    scrollbar-width: thin;
+  }
+
+  .admin-nav-link {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 10px 13px;
+  }
+
+  .admin-main {
+    padding: 12px;
+  }
+}
+
 :root[data-theme="oscuro"] input,
 :root[data-theme="oscuro"] select,
 :root[data-theme="oscuro"] textarea {

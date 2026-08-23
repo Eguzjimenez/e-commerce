@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
 import "sweetalert2/dist/sweetalert2.min.css";
+import Logo from "../../components/Logo/Logo";
 import { login as loginUser } from "../../services/authService";
 import { ADMIN_ROUTES } from "../../routes/routes";
 import "./Login.css";
@@ -69,7 +70,7 @@ function Login() {
     <div className="login-wrapper">
       <div className="login-card">
         <div className="login-logo">
-          <span className="logo-icon">CI</span>
+          <Logo size={42} className="auth-brand-logo" />
           <span className="logo-text">Concre Innova</span>
         </div>
 

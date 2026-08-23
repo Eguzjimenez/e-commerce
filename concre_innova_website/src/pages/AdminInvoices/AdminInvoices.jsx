@@ -8,6 +8,7 @@ import PaginationControls from "../../components/PaginationControls/PaginationCo
 import { useDebouncedValue } from "../../hooks/useDebouncedValue";
 import { formatCatalogPrice } from "../../services/catalogPresentationService";
 import { DEFAULT_PAGINATION } from "../../services/paginationService";
+import { formatOrderNumber } from "../../services/orderService";
 import { descargarDocumento } from "../../services/documentService";
 import {
   INVOICE_PAGE_SIZE,
@@ -307,7 +308,7 @@ function AdminInvoices() {
                     <tr key={factura.idVenta}>
                       <td>
                         <strong>#{factura.idVenta}</strong>
-                        <span className="admin-invoices-sub">Pedido #{factura.idPedido}</span>
+                        <span className="admin-invoices-sub">{formatOrderNumber(factura.idPedido)}</span>
                       </td>
                       <td>
                         <strong>{factura.cliente || "Sin cliente"}</strong>
@@ -413,7 +414,7 @@ function AdminInvoices() {
               <div>
                 <dt>Pedido</dt>
                 <dd>
-                  #{detalle.idPedido} · {detalle.estadoPedido}
+                  {formatOrderNumber(detalle.idPedido)} · {detalle.estadoPedido}
                 </dd>
               </div>
               <div>

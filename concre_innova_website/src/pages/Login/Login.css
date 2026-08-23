@@ -55,16 +55,11 @@
   margin-bottom: 28px;
 }
 
-.logo-icon {
-  width: 42px;
-  height: 42px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--forest-ink);
-  color: var(--on-dark);
-  font-size: 0.9rem;
-  font-weight: 800;
+/* Antes habia un cuadro con las iniciales "CI" en lugar de la marca. Ahora las
+   tres pantallas de acceso usan el mismo logotipo que la barra de navegacion. */
+.auth-brand-logo {
+  flex-shrink: 0;
+  display: block;
 }
 
 .logo-text {

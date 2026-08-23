@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
+import Logo from "../../components/Logo/Logo";
 import { registerClient } from "../../services/authService";
 import { getPasswordPolicyMessage } from "../../services/passwordPolicyService";
 import "./Register.css";
@@ -207,7 +208,7 @@ function Register() {
       <div className="register-card">
         <header className="register-header">
           <div className="register-logo">
-            <span className="logo-icon">CI</span>
+            <Logo size={42} className="auth-brand-logo" />
             <span className="logo-text">Concre Innova</span>
           </div>
           <span className="register-tag">Cuenta de cliente</span>

@@ -38,6 +38,20 @@ function normalizeOrderItems(items) {
   return Array.from(groupedItems.values());
 }
 
+/**
+ * Numero de pedido con el formato que ya usa la administracion (PED-021). El
+ * checkout mostraba "(Pedido #21)", una forma distinta para el mismo dato.
+ */
+export function formatOrderNumber(idPedido) {
+  const numero = Number(idPedido);
+
+  if (!Number.isFinite(numero) || numero <= 0) {
+    return "";
+  }
+
+  return `PED-${String(numero).padStart(3, "0")}`;
+}
+
 export function isStockItemUnavailable(stockItem) {
   const requestedQuantity = Number(stockItem?.cantidadSolicitada) || 0;
   const availableStock = Number(stockItem?.stockDisponible) || 0;

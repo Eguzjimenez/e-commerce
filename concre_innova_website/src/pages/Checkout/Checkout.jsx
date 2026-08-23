@@ -8,6 +8,7 @@ import { formatCatalogPrice } from "../../services/catalogPresentationService";
 import { getUserId, isLoggedIn } from "../../services/authService";
 import { getMyInfo, updateUserInfo } from "../../services/userService";
 import {
+  formatOrderNumber,
   isStockItemUnavailable,
   registerOrder,
   validateCartStock,
@@ -23,7 +24,6 @@ import {
   formatearPorcentajeImpuesto,
 } from "../../services/pricingService";
 import ComprobantePedido from "../../components/ComprobantePedido/ComprobantePedido";
-import { descargarDocumento } from "../../services/documentService";
 
 const CARD_PAYMENT_METHOD = "Tarjeta";
 const SINPE_PAYMENT_METHOD = "SINPE Movil";
@@ -411,7 +411,8 @@ function Checkout() {
       const totalPedido = Number(response?.total);
       const finalTotal = Number.isFinite(totalPedido) ? totalPedido : total;
       const totalText = formatCatalogPrice(finalTotal);
-      const orderIdText = response?.idPedido != null ? ` (Pedido #${response.idPedido})` : "";
+      const numeroPedido = formatOrderNumber(response?.idPedido);
+      const orderIdText = numeroPedido ? ` (${numeroPedido})` : "";
 
       setReceipt({
         idPedido: response?.idPedido ?? "N/A",
@@ -681,16 +682,11 @@ function Checkout() {
               <p className="checkout-feedback checkout-feedback-success">{mensajeExito}</p>
             )}
 
+            {/* Habia dos botones para lo mismo. Queda el que entrega el PDF
+                directamente, sin pasar por el dialogo de impresion. */}
             {receipt && (
               <div className="checkout-receipt-actions">
                 <ComprobantePedido pedido={receipt} />
-                <button
-                  className="btn checkout-receipt-btn"
-                  type="button"
-                  onClick={() => descargarDocumento("pedido", receipt)}
-                >
-                  Descargar comprobante
-                </button>
               </div>
             )}
           </section>

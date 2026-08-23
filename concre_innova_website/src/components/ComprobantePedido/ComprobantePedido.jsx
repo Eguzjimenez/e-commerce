@@ -7,6 +7,7 @@ import {
   StyleSheet,
   PDFDownloadLink,
 } from "@react-pdf/renderer";
+import { formatOrderNumber } from "../../services/orderService";
 import { desglosarImpuesto } from "../../services/pricingService";
 import "./ComprobantePedido.css";
 
@@ -250,7 +251,7 @@ function DocumentoComprobante({ pedido }) {
 
   return (
     <Document
-      title={`Comprobante de compra - Pedido #${pedido?.idPedido}`}
+      title={`Comprobante de compra - ${formatOrderNumber(pedido?.idPedido)}`}
       author="Concre Innova"
       subject="Comprobante digital de compra"
     >
@@ -263,7 +264,7 @@ function DocumentoComprobante({ pedido }) {
 
           <View style={styles.comprobante}>
             <Text style={styles.comprobanteTitulo}>COMPROBANTE DE COMPRA</Text>
-            <Text style={styles.pedidoNumero}>Pedido #{pedido?.idPedido}</Text>
+            <Text style={styles.pedidoNumero}>{formatOrderNumber(pedido?.idPedido)}</Text>
           </View>
         </View>
 
@@ -278,7 +279,7 @@ function DocumentoComprobante({ pedido }) {
 
             <View style={styles.infoFila}>
               <Text style={styles.infoLabel}>Número de pedido</Text>
-              <Text style={styles.infoValor}>#{pedido?.idPedido}</Text>
+              <Text style={styles.infoValor}>{formatOrderNumber(pedido?.idPedido)}</Text>
             </View>
 
             <View style={styles.infoFila}>
@@ -402,7 +403,7 @@ function ComprobantePedido({ pedido }) {
     <div className="comprobante-download-wrapper">
       <PDFDownloadLink
         document={<DocumentoComprobante pedido={pedido} />}
-        fileName={`Comprobante-Pedido-${pedido.idPedido}.pdf`}
+        fileName={`Comprobante-${formatOrderNumber(pedido.idPedido)}.pdf`}
         style={{ textDecoration: "none", display: "inline-flex" }}
       >
         {({ loading }) => (
