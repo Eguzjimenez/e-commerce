@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Swal from "sweetalert2";
 import { addToCart } from "../../services/cartService";
 import {
@@ -12,12 +12,16 @@ import {
   handleCatalogImageFallback,
 } from "../../services/catalogPresentationService";
 import { buildProductDetailRoute, PUBLIC_ROUTES } from "../../routes/routes";
+import PaginationControls from "../../components/PaginationControls/PaginationControls";
 import "./Favorites.css";
+
+const FAVORITES_PAGE_SIZE = 12;
 
 function Favorites() {
   const [favorites, setFavorites] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
+  const [page, setPage] = useState(1);
 
   useEffect(() => {
     let isMounted = true;
@@ -98,6 +102,17 @@ function Favorites() {
     });
   };
 
+  const totalPages = Math.max(Math.ceil(favorites.length / FAVORITES_PAGE_SIZE), 1);
+  const currentPage = Math.min(page, totalPages);
+  const pagedFavorites = useMemo(
+    () =>
+      favorites.slice(
+        (currentPage - 1) * FAVORITES_PAGE_SIZE,
+        currentPage * FAVORITES_PAGE_SIZE
+      ),
+    [favorites, currentPage]
+  );
+
   return (
     <div className="favorites-page container">
       <section className="favorites-heading">
@@ -117,7 +132,7 @@ function Favorites() {
 
       {!isLoading && favorites.length > 0 && (
         <section className="favorites-grid" aria-label="Productos favoritos">
-          {favorites.map((product) => (
+          {pagedFavorites.map((product) => (
             <article className="favorite-card" key={product.idProducto}>
               <Link
                 to={buildProductDetailRoute(product.idProducto)}
@@ -157,6 +172,13 @@ function Favorites() {
             </article>
           ))}
         </section>
+      )}
+
+      {!isLoading && favorites.length > FAVORITES_PAGE_SIZE && (
+        <PaginationControls
+          pagination={{ pageNumber: currentPage, totalPages }}
+          onPageChange={setPage}
+        />
       )}
 
       {!isLoading && favorites.length === 0 && (

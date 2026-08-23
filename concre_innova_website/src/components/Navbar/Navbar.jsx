@@ -14,6 +14,7 @@ import {
   X,
 } from "lucide-react";
 import NotificationBell from "../NotificationBell/NotificationBell";
+import Logo from "../Logo/Logo";
 import { ADMIN_ROUTES, PRIVATE_ROUTES, PUBLIC_ROUTES } from "../../routes/routes";
 import { getAuth, getUserRole, isLoggedIn, logout } from "../../services/authService";
 import {
@@ -98,8 +99,11 @@ function Navbar() {
         {authenticated && <PreferenceToggles />}
 
         <Link to={logoRoute} className="nav-brand-block">
-          <span className="nav-logo">Concre Innova</span>
-          <span className="nav-location">Naranjo, Alajuela</span>
+          <Logo size={38} className="nav-brand-logo" />
+          <span className="nav-brand-text">
+            <span className="nav-logo">Concre Innova</span>
+            <span className="nav-location">Naranjo, Alajuela</span>
+          </span>
         </Link>
 
         <div className="nav-utility-actions" aria-label="Accesos rápidos">

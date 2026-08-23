@@ -8,7 +8,7 @@
 /* ---- Plano 1: banda de contexto ---- */
 .advisor-hero {
   background:
-    radial-gradient(circle at 88% 12%, rgba(166, 106, 67, 0.32), transparent 46%),
+    radial-gradient(circle at 88% 12%, rgba(74, 125, 99, 0.32), transparent 46%),
     linear-gradient(160deg, var(--forest-900), var(--forest-700));
   color: var(--paper);
 }

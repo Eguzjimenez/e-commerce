@@ -12,25 +12,28 @@ function AdminLayout({ title, subtitle, children }) {
     <div className="admin-layout">
       <aside className="admin-sidebar">
         <div className="admin-sidebar-brand">
-          <div className="admin-brand-row">
-            <span className="admin-brand-mark" aria-hidden="true"></span>
-            <h2>Concre Innova</h2>
-          </div>
+          <h2>Concre Innova</h2>
           <p>{panelName}</p>
         </div>
 
         <nav className="admin-sidebar-nav">
-          {visibleItems.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              className={({ isActive }) =>
-                isActive ? "admin-nav-link active" : "admin-nav-link"
-              }
-            >
-              {item.label}
-            </NavLink>
-          ))}
+          {visibleItems.map((item) => {
+            const Icon = item.icon;
+
+            return (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.to === "/admin"}
+                className={({ isActive }) =>
+                  isActive ? "admin-nav-link active" : "admin-nav-link"
+                }
+              >
+                {Icon && <Icon size={18} className="admin-nav-icon" aria-hidden="true" />}
+                <span>{item.label}</span>
+              </NavLink>
+            );
+          })}
         </nav>
       </aside>
 

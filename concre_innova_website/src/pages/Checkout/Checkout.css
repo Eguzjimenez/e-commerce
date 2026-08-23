@@ -307,20 +307,22 @@
 }
 
 .checkout-warning {
-  background: rgba(179, 90, 0, 0.1);
-  border: 1px solid rgba(179, 90, 0, 0.18);
-  color: #b35a00;
+  background: rgba(138, 90, 7, 0.1);
+  border: 1px solid rgba(138, 90, 7, 0.18);
+  color: var(--warning);
   font-weight: 700;
   margin: 16px 0 0;
   padding: 12px 14px;
 }
 
 .checkout-receipt-btn {
-  background: #0f5f46;
+  background: var(--success);
+  border-color: var(--success);
 }
 
 .checkout-receipt-btn:hover {
-  background: #0b4d39;
+  background: #1c5230;
+  border-color: #1c5230;
 }
 
 .checkout-receipt-actions {
@@ -334,11 +336,11 @@
 }
 
 .checkout-feedback-stock {
-  color: #b35a00;
+  color: var(--warning);
 }
 
 .checkout-feedback-success {
-  color: #0f5f46;
+  color: var(--success);
 }
 
 @media (max-width: 640px) {

@@ -12,12 +12,15 @@ import {
   handleCatalogImageFallback,
 } from "../../services/catalogPresentationService";
 import { PRIVATE_ROUTES } from "../../routes/routes";
+import PaginationControls from "../../components/PaginationControls/PaginationControls";
 import "./History.css";
 
 const EMPTY_FILTERS = {
   fechaDesde: "",
   fechaHasta: "",
 };
+
+const HISTORY_PAGE_SIZE = 8;
 
 function formatOrderDate(value) {
   if (!value) {
@@ -86,6 +89,7 @@ function History() {
   const [reorderingOrderId, setReorderingOrderId] = useState(null);
   const [expandedOrderId, setExpandedOrderId] = useState(null);
   const [error, setError] = useState("");
+  const [page, setPage] = useState(1);
 
   const loadOrders = useCallback(async () => {
     setIsLoading(true);
@@ -96,6 +100,7 @@ function History() {
       const nextOrders = Array.isArray(response?.pedidos) ? response.pedidos : [];
       setOrders(nextOrders);
       setExpandedOrderId(null);
+      setPage(1);
     } catch (requestError) {
       setError(requestError?.message || "No fue posible cargar tus pedidos.");
     } finally {
@@ -111,6 +116,16 @@ function History() {
   const totalAmount = useMemo(
     () => orders.reduce((sum, order) => sum + (Number(order?.total) || 0), 0),
     [orders]
+  );
+  const totalPages = Math.max(Math.ceil(orders.length / HISTORY_PAGE_SIZE), 1);
+  const currentPage = Math.min(page, totalPages);
+  const pagedOrders = useMemo(
+    () =>
+      orders.slice(
+        (currentPage - 1) * HISTORY_PAGE_SIZE,
+        currentPage * HISTORY_PAGE_SIZE
+      ),
+    [orders, currentPage]
   );
 
   const handleApplyFilters = (event) => {
@@ -281,7 +296,7 @@ function History() {
 
       {!isLoading && !error && orders.length > 0 && (
         <div className="history-list">
-          {orders.map((order) => {
+          {pagedOrders.map((order) => {
             const details = Array.isArray(order?.detalle) ? order.detalle : [];
             const status = getStatusPresentation(order.estado);
             const isExpanded = expandedOrderId === order.idPedido;
@@ -391,6 +406,13 @@ function History() {
             );
           })}
         </div>
+      )}
+
+      {!isLoading && !error && orders.length > HISTORY_PAGE_SIZE && (
+        <PaginationControls
+          pagination={{ pageNumber: currentPage, totalPages }}
+          onPageChange={setPage}
+        />
       )}
     </section>
   );

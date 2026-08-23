@@ -1,5 +1,18 @@
 import "./AdminProducts.css";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  Copy,
+  Eye,
+  Layers,
+  Package,
+  Pencil,
+  Plus,
+  Ruler,
+  Search,
+  SendHorizontal,
+  Tag,
+  Trash2,
+} from "lucide-react";
 import Swal from "sweetalert2";
 import AdminLayout from "../../components/AdminLayout/AdminLayout";
 import { createTipoProducto } from "../../services/tipoProductoService";
@@ -22,6 +35,7 @@ import {
   buildAdminProductViewModel,
   buildProductRequestPayload,
   CATALOG_FILTER_OPTIONS,
+  formatCatalogPrice,
   getProductFormValidation,
   handleCatalogImageCandidateFallback,
   normalizeCatalogCategories,
@@ -512,18 +526,21 @@ function AdminProducts() {
       <div className="admin-products-page">
         <div className="admin-products-topbar">
           <div className="admin-products-filters">
-            <label className="admin-products-field">
+            <label className="admin-products-field admin-products-field-search">
               <span>Buscar producto</span>
-              <input
-                type="search"
-                placeholder="Buscar producto"
-                className="admin-products-search"
-                value={searchTerm}
-                onChange={(e) => {
-                  setSearchTerm(e.target.value);
-                  setProductPage(1);
-                }}
-              />
+              <div className="admin-products-search-wrap">
+                <Search size={17} aria-hidden="true" />
+                <input
+                  type="search"
+                  placeholder="Nombre del producto..."
+                  className="admin-products-search"
+                  value={searchTerm}
+                  onChange={(e) => {
+                    setSearchTerm(e.target.value);
+                    setProductPage(1);
+                  }}
+                />
+              </div>
             </label>
 
             <label className="admin-products-field">
@@ -546,7 +563,8 @@ function AdminProducts() {
             </label>
           </div>
 
-          <button className="admin-primary-button" onClick={openAddModal}>
+          <button className="admin-primary-button admin-products-add-btn" onClick={openAddModal}>
+            <Plus size={18} aria-hidden="true" />
             Agregar producto
           </button>
         </div>
@@ -564,68 +582,99 @@ function AdminProducts() {
 
           {!loading && filteredProducts.map((product) => (
             <div className="admin-product-card" key={product.id}>
-              <img
-                src={product.image}
-                alt={product.name}
-                className="admin-product-image"
-                onError={(event) => handleImageFallback(event, product.imageCandidates)}
-              />
+              <div className="admin-product-media">
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  className="admin-product-image"
+                  onError={(event) => handleImageFallback(event, product.imageCandidates)}
+                />
+                <span
+                  className={`admin-product-status ${
+                    isDraftProduct(product)
+                      ? "draft"
+                      : product.status === "Activo"
+                      ? "active"
+                      : "inactive"
+                  }`}
+                >
+                  {product.status}
+                </span>
+              </div>
 
               <div className="admin-product-info">
-                <div className="admin-product-header">
-                  <h3>{product.name}</h3>
-                  <span
-                    className={`admin-product-status ${
-                      isDraftProduct(product)
-                        ? "draft"
-                        : product.status === "Activo"
-                        ? "active"
-                        : "inactive"
-                    }`}
-                  >
-                    {product.status}
-                  </span>
-                </div>
-
-                <p className="admin-product-category">{product.category}</p>
+                <span className="admin-product-category">{product.category}</span>
+                <h3>{product.name}</h3>
+                <p className="admin-product-price">{formatCatalogPrice(product.price)}</p>
 
                 <div className="admin-product-details">
-                  <span>Precio: ${product.price.toFixed(2)}</span>
-                  <span>Stock: {product.stock}</span>
-                  <span>Tipo: {product.typeName}</span>
-                  <span>Tamano: {product.tamano}</span>
-                  <span>Material: {product.material}</span>
+                  <div className="admin-product-detail">
+                    <Package size={15} aria-hidden="true" />
+                    <span>Stock</span>
+                    <strong>{product.stock}</strong>
+                  </div>
+                  <div className="admin-product-detail">
+                    <Tag size={15} aria-hidden="true" />
+                    <span>Tipo</span>
+                    <strong>{product.typeName}</strong>
+                  </div>
+                  <div className="admin-product-detail">
+                    <Ruler size={15} aria-hidden="true" />
+                    <span>Tamaño</span>
+                    <strong>{product.tamano}</strong>
+                  </div>
+                  <div className="admin-product-detail">
+                    <Layers size={15} aria-hidden="true" />
+                    <span>Material</span>
+                    <strong>{product.material}</strong>
+                  </div>
                 </div>
 
                 <div className="admin-product-actions">
                   <button className="admin-product-btn" onClick={() => openEditModal(product)}>
+                    <Pencil size={15} aria-hidden="true" />
                     Editar
                   </button>
-                  <button className="admin-product-btn secondary" onClick={() => openViewModal(product)}>
-                    Ver
-                  </button>
-                  <button
-                    className="admin-product-btn secondary"
-                    onClick={() => handleDuplicateProduct(product)}
-                    disabled={productoEnProceso !== null}
-                  >
-                    {productoEnProceso === product.id ? "Duplicando..." : "Duplicar"}
-                  </button>
+
                   {isDraftProduct(product) && (
                     <button
-                      className="admin-product-btn"
+                      className="admin-product-icon-btn"
+                      title="Publicar en el catálogo"
+                      aria-label="Publicar en el catálogo"
                       onClick={() => handlePublishProduct(product)}
                       disabled={productoEnProceso !== null}
                     >
-                      Publicar
+                      <SendHorizontal size={16} aria-hidden="true" />
                     </button>
                   )}
+
                   <button
-                    className="admin-product-btn danger"
+                    className="admin-product-icon-btn"
+                    title="Ver detalle"
+                    aria-label="Ver detalle"
+                    onClick={() => openViewModal(product)}
+                  >
+                    <Eye size={16} aria-hidden="true" />
+                  </button>
+
+                  <button
+                    className="admin-product-icon-btn"
+                    title="Duplicar producto"
+                    aria-label="Duplicar producto"
+                    onClick={() => handleDuplicateProduct(product)}
+                    disabled={productoEnProceso !== null}
+                  >
+                    <Copy size={16} aria-hidden="true" />
+                  </button>
+
+                  <button
+                    className="admin-product-icon-btn danger"
+                    title="Eliminar producto"
+                    aria-label="Eliminar producto"
                     onClick={() => handleDeleteProduct(product)}
                     disabled={productoEnProceso !== null}
                   >
-                    Eliminar
+                    <Trash2 size={16} aria-hidden="true" />
                   </button>
                 </div>
               </div>
@@ -858,16 +907,47 @@ function AdminProducts() {
               />
 
               <div className="admin-view-product-info">
-                <p><strong>Nombre:</strong> {viewProduct.nombre || "-"}</p>
-                <p><strong>Categoría:</strong> {viewProduct.category || "-"}</p>
-                <p><strong>Tipo:</strong> {viewProduct.typeName || "-"}</p>
-                <p><strong>Tamaño:</strong> {viewProduct.tamano || "-"}</p>
-                <p><strong>Material:</strong> {viewProduct.material || "-"}</p>
-                <p><strong>Precio:</strong> ${viewProduct.price.toFixed(2)}</p>
-                <p><strong>Cantidad disponible:</strong> {viewProduct.cantidadDisponible}</p>
-                <p><strong>Estado:</strong> {viewProduct.estado || "Activo"}</p>
-                <p><strong>Caracteristicas:</strong> {viewProduct.caracteristicas || "-"}</p>
-                <p><strong>Descripción:</strong> {viewProduct.descripcion || "-"}</p>
+                <span className="admin-view-product-category">{viewProduct.category || "-"}</span>
+                <h3 className="admin-view-product-name">{viewProduct.nombre || "-"}</h3>
+                <p className="admin-view-product-price">{formatCatalogPrice(viewProduct.price)}</p>
+
+                {viewProduct.descripcion && (
+                  <p className="admin-view-product-description">{viewProduct.descripcion}</p>
+                )}
+
+                <dl className="admin-view-product-grid">
+                  <div>
+                    <dt>Tipo</dt>
+                    <dd>{viewProduct.typeName || "-"}</dd>
+                  </div>
+                  <div>
+                    <dt>Tamaño</dt>
+                    <dd>{viewProduct.tamano || "-"}</dd>
+                  </div>
+                  <div>
+                    <dt>Material</dt>
+                    <dd>{viewProduct.material || "-"}</dd>
+                  </div>
+                  <div>
+                    <dt>Disponible</dt>
+                    <dd>{viewProduct.cantidadDisponible}</dd>
+                  </div>
+                  <div>
+                    <dt>Estado</dt>
+                    <dd>{viewProduct.estado || "Activo"}</dd>
+                  </div>
+                  <div>
+                    <dt>Archivo de imagen</dt>
+                    <dd>{viewProduct.imagen || "-"}</dd>
+                  </div>
+                </dl>
+
+                {viewProduct.caracteristicas && (
+                  <div className="admin-view-product-features">
+                    <span>Características</span>
+                    <p>{viewProduct.caracteristicas}</p>
+                  </div>
+                )}
               </div>
             </div>
           )}

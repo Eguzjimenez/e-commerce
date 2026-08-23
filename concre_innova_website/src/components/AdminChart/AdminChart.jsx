@@ -2,12 +2,12 @@ import "./AdminChart.css";
 import { useCallback, useId, useMemo, useState } from "react";
 
 const SERIES_COLORS = [
-  "var(--laurel)",
-  "var(--clay)",
-  "var(--forest-500)",
-  "var(--sage)",
-  "var(--terracotta-dark)",
-  "var(--forest-800)",
+  "var(--chart-1)",
+  "var(--chart-2)",
+  "var(--chart-3)",
+  "var(--chart-4)",
+  "var(--chart-5)",
+  "var(--chart-6)",
 ];
 
 function formatValue(value, formatter) {
@@ -481,8 +481,8 @@ export function AreaChart({
       >
         <defs>
           <linearGradient id="adminChartAreaFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="var(--laurel)" stopOpacity="0.38" />
-            <stop offset="100%" stopColor="var(--laurel)" stopOpacity="0.02" />
+            <stop offset="0%" stopColor="var(--chart-1)" stopOpacity="0.4" />
+            <stop offset="100%" stopColor="var(--chart-1)" stopOpacity="0.02" />
           </linearGradient>
         </defs>
 
