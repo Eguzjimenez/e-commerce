@@ -22,7 +22,7 @@
 .admin-orders-select {
   padding: 12px 14px;
   border: 1px solid rgba(175, 192, 213, 0.16);
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   font-size: 0.95rem;
   background: var(--navy-800);
   color: #ffffff;

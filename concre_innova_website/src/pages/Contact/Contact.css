@@ -35,7 +35,7 @@
 
 .contact-state {
   padding: 20px;
-  border-radius: 14px;
+  border-radius: var(--radius-md);
   background: var(--linen);
   color: var(--muted);
   text-align: center;
@@ -198,7 +198,7 @@
 .contact-form input,
 .contact-form textarea {
   border: 1px solid var(--line-strong);
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   padding: 11px 13px;
   font-size: 1rem;
   font-family: inherit;
@@ -225,7 +225,7 @@
   margin-top: 45px;
   padding: 12px 18px;
   border: none;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   background: var(--laurel);
   color: var(--paper);
   font-size: 0.95rem;

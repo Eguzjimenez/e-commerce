@@ -87,7 +87,7 @@
 .history-summary article {
 	background: var(--paper);
 	border: 1px solid var(--line);
-	border-radius: 16px;
+	border-radius: var(--radius-md);
 	padding: 14px 16px;
 }
 
@@ -114,7 +114,7 @@
 	margin-top: 18px;
 	background: var(--paper);
 	border: 1px dashed var(--line-strong);
-	border-radius: 14px;
+	border-radius: var(--radius-md);
 	padding: 20px;
 }
 
@@ -136,7 +136,7 @@
 .history-card {
 	background: var(--paper);
 	border: 1px solid var(--line);
-	border-radius: 16px;
+	border-radius: var(--radius-md);
 	padding: 16px;
 }
 
@@ -211,7 +211,7 @@
 
 .history-state--cancelled {
 	background: #fde7e7;
-	color: #a62121;
+	color: var(--danger);
 }
 
 :root[data-theme="oscuro"] .history-state--pending {
@@ -265,14 +265,14 @@
 	gap: 10px;
 	padding: 10px 12px;
 	border: 1px solid var(--line);
-	border-radius: 10px;
+	border-radius: var(--radius-md);
 }
 
 .history-item-image {
 	width: 68px;
 	height: 68px;
 	flex: none;
-	border-radius: 10px;
+	border-radius: var(--radius-md);
 	background: var(--sage-100);
 }
 

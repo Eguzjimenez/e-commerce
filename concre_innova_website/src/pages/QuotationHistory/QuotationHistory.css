@@ -372,7 +372,7 @@
 }
 
 .quotation-history-actions button.reject {
-  background: #9a3838;
+  background: var(--danger);
 }
 
 .quotation-history-actions button:disabled {

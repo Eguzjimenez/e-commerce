@@ -334,18 +334,36 @@
   margin-top: 18px;
 }
 
+/* Las referencias del cliente son la base para cotizar: se muestran grandes y
+   completas, no como miniaturas recortadas. */
 .admin-quotation-images {
   display: grid;
-  gap: 10px;
-  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   margin-top: 20px;
 }
 
+.admin-quotation-images a {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-muted-soft);
+  cursor: zoom-in;
+  transition: border-color 160ms ease;
+}
+
+.admin-quotation-images a:hover,
+.admin-quotation-images a:focus-visible {
+  border-color: var(--clay);
+  outline: none;
+}
+
 .admin-quotation-images img {
-  aspect-ratio: 4 / 3;
-  border-radius: 6px;
-  object-fit: cover;
+  display: block;
   width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
 }
 
 .admin-quotation-offer-list {

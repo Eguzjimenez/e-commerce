@@ -431,14 +431,14 @@
   text-align: left;
 }
 
-/* La regla global de `input` pisaba el borde; se acota al panel para que el
-   campo use el mismo tono que el resto de la tarjeta. */
+/* El borde del campo usa --line-strong: es un control, y la paleta reserva ese
+   token para cumplir el contraste minimo de 3:1 (WCAG 1.4.11). */
 .catalog-filter-panel .catalog-shop-search {
   width: 100%;
   min-height: 44px;
   padding: 0 12px;
   background: var(--paper);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius-sm);
   color: var(--soil-black);
   font-size: 0.92rem;
