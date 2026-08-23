@@ -242,14 +242,14 @@
   height: 22px;
   border-radius: 50%;
   background: var(--surface-muted);
-  color: var(--forest-700);
+  color: var(--heading);
   font-size: 0.72rem;
   font-weight: 800;
 }
 
 .admin-chart-hbar-row:first-child .admin-chart-hbar-rank {
-  background: var(--chart-1);
-  color: var(--paper);
+  background: var(--accent-fill);
+  color: var(--on-accent);
 }
 
 .admin-chart-hbar-label {
@@ -305,7 +305,7 @@
 }
 
 .admin-chart-hbars-total strong {
-  color: var(--forest-ink);
+  color: var(--heading);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -21,13 +21,21 @@ function Modal({
 }) {
   const dialogRef = useRef(null);
   const previousFocusRef = useRef(null);
+  const onCloseRef = useRef(onClose);
   const titleId = useId();
 
+  // Guardar el cierre en una referencia mantiene estable a requestClose. Si su
+  // identidad cambiara en cada render, el efecto de foco volveria a ejecutarse
+  // mientras se escribe y sacaria el cursor del campo en cada tecla.
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  });
+
   const requestClose = useCallback(() => {
-    if (typeof onClose === "function") {
-      onClose();
+    if (typeof onCloseRef.current === "function") {
+      onCloseRef.current();
     }
-  }, [onClose]);
+  }, []);
 
   useEffect(() => {
     if (!open) {

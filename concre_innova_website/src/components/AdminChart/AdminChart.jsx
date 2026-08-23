@@ -1,5 +1,45 @@
 import "./AdminChart.css";
-import { useCallback, useId, useMemo, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useState } from "react";
+
+/** Ancho de dibujo mientras el contenedor todavia no se ha medido. */
+const ANCHO_INICIAL = 760;
+
+/** Por debajo de este ancho el grafico deja de encogerse. */
+const ANCHO_MINIMO = 320;
+
+/**
+ * Ancho real del contenedor, en pixeles. Dibujar el viewBox con esa medida
+ * hace que una unidad valga un pixel, de modo que las etiquetas conservan el
+ * tamano que declara el CSS. Con el viewBox fijo de 760 el SVG se encogia al
+ * ancho disponible y arrastraba al texto: 8 px en el panel y 5 px en movil.
+ */
+function useAnchoContenedor() {
+  const [nodo, setNodo] = useState(null);
+  const [ancho, setAncho] = useState(ANCHO_INICIAL);
+
+  useEffect(() => {
+    if (!nodo) {
+      return undefined;
+    }
+
+    const medir = () =>
+      setAncho(Math.max(Math.round(nodo.getBoundingClientRect().width), ANCHO_MINIMO));
+
+    medir();
+
+    if (typeof ResizeObserver === "undefined") {
+      window.addEventListener("resize", medir);
+      return () => window.removeEventListener("resize", medir);
+    }
+
+    const observador = new ResizeObserver(medir);
+    observador.observe(nodo);
+
+    return () => observador.disconnect();
+  }, [nodo]);
+
+  return [setNodo, ancho];
+}
 
 const SERIES_COLORS = [
   "var(--chart-1)",
@@ -100,13 +140,14 @@ export function BarChart({
   const tableId = useId();
   const { tooltip, show, hide } = useChartTooltip();
   const [activeIndex, setActiveIndex] = useState(null);
+  const [contenedorRef, ancho] = useAnchoContenedor();
 
   const geometria = useMemo(() => {
     if (items.length === 0) {
       return null;
     }
 
-    const width = 760;
+    const width = ancho;
     const height = 280;
     const paddingLeft = 62;
     const paddingRight = 18;
@@ -148,7 +189,7 @@ export function BarChart({
       barras,
       baseline: paddingTop + innerHeight,
     };
-  }, [items]);
+  }, [items, ancho]);
 
   if (!geometria) {
     return <p className="admin-chart-empty">{emptyMessage}</p>;
@@ -191,7 +232,7 @@ export function BarChart({
   };
 
   return (
-    <div className="admin-chart" onMouseLeave={limpiar}>
+    <div className="admin-chart" ref={contenedorRef} onMouseLeave={limpiar}>
       <svg
         viewBox={`0 0 ${width} ${height}`}
         className="admin-chart-svg"
@@ -297,12 +338,13 @@ export function LineChart({
   const items = useMemo(() => normalizeItems(data), [data]);
   const tableId = useId();
   const { tooltip, show, hide } = useChartTooltip();
+  const [contenedorRef, ancho] = useAnchoContenedor();
 
   if (items.length === 0) {
     return <p className="admin-chart-empty">{emptyMessage}</p>;
   }
 
-  const width = 760;
+  const width = ancho;
   const paddingLeft = 62;
   const paddingRight = 22;
   const paddingTop = 26;
@@ -333,7 +375,7 @@ export function LineChart({
   }));
 
   return (
-    <div className="admin-chart" onMouseLeave={hide}>
+    <div className="admin-chart" ref={contenedorRef} onMouseLeave={hide}>
       <svg
         viewBox={`0 0 ${width} ${height}`}
         className="admin-chart-svg"
@@ -429,12 +471,13 @@ export function AreaChart({
   const items = useMemo(() => normalizeItems(data), [data]);
   const tableId = useId();
   const { tooltip, show, hide } = useChartTooltip();
+  const [contenedorRef, ancho] = useAnchoContenedor();
 
   if (items.length === 0) {
     return <p className="admin-chart-empty">{emptyMessage}</p>;
   }
 
-  const width = 760;
+  const width = ancho;
   const paddingLeft = 78;
   const paddingRight = 34;
   const paddingTop = 36;
@@ -471,7 +514,7 @@ export function AreaChart({
   }));
 
   return (
-    <div className="admin-chart" onMouseLeave={hide}>
+    <div className="admin-chart" ref={contenedorRef} onMouseLeave={hide}>
       <svg
         viewBox={`0 0 ${width} ${height}`}
         className="admin-chart-svg"
@@ -561,41 +604,45 @@ export function AreaChart({
   );
 }
 
+/** Lado del lienzo de la dona; coincide con el tamano que le da el CSS. */
+const DONA_LADO = 148;
+
 export function DonutChart({ percentage, label, caption }) {
   const safePercentage = Math.min(Math.max(Number(percentage) || 0, 0), 100);
-  const radius = 70;
-  const strokeWidth = 18;
+  const centro = DONA_LADO / 2;
+  const radius = 57;
+  const strokeWidth = 15;
   const circumference = 2 * Math.PI * radius;
   const filled = (safePercentage / 100) * circumference;
 
   return (
     <div className="admin-chart-donut">
       <svg
-        viewBox="0 0 180 180"
+        viewBox={`0 0 ${DONA_LADO} ${DONA_LADO}`}
         role="img"
         aria-label={`${label || "Indicador"}: ${safePercentage.toFixed(0)} por ciento`}
       >
         <circle
-          cx="90"
-          cy="90"
+          cx={centro}
+          cy={centro}
           r={radius}
           className="admin-chart-donut-track"
           strokeWidth={strokeWidth}
         />
         <circle
-          cx="90"
-          cy="90"
+          cx={centro}
+          cy={centro}
           r={radius}
           className="admin-chart-donut-value"
           strokeWidth={strokeWidth}
           strokeDasharray={`${filled} ${circumference - filled}`}
-          transform="rotate(-90 90 90)"
+          transform={`rotate(-90 ${centro} ${centro})`}
         />
-        <text x="90" y="86" className="admin-chart-donut-number">
+        <text x={centro} y={centro - 3} className="admin-chart-donut-number">
           {safePercentage.toFixed(0)}%
         </text>
         {label && (
-          <text x="90" y="108" className="admin-chart-donut-label">
+          <text x={centro} y={centro + 19} className="admin-chart-donut-label">
             {label}
           </text>
         )}

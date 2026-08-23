@@ -24,7 +24,7 @@
 
 .admin-chat-sidebar-header p,
 .admin-chat-main-header p {
-  color: #94a3b8;
+  color: var(--muted);
   font-size: 0.95rem;
   line-height: 1.5;
   margin: 8px 0 0;
@@ -72,7 +72,7 @@
 }
 
 .admin-chat-conversation-top span {
-  color: #94a3b8;
+  color: var(--muted);
   font-size: 0.85rem;
 }
 
@@ -209,8 +209,8 @@
 
 .admin-chat-message.admin {
   align-self: flex-end;
-  background: #679477;
-  color: #fffaf3;
+  background: var(--accent-fill);
+  color: var(--on-accent);
 }
 
 .admin-chat-message.bot {
@@ -321,15 +321,15 @@
 }
 
 :root[data-theme="oscuro"] .admin-chat-filters button.active {
-  background: var(--clay);
-  border-color: var(--clay);
-  color: var(--soil-black);
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
+  color: var(--on-accent);
 }
 
 :root[data-theme="oscuro"] .admin-chat-close-button {
   background: rgba(221, 160, 120, 0.2);
   border-color: var(--clay);
-  color: var(--clay);
+  color: var(--accent-text);
 }
 
 :root[data-theme="oscuro"] .admin-chat-input-area textarea {
@@ -343,8 +343,8 @@
 }
 
 :root[data-theme="oscuro"] .admin-chat-input-area .admin-primary-button {
-  background: var(--clay);
-  color: var(--soil-black);
+  background: var(--accent-fill);
+  color: var(--on-accent);
 }
 
 :root[data-theme="oscuro"] .admin-chat-input-area .admin-secondary-button {

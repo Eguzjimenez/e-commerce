@@ -337,7 +337,7 @@
 .catalog-filter-panel-header h2 {
   margin: 0;
   flex: 1;
-  color: var(--forest-ink);
+  color: var(--heading);
   font-family: "DM Sans", system-ui, sans-serif;
   font-size: 1.2rem;
   font-weight: 700;

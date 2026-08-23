@@ -50,7 +50,7 @@
 .register-header h1 {
   margin: 0;
   font-size: clamp(1.6rem, 3.4vw, 2rem);
-  color: var(--forest-ink);
+  color: var(--heading);
 }
 
 :root[data-theme="oscuro"] .register-header h1 {

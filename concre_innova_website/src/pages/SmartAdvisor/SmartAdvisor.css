@@ -156,7 +156,7 @@
 .advisor-welcome-card h2 {
   margin: 0;
   font-size: clamp(1.35rem, 2.6vw, 1.7rem);
-  color: var(--forest-ink);
+  color: var(--heading);
 }
 
 .advisor-welcome-card p {
@@ -219,7 +219,7 @@
 .advisor-step h3 {
   margin: 0 0 3px;
   font-size: 0.9rem;
-  color: var(--forest-ink);
+  color: var(--heading);
 }
 
 .advisor-step p {
@@ -357,7 +357,7 @@
   margin: 0;
   font-size: clamp(1.25rem, 2.6vw, 1.65rem);
   line-height: 1.28;
-  color: var(--forest-ink);
+  color: var(--heading);
 }
 
 .advisor-question-help {
@@ -518,7 +518,7 @@
 .advisor-results-intro h2 {
   margin: 0 0 5px;
   font-size: clamp(1.35rem, 2.8vw, 1.8rem);
-  color: var(--forest-ink);
+  color: var(--heading);
 }
 
 .advisor-results-intro p {
@@ -566,7 +566,7 @@
 }
 
 .advisor-cart-summary strong {
-  color: var(--forest-ink);
+  color: var(--heading);
   font-size: 1.05rem;
 }
 
@@ -586,7 +586,7 @@
 .advisor-group-header h3 {
   margin: 0;
   font-size: clamp(1.1rem, 2.2vw, 1.35rem);
-  color: var(--forest-ink);
+  color: var(--heading);
 }
 
 .advisor-group-header span {
@@ -666,7 +666,7 @@
 
 .advisor-recommendation-body strong {
   margin-top: 4px;
-  color: var(--forest-ink);
+  color: var(--heading);
   font-size: 1.06rem;
 }
 

@@ -363,10 +363,13 @@
 
 .admin-content .status-proceso,
 .admin-content .status-enviado,
+/* Las otras tres familias de distintivo usan su color semantico oscuro
+   (--success, --warning, --danger) y cumplen AA. Esta usaba el verde medio y se
+   quedaba en 3.75:1 sobre su propio fondo tintado. */
 .admin-content .badge-blue,
 .admin-content .badge-gray {
   background: rgba(74, 125, 99, 0.16);
-  color: var(--clay);
+  color: var(--accent-text);
 }
 
 .admin-content .admin-category-btn,
@@ -377,10 +380,10 @@
 .admin-content .action-button,
 .admin-content .admin-reports-actions button {
   min-height: 38px;
-  background: var(--clay);
-  border: 1px solid var(--clay);
+  background: var(--accent-fill);
+  border: 1px solid var(--accent-fill);
   border-radius: var(--radius-md);
-  color: var(--on-dark);
+  color: var(--on-accent);
   cursor: pointer;
   font-weight: 800;
   padding: 0 13px;
@@ -478,8 +481,8 @@
 
 .admin-content .admin-chat-unread,
 .admin-content .statistics-bar-fill {
-  background: var(--clay);
-  color: var(--on-dark);
+  background: var(--accent-fill);
+  color: var(--on-accent);
 }
 
 @media (max-width: 1000px) {

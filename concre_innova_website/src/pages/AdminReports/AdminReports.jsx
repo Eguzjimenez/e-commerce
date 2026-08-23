@@ -12,7 +12,7 @@ import {
 } from "../../services/catalogPresentationService";
 import { getFrequentClients } from "../../services/statisticsService";
 import {
-  buildReportCsv,
+  buildReportSpreadsheet,
   downloadFile,
   getBestSellingProducts,
   getPeriodComparison,
@@ -148,7 +148,9 @@ function AdminReports() {
     }
   };
 
-  const handleExportCsv = () => {
+  // La hoja sale con encabezado, columnas con formato y totales; antes se
+  // descargaban los datos en crudo y Excel ademas dañaba las tildes.
+  const handleExportSpreadsheet = () => {
     if (!reporte || reporte.items.length === 0) {
       Swal.fire({
         icon: "info",
@@ -158,8 +160,12 @@ function AdminReports() {
       return;
     }
 
-    const csv = buildReportCsv(reporte.items);
-    downloadFile(csv, `reporte-ventas-${fechaDesde}-${fechaHasta}.csv`, "text/csv;charset=utf-8");
+    const hoja = buildReportSpreadsheet(reporte.items, { fechaDesde, fechaHasta });
+    downloadFile(
+      hoja,
+      `reporte-ventas-${fechaDesde}-${fechaHasta}.xls`,
+      "application/vnd.ms-excel;charset=utf-8"
+    );
   };
 
   // El reporte sale con encabezado, tabla y totales de la marca, no en crudo.
@@ -323,11 +329,15 @@ function AdminReports() {
             <button type="submit" className="admin-primary-button" disabled={loading}>
               {loading ? "Generando..." : "Generar reporte"}
             </button>
-            <button type="button" className="admin-ghost-button" onClick={handleExportCsv}>
-              Exportar datos (CSV)
+            <button
+              type="button"
+              className="admin-ghost-button"
+              onClick={handleExportSpreadsheet}
+            >
+              Descargar hoja de cálculo
             </button>
             <button type="button" className="admin-ghost-button" onClick={handleExportHtml}>
-              Descargar reporte
+              Descargar reporte (PDF)
             </button>
           </div>
         </form>

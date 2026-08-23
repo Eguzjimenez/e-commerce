@@ -126,17 +126,17 @@
 
 .admin-product-status.active {
   background-color: var(--success);
-  color: var(--on-dark);
+  color: var(--on-accent);
 }
 
 .admin-product-status.inactive {
   background-color: var(--danger);
-  color: var(--on-dark);
+  color: var(--on-accent);
 }
 
 .admin-product-status.draft {
   background-color: var(--warning);
-  color: var(--on-dark);
+  color: var(--on-accent);
 }
 
 .admin-product-info {
@@ -434,7 +434,7 @@
 .admin-view-product-image {
   width: 100%;
   aspect-ratio: 1 / 1;
-  object-fit: contain;
+  object-fit: cover;
   background: var(--surface-muted);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);

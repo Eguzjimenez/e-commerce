@@ -157,7 +157,7 @@
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-md);
   background: var(--clay);
-  color: var(--forest-ink);
+  color: var(--heading);
   font-weight: 700;
   cursor: pointer;
 }
@@ -379,7 +379,7 @@
 .visualizador-producto-thumb {
   width: 60px;
   height: 60px;
-  object-fit: contain;
+  object-fit: cover;
   border-radius: var(--radius-md);
   background: var(--surface-muted-soft);
 }
@@ -498,7 +498,7 @@
 :root[data-theme="oscuro"] .visualizador-upload-button {
   background: var(--laurel);
   border-color: var(--laurel);
-  color: var(--forest-ink);
+  color: var(--heading);
 }
 
 :root[data-theme="oscuro"] .visualizador-panel-acciones button,

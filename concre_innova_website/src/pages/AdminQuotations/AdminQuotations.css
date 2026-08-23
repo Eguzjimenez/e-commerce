@@ -185,7 +185,7 @@
 }
 
 .admin-quotation-amount {
-  color: var(--forest-ink);
+  color: var(--heading);
   display: block;
   font-size: 0.92rem;
   margin-top: 9px;
@@ -338,8 +338,8 @@
    completas, no como miniaturas recortadas. */
 .admin-quotation-images {
   display: grid;
-  gap: 14px;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
   margin-top: 20px;
 }
 
@@ -362,8 +362,9 @@
 .admin-quotation-images img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: contain;
+  max-height: 70vh;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
 }
 
 .admin-quotation-offer-list {
@@ -473,9 +474,9 @@
 
 .admin-primary-button {
   align-items: center;
-  background: var(--clay);
-  border-color: var(--clay);
-  color: var(--on-dark);
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
+  color: var(--on-accent);
   display: inline-flex;
   gap: 8px;
 }
@@ -584,7 +585,7 @@
 
 .admin-quotation-requested,
 .admin-quotation-amount {
-  color: var(--clay);
+  color: var(--accent-text);
 }
 
 .admin-quotation-response textarea::placeholder {
@@ -604,7 +605,7 @@
 .quotation-status.aceptada,
 .quotation-status.aprobada {
   background: var(--surface-muted);
-  color: var(--laurel);
+  color: var(--accent-text);
 }
 
 .quotation-status.rechazada,

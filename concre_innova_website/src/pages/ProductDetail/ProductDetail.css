@@ -81,7 +81,7 @@
 
 .product-detail-info h1 {
   margin: 0;
-  color: var(--forest-ink);
+  color: var(--heading);
   font-size: clamp(1.85rem, 3.6vw, 5.75rem);
   line-height: 1.1;
 }
@@ -109,7 +109,7 @@
 }
 
 .product-detail-price strong {
-  color: var(--forest-ink);
+  color: var(--heading);
   font-family: "DM Sans", system-ui, sans-serif;
   font-size: clamp(1.5rem, 3vw, 2rem);
   font-weight: 800;
@@ -186,7 +186,7 @@
 
 :root[data-theme="oscuro"] .product-visualizer-button:hover {
   background: var(--forest-ink);
-  border-color: var(--forest-ink);
+  border-color: var(--heading);
   color: var(--on-dark);
 }
 
@@ -250,7 +250,7 @@
 
 .product-related-header h2 {
   margin: 0;
-  color: var(--forest-ink);
+  color: var(--heading);
   font-size: clamp(1.6rem, 3.2vw, 2.4rem);
 }
 
@@ -330,7 +330,7 @@
 .product-related-card strong {
   margin-top: auto;
   padding-top: 8px;
-  color: var(--forest-ink);
+  color: var(--heading);
   font-size: clamp(1.12rem, 1.6vw, 1.35rem);
 }
 
