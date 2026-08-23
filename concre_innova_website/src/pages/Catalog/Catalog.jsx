@@ -55,11 +55,14 @@ function Catalog() {
   const navigate = useNavigate();
   const location = useLocation();
   const initialSearchTerm = new URLSearchParams(location.search).get("search") || "";
+  // El inicio enlaza a una categoria concreta: /catalog?categoria=<id>.
+  const initialCategoryId =
+    new URLSearchParams(location.search).get("categoria") || "all";
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [productTypes, setProductTypes] = useState([]);
   const [searchTerm, setSearchTerm] = useState(initialSearchTerm);
-  const [selectedCategoryId, setSelectedCategoryId] = useState("all");
+  const [selectedCategoryId, setSelectedCategoryId] = useState(initialCategoryId);
   const [selectedSortOrder, setSelectedSortOrder] = useState(PRODUCT_SORT_OPTIONS.NONE);
   const [selectedMinPrice, setSelectedMinPrice] = useState(0);
   const [selectedMaxPrice, setSelectedMaxPrice] = useState(0);
@@ -358,9 +361,7 @@ function Catalog() {
       <section className="catalog-collection-header" aria-labelledby="catalog-title">
         <div>
           <span className="catalog-collection-kicker">{activeCategoryName}</span>
-          <h1 id="catalog-title">
-            Catálogo <span>({pagination.totalItems})</span>
-          </h1>
+          <h1 id="catalog-title">Catálogo</h1>
         </div>
 
         <div className="catalog-header-actions">

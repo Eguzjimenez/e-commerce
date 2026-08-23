@@ -287,6 +287,16 @@
   white-space: nowrap;
 }
 
+/* Ingresar, Registro y Carrito van a la esquina superior derecha de la barra,
+   fuera del contenedor centrado. La marca conserva su columna central. */
+@media (min-width: 981px) {
+  .nav-utility-actions {
+    position: absolute;
+    top: 18px;
+    right: clamp(16px, 2.4vw, 44px);
+  }
+}
+
 @media (max-width: 980px) {
   .navbar {
     padding: 14px 0 10px;
