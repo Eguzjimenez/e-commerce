@@ -84,6 +84,18 @@ function Catalog() {
   });
 
   useEffect(() => {
+    if (!location.state?.openAdvisor) {
+      return;
+    }
+
+    setAsesorAbierto(true);
+    navigate(`${location.pathname}${location.search}`, {
+      replace: true,
+      state: null,
+    });
+  }, [location.pathname, location.search, location.state, navigate]);
+
+  useEffect(() => {
     let isMounted = true;
     const abortController = new AbortController();
 

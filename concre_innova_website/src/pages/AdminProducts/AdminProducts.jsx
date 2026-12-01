@@ -30,6 +30,7 @@ import {
   duplicateProduct,
   updateProduct,
   uploadProductImage,
+  validateProductImage,
 } from "../../services/productService";
 import {
   buildAdminProductViewModel,
@@ -294,6 +295,17 @@ function AdminProducts() {
   const handleImageUpload = async (event) => {
     const file = event.target.files?.[0];
     if (!file) {
+      return;
+    }
+
+    const validationError = validateProductImage(file);
+    if (validationError) {
+      event.target.value = "";
+      await Swal.fire({
+        icon: "warning",
+        title: "Archivo no válido",
+        text: validationError,
+      });
       return;
     }
 
@@ -874,7 +886,7 @@ function AdminProducts() {
                   Cargar imagen
                   <input
                     type="file"
-                    accept="image/png,image/jpeg,image/webp,image/gif"
+                    accept=".jpg,.jpeg,.png,image/jpeg,image/png"
                     onChange={handleImageUpload}
                     disabled={imageUploading || saving}
                   />

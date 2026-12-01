@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import {
   Check,
   ChevronLeft,
@@ -54,6 +54,10 @@ function QuotationHistory() {
   const [errorMessage, setErrorMessage] = useState("");
   const [processingDecision, setProcessingDecision] = useState(false);
   const [recarga, setRecarga] = useState(0);
+
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   useEffect(() => {
     const controller = new AbortController();

@@ -16,6 +16,7 @@ import {
 import Swal from "sweetalert2";
 import AdminLayout from "../../components/AdminLayout/AdminLayout";
 import AttendedQuotationsHistory from "../../components/AttendedQuotationsHistory/AttendedQuotationsHistory";
+import { useDebouncedValue } from "../../hooks/useDebouncedValue";
 import { getCatalogProducts } from "../../services/catalogService";
 import { formatCatalogPrice } from "../../services/catalogPresentationService";
 import { formatOrderNumber } from "../../services/orderService";
@@ -83,6 +84,7 @@ function AdminQuotations() {
     search: "",
     status: "",
   });
+  const [searchRevision, setSearchRevision] = useState(0);
   const [quotations, setQuotations] = useState([]);
   const [products, setProducts] = useState([]);
   const [selectedId, setSelectedId] = useState(null);
@@ -96,6 +98,15 @@ function AdminQuotations() {
     hasPreviousPage: false,
     hasNextPage: false,
   });
+  const debouncedSearchInput = useDebouncedValue(searchInput);
+
+  useEffect(() => {
+    setPage(1);
+    setAppliedFilters({
+      search: debouncedSearchInput.trim(),
+      status: statusInput,
+    });
+  }, [debouncedSearchInput, statusInput]);
 
   const selectQuotation = (quotation, availableProducts = products) => {
     setSelectedId(quotation?.idCotizacion ?? null);
@@ -184,7 +195,7 @@ function AdminQuotations() {
     return () => controller.abort();
     // selectQuotation only synchronizes form state with this request.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [appliedFilters.search, appliedFilters.status, page]);
+  }, [appliedFilters.search, appliedFilters.status, page, searchRevision]);
 
   const selectedQuotation = useMemo(
     () =>
@@ -317,6 +328,7 @@ function AdminQuotations() {
   const handleFilterSubmit = (event) => {
     event.preventDefault();
     setPage(1);
+    setSearchRevision((revision) => revision + 1);
     setAppliedFilters({
       search: searchInput.trim(),
       status: statusInput,

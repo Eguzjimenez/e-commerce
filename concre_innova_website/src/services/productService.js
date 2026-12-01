@@ -1,5 +1,24 @@
 import { request } from "./apiClient";
 
+export const PRODUCT_IMAGE_MAX_BYTES = 5 * 1024 * 1024;
+
+export function validateProductImage(file) {
+  const fileName = String(file?.name || "");
+  const fileType = String(file?.type || "").toLowerCase();
+  const hasAllowedExtension = /\.(jpe?g|png)$/i.test(fileName);
+  const hasAllowedType = ["image/jpeg", "image/jpg", "image/png"].includes(fileType);
+
+  if (!file || !hasAllowedExtension || (fileType && !hasAllowedType)) {
+    return "El archivo debe ser una imagen JPG o PNG.";
+  }
+
+  if (file.size > PRODUCT_IMAGE_MAX_BYTES) {
+    return "La imagen no puede superar los 5 MB.";
+  }
+
+  return "";
+}
+
 function extractImagePath(data) {
   if (!data) {
     return "";
@@ -51,6 +70,11 @@ export async function deleteProduct(idProducto) {
 }
 
 export async function uploadProductImage(file) {
+  const validationError = validateProductImage(file);
+  if (validationError) {
+    throw new Error(validationError);
+  }
+
   const endpoints = [
     process.env.REACT_APP_UPLOAD_PRODUCT_IMAGE_PATH,
     "/api/Productos/upload-image",

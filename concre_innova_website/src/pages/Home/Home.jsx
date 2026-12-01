@@ -369,7 +369,11 @@ function Home() {
             El asesor inteligente pregunta por el espacio, la luz y el cuidado
             que puedes dar, y propone las piezas que encajan.
           </p>
-          <Link to={PUBLIC_ROUTES.CATALOG} className="home-button-primary">
+          <Link
+            to={PUBLIC_ROUTES.CATALOG}
+            state={{ openAdvisor: true }}
+            className="home-button-primary"
+          >
             Abrir el asesor
             <ArrowRight size={16} aria-hidden="true" />
           </Link>

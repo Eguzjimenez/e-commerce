@@ -6,6 +6,7 @@ import AdminLayout from "../../components/AdminLayout/AdminLayout";
 import Modal from "../../components/Modal/Modal";
 import PaginationControls from "../../components/PaginationControls/PaginationControls";
 import { useDebouncedValue } from "../../hooks/useDebouncedValue";
+import { getCatalogProducts } from "../../services/catalogService";
 import {
   getCategoriesAdministracion,
   createCategory,
@@ -211,6 +212,71 @@ function AdminCategories() {
   };
 
   const handleDeleteCategory = async (category) => {
+    let associatedProductCount;
+
+    try {
+      const response = await getCatalogProducts({
+        categoryId: Number(category.id),
+        page: 1,
+        pageSize: 1,
+        includeDrafts: true,
+      });
+      associatedProductCount = Array.isArray(response)
+        ? response.length
+        : Number(response?.totalItems);
+
+      if (!Number.isInteger(associatedProductCount) || associatedProductCount < 0) {
+        throw new Error("La API no devolvió el conteo de productos.");
+      }
+    } catch (countError) {
+      await Swal.fire({
+        icon: "error",
+        title: "No se pudo verificar la categoría",
+        text:
+          countError.message ||
+          "No se pudo comprobar cuántos productos pertenecen a la categoría. No se eliminó.",
+      });
+      return;
+    }
+
+    if (associatedProductCount > 0) {
+      if (category.estado !== "Inactivo") {
+        try {
+          await updateCategory(
+            Number(category.id),
+            buildCategoryRequestPayload(
+              {
+                idCategoria: category.id,
+                nombreCategoria: category.name,
+                descripcion: category.descripcion,
+                estado: "Inactivo",
+              },
+              "edit"
+            )
+          );
+          await loadData();
+        } catch (deactivateError) {
+          await Swal.fire({
+            icon: "error",
+            title: "No se pudo desactivar la categoría",
+            text:
+              deactivateError.message ||
+              "No se pudo cambiar la categoría a inactiva. No se eliminó.",
+          });
+          return;
+        }
+      }
+
+      const producto = associatedProductCount === 1 ? "producto pertenece" : "productos pertenecen";
+      const reasignacion = associatedProductCount === 1 ? "ese producto" : "esos productos";
+      await Swal.fire({
+        icon: "warning",
+        title: "No se puede eliminar la categoría",
+        text: `${associatedProductCount} ${producto} a "${category.name}". Reasigna ${reasignacion} a otra categoría antes de eliminarla.`,
+      });
+      return;
+    }
+
     const result = await Swal.fire({
       icon: "warning",
       title: "Eliminar categoría",

@@ -59,15 +59,15 @@ function formatProfileDate(value) {
 
 function formatLastUpdate(value) {
   if (!value) {
-    return "Ultima actualizacion: sin registros";
+    return "Última actualización: sin registros";
   }
 
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) {
-    return "Ultima actualizacion: sin registros";
+    return "Última actualización: sin registros";
   }
 
-  return `Ultima actualizacion: ${date.toLocaleString("es-CR", {
+  return `Última actualización: ${date.toLocaleString("es-CR", {
     day: "2-digit",
     month: "2-digit",
     year: "numeric",
@@ -87,7 +87,7 @@ function formatLastLoginSummary(profile) {
     profile?.lastLoginLocation;
 
   if (!loginDate && !loginLocation) {
-    return "Ultimo inicio de sesion: sin registro reciente";
+    return "Último inicio de sesión: sin registro reciente";
   }
 
   const date = loginDate ? new Date(loginDate) : null;
@@ -101,14 +101,14 @@ function formatLastLoginSummary(profile) {
     })
     : "fecha no disponible";
 
-  const readableLocation = String(loginLocation || "ubicacion no disponible");
-  return `Ultimo inicio de sesion: ${readableDate}, ${readableLocation}`;
+  const readableLocation = String(loginLocation || "ubicación no disponible");
+  return `Último inicio de sesión: ${readableDate}, ${readableLocation}`;
 }
 
 function formatLastLoginSummaryWithFallback(profile, sessionLoginDate) {
   const profileSummary = formatLastLoginSummary(profile);
 
-  if (profileSummary !== "Ultimo inicio de sesion: sin registro reciente") {
+  if (profileSummary !== "Último inicio de sesión: sin registro reciente") {
     return profileSummary;
   }
 
@@ -129,7 +129,7 @@ function formatLastLoginSummaryWithFallback(profile, sessionLoginDate) {
     minute: "2-digit",
   });
 
-  return `Ultimo inicio de sesion: ${readableDate}`;
+  return `Último inicio de sesión: ${readableDate}`;
 }
 
 function MyAccount() {
@@ -280,13 +280,13 @@ function MyAccount() {
       const response = await updateUserInfo(payload);
 
       if (Number(response?.codigo) !== 1) {
-        throw new Error(response?.mensaje || "No se pudo actualizar la informacion.");
+        throw new Error(response?.mensaje || "No se pudo actualizar la información.");
       }
 
       await Swal.fire({
         icon: "success",
-        title: "Informacion actualizada",
-        text: response?.mensaje || "Los cambios se guardaron correctamente.",
+        title: "Información actualizada",
+        text: "Información actualizada correctamente",
         timer: 1600,
         showConfirmButton: false,
       });
@@ -430,7 +430,7 @@ function MyAccount() {
 
                   <div className="my-account-security-grid">
                     <label>
-                      <span>Contrasena actual</span>
+                      <span>Contraseña actual</span>
                       <input
                         type="password"
                         name="contrasenaActual"
@@ -441,7 +441,7 @@ function MyAccount() {
                     </label>
 
                     <label>
-                      <span>Nueva contrasena</span>
+                      <span>Nueva contraseña</span>
                       <input
                         type="password"
                         name="contrasena"
