@@ -52,6 +52,17 @@ export function formatOrderNumber(idPedido) {
   return `PED-${String(numero).padStart(3, "0")}`;
 }
 
+function normalizeAdminOrderSearch(busqueda) {
+  const searchTerm = String(busqueda || "").trim();
+  const orderNumberMatch = searchTerm.match(/^(?:PED\s*-\s*)?(\d+)$/i);
+
+  if (!orderNumberMatch) {
+    return searchTerm;
+  }
+
+  return orderNumberMatch[1].replace(/^0+(?=\d)/, "");
+}
+
 export function isStockItemUnavailable(stockItem) {
   const requestedQuantity = Number(stockItem?.cantidadSolicitada) || 0;
   const availableStock = Number(stockItem?.stockDisponible) || 0;
@@ -127,11 +138,55 @@ export async function getAdminOrders({
   fechaHasta = "",
   pagina = 1,
   tamanoPagina = 10,
+  signal,
 } = {}) {
   const query = new URLSearchParams();
 
-  if (busqueda) {
-    query.set("busqueda", busqueda);
+  const searchTerm = normalizeAdminOrderSearch(busqueda);
+
+  if (/^\d+$/.test(searchTerm) && !fechaDesde && !fechaHasta) {
+    const idPedido = Number(searchTerm);
+
+    if (!Number.isSafeInteger(idPedido) || idPedido <= 0) {
+      return {
+        items: [],
+        totalItems: 0,
+        pageNumber: pagina,
+        pageSize: tamanoPagina,
+      };
+    }
+
+    try {
+      const order = await getAdminOrderDetail(idPedido, { signal });
+      if (!order || Number(order.idPedido) !== idPedido) {
+        throw new Error("El servidor devolvió un pedido distinto al solicitado.");
+      }
+
+      const matchesFilters = !estado || order.estado === estado;
+      const items = pagina === 1 && matchesFilters ? [order] : [];
+
+      return {
+        items,
+        totalItems: items.length,
+        pageNumber: pagina,
+        pageSize: tamanoPagina,
+      };
+    } catch (error) {
+      if (error?.status === 404) {
+        return {
+          items: [],
+          totalItems: 0,
+          pageNumber: pagina,
+          pageSize: tamanoPagina,
+        };
+      }
+
+      throw error;
+    }
+  }
+
+  if (searchTerm) {
+    query.set("busqueda", searchTerm);
   }
 
   if (estado) {
@@ -151,12 +206,14 @@ export async function getAdminOrders({
 
   return request(`/api/Pedidos?${query.toString()}`, {
     method: "GET",
+    signal,
   });
 }
 
-export async function getAdminOrderDetail(idPedido) {
+export async function getAdminOrderDetail(idPedido, { signal } = {}) {
   return request(`/api/Pedidos/${Number(idPedido)}`, {
     method: "GET",
+    signal,
   });
 }
 

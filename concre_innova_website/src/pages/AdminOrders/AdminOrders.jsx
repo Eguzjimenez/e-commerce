@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import AdminLayout from "../../components/AdminLayout/AdminLayout";
 import PaginationControls from "../../components/PaginationControls/PaginationControls";
+import { useDebouncedValue } from "../../hooks/useDebouncedValue";
 import {
   cancelOrder,
   formatOrderNumber,
@@ -42,6 +43,7 @@ function AdminOrders() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [busqueda, setBusqueda] = useState("");
+  const busquedaDiferida = useDebouncedValue(busqueda);
   const [estadoSeleccionado, setEstadoSeleccionado] = useState("Todos");
   const [orderPage, setOrderPage] = useState(1);
   const [pagination, setPagination] = useState({
@@ -58,22 +60,27 @@ function AdminOrders() {
   const [editEstado, setEditEstado] = useState("");
   const [saving, setSaving] = useState(false);
 
-  const loadOrders = useCallback(async (page = orderPage) => {
+  const loadOrders = useCallback(async (page = orderPage, signal) => {
     setLoading(true);
     setError("");
 
     try {
       const response = await getAdminOrders({
-        busqueda,
+        busqueda: busquedaDiferida,
         estado: estadoSeleccionado === "Todos" ? "" : estadoSeleccionado,
         pagina: page,
         tamanoPagina: ADMIN_ORDERS_PAGE_SIZE,
+        signal,
       });
       const pagedOrders = normalizePaginatedResponse(response, page, ADMIN_ORDERS_PAGE_SIZE);
 
       setOrderList(pagedOrders.items);
       setPagination(pagedOrders);
     } catch (loadError) {
+      if (signal?.aborted) {
+        return;
+      }
+
       setError(loadError.message || "No se pudieron cargar los pedidos.");
       setOrderList([]);
       setPagination({
@@ -82,12 +89,17 @@ function AdminOrders() {
         pageSize: ADMIN_ORDERS_PAGE_SIZE,
       });
     } finally {
-      setLoading(false);
+      if (!signal?.aborted) {
+        setLoading(false);
+      }
     }
-  }, [busqueda, estadoSeleccionado, orderPage]);
+  }, [busquedaDiferida, estadoSeleccionado, orderPage]);
 
   useEffect(() => {
-    loadOrders(orderPage);
+    const controller = new AbortController();
+    loadOrders(orderPage, controller.signal);
+
+    return () => controller.abort();
   }, [loadOrders, orderPage]);
 
   const openViewModal = async (order) => {
