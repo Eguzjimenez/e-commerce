@@ -38,6 +38,10 @@ function isOrderLocked(estado) {
   return estado === "Cancelado" || estado === "Entregado";
 }
 
+function isOrderCancellationBlocked(estado) {
+  return estado === "Enviado" || isOrderLocked(estado);
+}
+
 function AdminOrders() {
   const [orderList, setOrderList] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -175,6 +179,10 @@ function AdminOrders() {
   };
 
   const handleCancelOrder = async (order) => {
+    if (isOrderCancellationBlocked(order.estado)) {
+      return;
+    }
+
     const result = await Swal.fire({
       icon: "warning",
       title: "Cancelar pedido",
@@ -290,7 +298,7 @@ function AdminOrders() {
                       <button
                         className="order-action-btn secondary"
                         onClick={() => handleCancelOrder(order)}
-                        disabled={isOrderLocked(order.estado)}
+                        disabled={isOrderCancellationBlocked(order.estado)}
                       >
                         Cancelar
                       </button>

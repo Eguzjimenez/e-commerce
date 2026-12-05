@@ -11,6 +11,7 @@ import { getUserInfo, updateUserInfo } from "../../services/userService";
 import "./MyAccount.css";
 
 const ACCOUNT_AUDIT_STORAGE_KEY = "concre_innova_account_audit";
+const PROFILE_TIME_ZONE = "America/Costa_Rica";
 
 function readAccountAudit() {
   try {
@@ -40,17 +41,49 @@ function storeLastProfileUpdateForUser(userId, value) {
   localStorage.setItem(ACCOUNT_AUDIT_STORAGE_KEY, JSON.stringify(audit));
 }
 
+function parseProfileDate(value) {
+  if (typeof value !== "string") {
+    return new Date(value);
+  }
+
+  const normalizedValue = value.trim();
+  const dateOnlyMatch = normalizedValue.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+
+  if (dateOnlyMatch) {
+    return new Date(
+      Date.UTC(
+        Number(dateOnlyMatch[1]),
+        Number(dateOnlyMatch[2]) - 1,
+        Number(dateOnlyMatch[3]),
+        12
+      )
+    );
+  }
+
+  const hasTimeZone = /(?:Z|[+-]\d{2}:?\d{2})$/i.test(normalizedValue);
+  const millisecondPrecisionValue = normalizedValue.replace(
+    /(\.\d{3})\d+(?=Z$|[+-]\d{2}:?\d{2}$|$)/i,
+    "$1"
+  );
+  const timestamp = hasTimeZone
+    ? millisecondPrecisionValue
+    : `${millisecondPrecisionValue}Z`;
+
+  return new Date(timestamp);
+}
+
 function formatProfileDate(value) {
   if (!value) {
     return "Fecha de registro no disponible";
   }
 
-  const date = new Date(value);
+  const date = parseProfileDate(value);
   if (Number.isNaN(date.getTime())) {
     return "Fecha de registro no disponible";
   }
 
   return `Miembro desde ${date.toLocaleDateString("es-CR", {
+    timeZone: PROFILE_TIME_ZONE,
     day: "2-digit",
     month: "2-digit",
     year: "numeric",

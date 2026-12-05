@@ -98,12 +98,21 @@ function AdminReports() {
       const [reporteResponse, productosResponse, clientesResponse] = await Promise.all([
         getSalesReport({ fechaDesde: desde, fechaHasta: hasta, idCategoria: categoria }),
         getBestSellingProducts({ fechaDesde: desde, fechaHasta: hasta, top: TOP_PRODUCTOS }),
-        getFrequentClients(8),
+        getFrequentClients(8, {
+          fechaDesde: desde,
+          fechaHasta: hasta,
+          idCategoria: categoria,
+        }),
       ]);
 
       setReporte(reporteResponse);
       setProductos(Array.isArray(productosResponse) ? productosResponse : []);
-      setClientesFrecuentes(Array.isArray(clientesResponse) ? clientesResponse : []);
+      setClientesFrecuentes(
+        Number(reporteResponse?.totales?.pedidosTotales) > 0 &&
+          Array.isArray(clientesResponse)
+          ? clientesResponse
+          : []
+      );
     } catch (loadError) {
       setError(loadError.message || "No se pudo generar el reporte de ventas.");
       setReporte(null);
@@ -540,7 +549,7 @@ function AdminReports() {
                     {clientesFrecuentes.length === 0 && (
                       <tr>
                         <td colSpan="5" className="admin-empty-row">
-                          Todavia no hay clientes con compras repetidas.
+                          No hay clientes con compras repetidas en este período.
                         </td>
                       </tr>
                     )}
