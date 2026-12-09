@@ -167,7 +167,7 @@ export async function getAdminOrders({
 
       return {
         items,
-        totalItems: items.length,
+        totalItems: matchesFilters ? 1 : 0,
         pageNumber: pagina,
         pageSize: tamanoPagina,
       };

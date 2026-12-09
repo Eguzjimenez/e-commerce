@@ -7,8 +7,7 @@ import {
   getCatalogProducts,
 } from "../../services/catalogService";
 import PaginationControls from "../../components/PaginationControls/PaginationControls";
-import Modal from "../../components/Modal/Modal";
-import SmartAdvisor from "../SmartAdvisor/SmartAdvisor";
+import AdvisorDialog from "../../components/AdvisorDialog/AdvisorDialog";
 import {
   getFavoriteProductIdsAsync,
   toggleFavorite,
@@ -734,15 +733,10 @@ function Catalog() {
         </div>
       </section>
 
-      <Modal
+      <AdvisorDialog
         open={asesorAbierto}
         onClose={() => setAsesorAbierto(false)}
-        title="Asesor inteligente"
-      >
-        <div className="advisor-in-modal">
-          <SmartAdvisor />
-        </div>
-      </Modal>
+      />
 
       {filterDrawerOpen && (
         <div

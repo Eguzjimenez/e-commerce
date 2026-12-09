@@ -16,8 +16,25 @@ jest.mock("sweetalert2", () => ({
   fire: jest.fn(),
 }));
 
+jest.mock("../../services/catalogService", () => ({
+  ...jest.requireActual("../../services/catalogService"),
+  getCatalogProducts: jest.fn().mockResolvedValue({ items: [] }),
+}));
+jest.mock("../../services/empresaService", () => ({
+  getCompanyInfo: jest.fn().mockResolvedValue({}),
+}));
+
 beforeEach(() => {
   jest.clearAllMocks();
+  window.scrollTo = jest.fn();
+});
+
+test("BUG-002 shows the start of the request immediately after navigating from a scrolled page", async () => {
+  getMyQuotations.mockResolvedValue({ items: [] });
+  render(<QuotationHistory />);
+  expect(window.scrollTo).toHaveBeenCalledWith({ top: 0, left: 0, behavior: "instant" });
+  expect(screen.getByRole("heading", { name: "Carrito de cotización" })).toBeInTheDocument();
+  await waitFor(() => expect(getMyQuotations).toHaveBeenCalled());
 });
 
 test("accepts a responded quotation and sends it to seller review", async () => {

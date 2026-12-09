@@ -14,6 +14,7 @@ import {
 import Swal from "sweetalert2";
 import { PRIVATE_ROUTES, PUBLIC_ROUTES } from "../../routes/routes";
 import ProductModal from "../../components/ProductModal/ProductModal";
+import AdvisorDialog from "../../components/AdvisorDialog/AdvisorDialog";
 import {
   getCatalogCategories,
   getCatalogProducts,
@@ -79,6 +80,7 @@ function Home() {
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [selectedProduct, setSelectedProduct] = useState(null);
+  const [advisorOpen, setAdvisorOpen] = useState(false);
   const [isLoadingProducts, setIsLoadingProducts] = useState(true);
   const [productsError, setProductsError] = useState("");
 
@@ -369,14 +371,14 @@ function Home() {
             El asesor inteligente pregunta por el espacio, la luz y el cuidado
             que puedes dar, y propone las piezas que encajan.
           </p>
-          <Link
-            to={PUBLIC_ROUTES.CATALOG}
-            state={{ openAdvisor: true }}
+          <button
+            type="button"
+            onClick={() => setAdvisorOpen(true)}
             className="home-button-primary"
           >
             Abrir el asesor
             <ArrowRight size={16} aria-hidden="true" />
-          </Link>
+          </button>
         </article>
 
         <article className="home-tool-card is-dark">
@@ -433,6 +435,8 @@ function Home() {
           </article>
         ))}
       </section>
+
+      <AdvisorDialog open={advisorOpen} onClose={() => setAdvisorOpen(false)} />
 
       <ProductModal
         product={selectedProduct}

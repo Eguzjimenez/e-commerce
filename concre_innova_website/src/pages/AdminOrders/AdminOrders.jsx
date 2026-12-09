@@ -76,6 +76,9 @@ function AdminOrders() {
         tamanoPagina: ADMIN_ORDERS_PAGE_SIZE,
         signal,
       });
+      if (signal?.aborted) {
+        return;
+      }
       const pagedOrders = normalizePaginatedResponse(response, page, ADMIN_ORDERS_PAGE_SIZE);
 
       setOrderList(pagedOrders.items);
