@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import Home from "./Home";
 import { getAdvisorQuestionnaire } from "../../services/advisorService";
+import { getCatalogCategories, getCatalogProducts } from "../../services/catalogService";
 
 const mockNavigate = jest.fn();
 jest.mock("react-router-dom", () => ({
@@ -19,6 +20,8 @@ jest.mock("../../services/advisorService", () => ({
 
 beforeEach(() => {
   jest.clearAllMocks();
+  getCatalogCategories.mockResolvedValue([]);
+  getCatalogProducts.mockResolvedValue({ items: [] });
   getAdvisorQuestionnaire.mockResolvedValue({ preguntas: [{
     idPregunta: 1, codigo: "espacio", texto: "¿Dónde colocarás el macetero?",
     opciones: [{ idOpcion: 1, etiqueta: "Interior" }],
@@ -40,8 +43,9 @@ test("BUG-001 opens the real advisor from Home without navigating to the catalog
   expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
 });
 
-test("BUG-002 links custom projects to the page containing the quotation form", () => {
+test("BUG-002 links custom projects to the page containing the quotation form", async () => {
   render(<Home />);
   expect(screen.getByRole("link", { name: "Solicitar cotización" }))
     .toHaveAttribute("href", "/mis-cotizaciones");
+  await screen.findByText("No hay productos destacados disponibles.");
 });

@@ -5,6 +5,8 @@ import {
   getMyQuotations,
 } from "../../services/quotationService";
 import QuotationHistory from "./QuotationHistory";
+import { getCatalogProducts } from "../../services/catalogService";
+import { getCompanyInfo } from "../../services/empresaService";
 
 jest.mock("../../services/quotationService", () => ({
   decideQuotation: jest.fn(),
@@ -27,6 +29,8 @@ jest.mock("../../services/empresaService", () => ({
 beforeEach(() => {
   jest.clearAllMocks();
   window.scrollTo = jest.fn();
+  getCatalogProducts.mockResolvedValue({ items: [] });
+  getCompanyInfo.mockResolvedValue({});
 });
 
 test("BUG-002 shows the start of the request immediately after navigating from a scrolled page", async () => {
