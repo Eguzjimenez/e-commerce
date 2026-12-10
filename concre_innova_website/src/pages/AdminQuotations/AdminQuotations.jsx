@@ -1,3 +1,4 @@
+import PrivateImage, { PrivateFileLink } from "../../components/PrivateImage/PrivateImage";
 import "./AdminQuotations.css";
 import { useEffect, useMemo, useState } from "react";
 import {
@@ -709,18 +710,18 @@ function AdminQuotations() {
             {selectedQuotation.imagenes?.length > 0 && (
               <div className="admin-quotation-images">
                 {selectedQuotation.imagenes.map((image) => (
-                  <a
+                  <PrivateFileLink
                     key={image.rutaArchivo}
                     href={getQuotationImageUrl(image.rutaArchivo)}
                     target="_blank"
                     rel="noreferrer"
                     title="Abrir en tamaño completo"
                   >
-                    <img
+                    <PrivateImage
                       src={getQuotationImageUrl(image.rutaArchivo)}
                       alt={image.nombreOriginal || "Referencia del cliente"}
                     />
-                  </a>
+                  </PrivateFileLink>
                 ))}
               </div>
             )}

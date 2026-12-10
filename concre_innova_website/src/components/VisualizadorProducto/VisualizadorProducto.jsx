@@ -1,3 +1,4 @@
+import { loadImageSource, releaseImageSource } from "../../services/privateFileService";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Stage, Layer, Image as KonvaImage, Transformer } from "react-konva";
 import Swal from "sweetalert2";
@@ -25,7 +26,8 @@ import "./VisualizadorProducto.css";
 
 const TAMANO_MINIMO_EN_LIENZO = 30;
 
-function cargarImagen(url) {
+async function cargarImagen(url) {
+  const source = await loadImageSource(url);
   return new Promise((resolve, reject) => {
     if (!url) {
       reject(new Error("Imagen no disponible"));
@@ -33,9 +35,9 @@ function cargarImagen(url) {
     }
 
     const imagen = new window.Image();
-    imagen.onload = () => resolve(imagen);
-    imagen.onerror = () => reject(new Error("No se pudo cargar la imagen."));
-    imagen.src = url;
+    imagen.onload = () => { releaseImageSource(source); resolve(imagen); };
+    imagen.onerror = () => { releaseImageSource(source); reject(new Error("No se pudo cargar la imagen.")); };
+    imagen.src = source;
   });
 }
 

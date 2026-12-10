@@ -1,3 +1,4 @@
+import { PrivateFileLink } from "../../components/PrivateImage/PrivateImage";
 import "./AdminInvoices.css";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Swal from "sweetalert2";
@@ -461,14 +462,14 @@ function AdminInvoices() {
                       <span>
                         {formatCatalogPrice(pago.monto)}
                         {pago.comprobanteArchivo && (
-                          <a
+                          <PrivateFileLink
                             className="admin-invoice-receipt"
                             href={getInvoiceReceiptUrl(pago.comprobanteArchivo)}
                             target="_blank"
                             rel="noreferrer"
                           >
                             Comprobante
-                          </a>
+                          </PrivateFileLink>
                         )}
                       </span>
                     </li>

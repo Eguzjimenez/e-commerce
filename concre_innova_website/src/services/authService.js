@@ -1,4 +1,4 @@
-import { request } from "./apiClient";
+import { request, API_BASE_URL } from "./apiClient";
 import { ROL_ID_MAP } from "../constants/roles";
 import { isVendorRole } from "../constants/roleAccess";
 import { getCartPayloadForAuth } from "./cartService";
@@ -119,9 +119,17 @@ export async function resetPassword({ recoveryToken, nuevaContrasena }) {
   });
 }
 
-export function logout() {
+export async function logout() {
+  const token = getAuth()?.token;
   localStorage.removeItem(AUTH_STORAGE_KEY);
   notifyAuthChanged();
+  if (token) {
+    try {
+      await fetch(`${API_BASE_URL}/api/Auth/logout`, {
+        method: "POST", headers: { Authorization: `Bearer ${token}` },
+      });
+    } catch { /* The local session is closed even when the server is unreachable. */ }
+  }
 }
 
 export function getAuth() {

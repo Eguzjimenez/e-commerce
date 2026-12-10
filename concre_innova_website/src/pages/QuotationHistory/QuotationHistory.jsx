@@ -1,3 +1,4 @@
+import PrivateImage from "../../components/PrivateImage/PrivateImage";
 import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import {
   Check,
@@ -367,7 +368,7 @@ function QuotationHistory() {
                 {selectedQuotation.imagenes?.length > 0 && (
                   <div className="quotation-history-images">
                     {selectedQuotation.imagenes.map((image) => (
-                      <img
+                      <PrivateImage
                         key={image.rutaArchivo}
                         src={getQuotationImageUrl(image.rutaArchivo)}
                         alt={image.nombreOriginal || "Imagen de referencia"}

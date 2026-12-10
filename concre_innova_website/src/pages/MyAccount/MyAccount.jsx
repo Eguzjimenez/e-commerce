@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { UserRound } from "lucide-react";
 import Swal from "sweetalert2";
-import { getAuth, getUserId } from "../../services/authService";
+import { getAuth, getUserId, logout } from "../../services/authService";
 import { getFavoriteCountAsync } from "../../services/favoriteService";
 import { getMyOrders } from "../../services/orderService";
 import { getMyQuotations } from "../../services/quotationService";
@@ -308,6 +308,7 @@ function MyAccount() {
         correo: form.correo.trim(),
         telefono: form.telefono.trim(),
         contrasena: form.contrasena.trim(),
+        contrasenaActual: form.contrasenaActual,
       };
 
       const response = await updateUserInfo(payload);
@@ -319,11 +320,17 @@ function MyAccount() {
       await Swal.fire({
         icon: "success",
         title: "Información actualizada",
-        text: "Información actualizada correctamente",
+        text: response.reautenticacionRequerida
+          ? "Información actualizada correctamente. Inicia sesión nuevamente."
+          : "Información actualizada correctamente",
         timer: 1600,
         showConfirmButton: false,
       });
 
+      if (response.reautenticacionRequerida) {
+        await logout();
+        return;
+      }
       const nowIso = new Date().toISOString();
       setLocalLastUpdateAt(nowIso);
       storeLastProfileUpdateForUser(userId, nowIso);

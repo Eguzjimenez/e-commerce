@@ -104,7 +104,8 @@ test("blocks the delivery data step until the project details are complete", asy
   fireEvent.click(screen.getByRole("button", { name: /continuar/i }));
   await screen.findByLabelText("Descripción");
 
-  fireEvent.click(screen.getByRole("button", { name: /continuar/i }));
+  // Submit directly to exercise the custom validator as well as native required fields.
+  fireEvent.submit(screen.getByRole("textbox", { name: /Descripci/ }).closest("form"));
 
   await waitFor(() =>
     expect(Swal.fire).toHaveBeenCalledWith(
