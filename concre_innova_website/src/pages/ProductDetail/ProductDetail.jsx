@@ -73,7 +73,7 @@ function ProductDetail() {
           setProduct(null);
           setRelatedProducts([]);
           setVariants([]);
-          setError("No se encontrÃ³ el producto solicitado.");
+          setError("No se encontró el producto solicitado.");
           return;
         }
 
@@ -198,7 +198,7 @@ function ProductDetail() {
         <h1>Producto no disponible</h1>
         <p>{error || "No se pudo mostrar el producto solicitado."}</p>
         <Link to={PUBLIC_ROUTES.CATALOG} className="btn">
-          Ver catÃ¡logo
+          Ver catálogo
         </Link>
       </div>
     );
@@ -219,12 +219,12 @@ function ProductDetail() {
           />
         </div>
 
-        {/* Orden de lectura: quiÃ©n es el producto, cuÃ¡nto cuesta, quÃ© opciÃ³n se
-            elige y quÃ© se puede hacer. La ficha tÃ©cnica queda al final, como
+        {/* Orden de lectura: quién es el producto, cuánto cuesta, qué opción se
+            elige y qué se puede hacer. La ficha técnica queda al final, como
             consulta, en vez de separar el precio de su producto. */}
         <div className="product-detail-info">
           <Link to={PUBLIC_ROUTES.CATALOG} className="product-detail-back">
-            Volver al catÃ¡logo
+            Volver al catálogo
           </Link>
 
           <header className="product-detail-intro">
@@ -277,14 +277,14 @@ function ProductDetail() {
           </div>
 
           <section className="product-detail-sheet">
-            <h2>Ficha tÃ©cnica</h2>
+            <h2>Ficha técnica</h2>
             <dl className="product-detail-specs">
               <div>
-                <dt>CategorÃ­a</dt>
+                <dt>Categoría</dt>
                 <dd>{getCatalogProductCategoryName(product, normalizedCategories)}</dd>
               </div>
               <div>
-                <dt>TamaÃ±o</dt>
+                <dt>Tamaño</dt>
                 <dd>{getCatalogProductAttributeText(selectedVariant || product, "tamano")}</dd>
               </div>
               <div>
@@ -304,7 +304,7 @@ function ProductDetail() {
         <section className="product-related-section container">
           <div className="product-related-header">
             <h2>Productos relacionados</h2>
-            <Link to={PUBLIC_ROUTES.CATALOG}>Ver catÃ¡logo</Link>
+            <Link to={PUBLIC_ROUTES.CATALOG}>Ver catálogo</Link>
           </div>
 
           <div className="product-related-grid">
