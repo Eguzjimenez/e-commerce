@@ -12,7 +12,7 @@ export async function selectProductForCart(product) {
     const available = variants.filter(variant => variant.estaDisponible);
     if (!available.length) throw new Error("No hay presentaciones disponibles para este producto.");
     const result = await Swal.fire({
-      title: `Elige la presentación de ${product.nombre || product.name}`,
+      titleText: `Elige la presentación de ${product.nombre || product.name}`,
       input: "select",
       inputOptions: Object.fromEntries(available.map(variant => [String(variant.idVariante), `${variant.nombreVariante} - ${formatCatalogPrice(variant.precio)}`])),
       inputPlaceholder: "Selecciona una presentación",
