@@ -417,7 +417,9 @@ function Checkout() {
       setReceipt({
         idPedido: response?.idPedido ?? "N/A",
         idUsuario,
-        fecha: new Date().toLocaleString("es-CR"),
+        fecha: new Date(response?.fechaPedido || Date.now()).toLocaleString("es-CR", { timeZone: "America/Costa_Rica" }),
+        estadoPago: metodoSeleccionado.requiereReferencia && !avisoPago ? "En verificacion" : "Pendiente",
+        cliente: [perfil?.nombre, perfil?.apellido].filter(Boolean).join(" "),
         direccionEntrega: direccion,
         metodoPago,
         referencia,

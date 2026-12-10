@@ -553,7 +553,7 @@ export function getFeaturedCatalogProducts(products, limit = 6) {
  * catálogo. Se omiten los valores sin definir para no mostrar campos vacíos.
  */
 export function buildCatalogProductSummary(product) {
-  const atributos = [product?.tamano, product?.material]
+  const atributos = [product?.tieneVariantes ? "Varias presentaciones" : product?.tamano, product?.material]
     .map((valor) => String(valor || "").trim())
     .filter((valor) => valor && valor.toLowerCase() !== "no especificado");
 

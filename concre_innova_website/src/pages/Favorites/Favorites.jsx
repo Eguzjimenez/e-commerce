@@ -1,7 +1,7 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useEffect, useMemo, useState } from "react";
 import Swal from "sweetalert2";
-import { addToCart } from "../../services/cartService";
+
 import {
   getFavorites,
   removeFavorite,
@@ -18,6 +18,7 @@ import "./Favorites.css";
 const FAVORITES_PAGE_SIZE = 12;
 
 function Favorites() {
+  const navigate = useNavigate();
   const [favorites, setFavorites] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
@@ -73,16 +74,8 @@ function Favorites() {
     };
   }, []);
 
-  const handleAddToCart = async (product) => {
-    addToCart(product, 1);
-
-    await Swal.fire({
-      icon: "success",
-      title: "Agregado al carrito",
-      text: `${product.nombre} fue agregado correctamente.`,
-      timer: 1300,
-      showConfirmButton: false,
-    });
+  const handleAddToCart = (product) => {
+    navigate(buildProductDetailRoute(product.idProducto));
   };
 
   const handleRemoveFavorite = async (product) => {
@@ -123,7 +116,7 @@ function Favorites() {
         </div>
 
         <Link to={PUBLIC_ROUTES.CATALOG} className="favorites-catalog-link">
-          Ver catálogo
+          Ver catÃ¡logo
         </Link>
       </section>
 
@@ -153,11 +146,11 @@ function Favorites() {
                   <p>{product.descripcion || "Producto guardado en favoritos."}</p>
                 </div>
 
-                <strong>{formatCatalogPrice(product.precio)}</strong>
+                <strong>Precio de referencia: {formatCatalogPrice(product.precio)}</strong>
 
                 <div className="favorite-actions">
                   <button type="button" onClick={() => handleAddToCart(product)}>
-                    Agregar al carrito
+                    Elegir presentación
                   </button>
                   <button
                     type="button"
@@ -184,9 +177,9 @@ function Favorites() {
       {!isLoading && favorites.length === 0 && (
         <section className="favorites-empty">
           <h2>No tienes favoritos guardados</h2>
-          <p>Explora el catálogo y guarda productos para revisarlos después.</p>
+          <p>Explora el catÃ¡logo y guarda productos para revisarlos despuÃ©s.</p>
           <Link to={PUBLIC_ROUTES.CATALOG} className="btn">
-            Ir al catálogo
+            Ir al catÃ¡logo
           </Link>
         </section>
       )}

@@ -158,7 +158,7 @@ const styles = StyleSheet.create({
     justifyContent: "flex-end",
   },
   totalBox: {
-    width: 220,
+    width: 300,
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
@@ -175,7 +175,7 @@ const styles = StyleSheet.create({
     color: "#66757D",
   },
   total: {
-    fontSize: 17,
+    fontSize: 14,
     fontWeight: "bold",
     color: "#1F4E5F",
   },
@@ -229,10 +229,10 @@ const styles = StyleSheet.create({
 
 function formatearDinero(valor) {
   const numero = Number(valor || 0);
-  return `$${numero.toFixed(2)}`;
+  return `CRC ${numero.toLocaleString("es-CR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
-function DocumentoComprobante({ pedido }) {
+export function DocumentoComprobante({ pedido }) {
   const productos = Array.isArray(pedido?.items) ? pedido.items : [];
 
   const subtotalCalculado = productos.reduce(
@@ -307,16 +307,16 @@ function DocumentoComprobante({ pedido }) {
             </View>
 
             <View style={styles.infoFila}>
-              <Text style={styles.infoLabel}>Tarjeta</Text>
+              <Text style={styles.infoLabel}>Referencia</Text>
               <Text style={styles.infoValor}>
-                {pedido?.last4 ? `•••• ${pedido.last4}` : pedido?.tarjeta ? `•••• ${pedido.tarjeta}` : "-"}
+                {pedido?.referencia || "-"}
               </Text>
             </View>
 
             <View style={styles.infoFila}>
               <Text style={styles.infoLabel}>Estado</Text>
-              <Text style={[styles.infoValor, { color: "#237A57" }]}>
-                {pedido?.estadoPago || "Pagado"}
+              <Text style={styles.infoValor}>
+                {pedido?.estadoPago || "Pendiente"}
               </Text>
             </View>
           </View>
@@ -364,7 +364,7 @@ function DocumentoComprobante({ pedido }) {
             <View>
               <Text style={styles.totalLabel}>SUBTOTAL</Text>
               <Text style={styles.totalLabel}>IVA</Text>
-              <Text style={styles.totalLabel}>TOTAL PAGADO</Text>
+              <Text style={styles.totalLabel}>TOTAL DEL PEDIDO</Text>
             </View>
             <View>
               <Text style={styles.total}>{formatearDinero(subtotal)}</Text>
@@ -375,10 +375,10 @@ function DocumentoComprobante({ pedido }) {
         </View>
 
         <View style={styles.pagoConfirmado}>
-          <Text style={styles.check}>✓</Text>
+          <Text style={styles.check}>i</Text>
           <View>
-            <Text style={styles.pagoTitulo}>Pago confirmado</Text>
-            <Text style={styles.pagoTexto}>La compra fue registrada correctamente.</Text>
+            <Text style={styles.pagoTitulo}>Pedido registrado</Text>
+            <Text style={styles.pagoTexto}>Este comprobante registra el pedido; no confirma un cobro.</Text>
           </View>
         </View>
 

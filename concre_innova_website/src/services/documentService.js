@@ -196,6 +196,7 @@ const ESTADOS_FACTURA = {
   pendiente: "Pendiente",
   vencida: "Vencida",
   revision: "En revisión",
+  anulada: "Anulada",
 };
 
 function construirFactura(factura) {

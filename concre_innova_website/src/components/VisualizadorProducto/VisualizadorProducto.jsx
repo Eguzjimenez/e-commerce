@@ -1,3 +1,4 @@
+import { selectProductForCart } from "../../services/cartSelectionService";
 import { loadImageSource, releaseImageSource } from "../../services/privateFileService";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Stage, Layer, Image as KonvaImage, Transformer } from "react-konva";
@@ -533,7 +534,13 @@ function VisualizadorProducto({ producto, productosRecomendados = [], onClose })
       return;
     }
 
-    items.forEach((item) => {
+    const selectedItems = [];
+    for (const item of items) {
+      const selected = await selectProductForCart(item.producto);
+      if (!selected) return;
+      selectedItems.push({ ...item, producto: selected });
+    }
+    selectedItems.forEach((item) => {
       addToCart(
         {
           idProducto: item.producto.idProducto,
@@ -557,7 +564,7 @@ function VisualizadorProducto({ producto, productosRecomendados = [], onClose })
       icon: "success",
       title: "Productos agregados al carrito",
       text: `${items.length} producto(s) de tu simulación se agregaron por ${formatCatalogPrice(
-        totalSimulacion
+        selectedItems.reduce((total, item) => total + Number(item.producto.precio) * item.cantidad, 0)
       )}.`,
     });
   };

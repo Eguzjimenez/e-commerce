@@ -12,6 +12,7 @@ import Favorites from "../pages/Favorites/Favorites";
 import Cart from "../pages/Cart/Cart";
 import Checkout from "../pages/Checkout/Checkout";
 import History from "../pages/History/History";
+import Notifications from "../pages/Notifications/Notifications";
 import QuotationHistory from "../pages/QuotationHistory/QuotationHistory";
 import MyAccount from "../pages/MyAccount/MyAccount";
 import Contact from "../pages/Contact/Contact";
@@ -39,6 +40,9 @@ import AdminPermissions from "../pages/AdminPermissions/AdminPermissions";
 function AppRoutes() {
   return (
     <Routes>
+      <Route path={PRIVATE_ROUTES.NOTIFICATIONS} element={
+        <ProtectedRoute allowedRoles={ROLE_GROUPS.AUTHENTICATED}><Notifications /></ProtectedRoute>
+      } />
       <Route path={PUBLIC_ROUTES.HOME} element={<Home />} />
         <Route path={PUBLIC_ROUTES.CATALOG} element={<Catalog />} />
         <Route path={PUBLIC_ROUTES.PRODUCT_DETAIL} element={<ProductDetail />} />

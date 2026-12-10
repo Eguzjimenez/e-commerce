@@ -44,6 +44,8 @@ function describirVencimiento(factura) {
     return "Cobrada";
   }
 
+  if (factura.estadoFactura === INVOICE_STATUS.VOID) return "Sin cobro";
+  if (!factura.fechaVencimiento || factura.diasParaVencer == null) return "Sin plazo definido";
   const dias = Number(factura.diasParaVencer);
 
   if (!Number.isFinite(dias)) {
@@ -123,7 +125,7 @@ function AdminInvoices() {
       setDetalle(datos);
       setObservaciones(datos?.observaciones || "");
       setNuevoEstado(
-        datos?.estadoFactura === INVOICE_STATUS.PAID ? "Pendiente" : "Pagada"
+        datos?.estadoPago || "Pendiente"
       );
     } catch (detalleError) {
       setDetalleAbierto(false);
@@ -267,6 +269,7 @@ function AdminInvoices() {
             <span>Desde</span>
             <input
               type="date"
+              max={to || undefined}
               value={from}
               onChange={(event) => cambiarFiltro(() => setFrom(event.target.value))}
             />
@@ -276,6 +279,7 @@ function AdminInvoices() {
             <span>Hasta</span>
             <input
               type="date"
+              min={from || undefined}
               value={to}
               onChange={(event) => cambiarFiltro(() => setTo(event.target.value))}
             />

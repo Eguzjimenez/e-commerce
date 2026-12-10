@@ -708,7 +708,7 @@ function Catalog() {
                       {buildCatalogProductSummary(product) && (
                         <p className="catalog-card-meta">{buildCatalogProductSummary(product)}</p>
                       )}
-                      <strong>{formatCatalogPrice(product.precio)}</strong>
+                      <strong>{product.tieneVariantes ? "Desde " : ""}{formatCatalogPrice(product.precioDesde ?? product.precio)}</strong>
                     </div>
                   </article>
                 );

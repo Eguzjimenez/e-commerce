@@ -8,8 +8,12 @@ import {
 import { isLoggedIn } from "../../services/authService";
 import { addToCart } from "../../services/cartService";
 import SmartAdvisor from "./SmartAdvisor";
+import { selectProductForCart } from "../../services/cartSelectionService";
 
 const mockNavigate = jest.fn();
+jest.mock("../../services/cartSelectionService", () => ({
+  selectProductForCart: jest.fn(async product => product),
+}));
 
 jest.mock(
   "react-router-dom",
@@ -117,6 +121,7 @@ async function completeQuestionnaire() {
 }
 
 beforeEach(() => {
+  selectProductForCart.mockImplementation(async product => product);
   jest.clearAllMocks();
   getAdvisorQuestionnaire.mockResolvedValue(QUESTIONNAIRE);
   generateAdvisorRecommendations.mockResolvedValue(RECOMMENDATIONS);

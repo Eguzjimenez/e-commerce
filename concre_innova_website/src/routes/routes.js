@@ -15,6 +15,7 @@ export function buildProductDetailRoute(idProducto) {
 }
 
 export const PRIVATE_ROUTES = {
+  NOTIFICATIONS: "/notificaciones",
   CART: "/cart",
   CHECKOUT: "/checkout",
   MY_ORDERS: "/mis-pedidos",

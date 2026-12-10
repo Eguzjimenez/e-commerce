@@ -62,6 +62,13 @@ function renderHistory() {
   return render(<History />);
 }
 
+test("cancelled orders do not add to total purchased", async () => {
+  getMyOrders.mockResolvedValue({ pedidos: [{...ORDER, estado:"Cancelado"}] });
+  renderHistory();
+  expect(await screen.findByText("Cancelado")).toBeInTheDocument();
+  expect(screen.getByText(/₡0/)).toBeInTheDocument();
+});
+
 beforeEach(() => {
   jest.clearAllMocks();
   getMyOrders.mockResolvedValue({ exitoso: true, pedidos: [ORDER] });

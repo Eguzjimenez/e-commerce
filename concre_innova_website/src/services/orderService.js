@@ -78,6 +78,7 @@ export function isStockItemUnavailable(stockItem) {
     "insuficiente",
     "no disponible",
     "no_disponible",
+    "variante_requerida",
   ].some((term) => status.includes(term));
 }
 

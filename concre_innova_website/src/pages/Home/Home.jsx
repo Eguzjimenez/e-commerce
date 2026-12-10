@@ -1,3 +1,4 @@
+import { selectProductForCart } from "../../services/cartSelectionService";
 import "./Home.css";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
@@ -149,7 +150,9 @@ function Home() {
   };
 
   const handleAddToCart = async (product) => {
-    addToCart(product, 1);
+    const selected = await selectProductForCart(product);
+    if (!selected) return;
+    addToCart(selected, 1);
 
     await Swal.fire({
       icon: "success",
@@ -330,7 +333,7 @@ function Home() {
 
                   <div className="home-product-footer">
                     <p className="home-product-price">
-                      {formatCatalogPrice(product.precio)}
+                      {product.tieneVariantes ? "Desde " : ""}{formatCatalogPrice(product.precioDesde ?? product.precio)}
                     </p>
                     <span
                       className={`home-product-stock ${getCatalogProductAvailabilityClass(

@@ -52,7 +52,7 @@ function ProductDetail() {
 
       try {
         const relatedProductsRequest = getRelatedCatalogProducts(idProducto).catch(() => []);
-        const variantsRequest = getCatalogProductVariants(idProducto).catch(() => []);
+        const variantsRequest = getCatalogProductVariants(idProducto);
         const [
           productResponse,
           categoriesResponse,
@@ -73,14 +73,15 @@ function ProductDetail() {
           setProduct(null);
           setRelatedProducts([]);
           setVariants([]);
-          setError("No se encontró el producto solicitado.");
+          setError("No se encontrÃ³ el producto solicitado.");
           return;
         }
 
         setProduct(productResponse);
         setRelatedProducts(Array.isArray(relatedProductsResponse) ? relatedProductsResponse : []);
         const normalizedVariants = Array.isArray(variantsResponse) ? variantsResponse : [];
-        const defaultVariant = normalizedVariants.find((variant) => variant.estaDisponible) || normalizedVariants[0];
+        const sortedVariants = [...normalizedVariants].sort((a, b) => Number(a.precio) - Number(b.precio));
+        const defaultVariant = sortedVariants.find((variant) => variant.estaDisponible) || sortedVariants[0];
         setVariants(normalizedVariants);
         setSelectedVariantId(defaultVariant ? String(defaultVariant.idVariante) : "");
         setCategories(Array.isArray(categoriesResponse) ? categoriesResponse : []);
@@ -170,6 +171,12 @@ function ProductDetail() {
 
     return {
       ...product,
+      idVariante: selectedVariant?.idVariante,
+      nombreVariante: selectedVariant?.nombreVariante,
+      tamano: selectedVariant?.tamano || product.tamano,
+      material: selectedVariant?.material || product.material,
+      precio: variantPrice,
+      nombre: variantName,
       imagen: variantImage,
       Imagen: getCatalogProductImage({ ...product, imagen: variantImage }),
       Nombre: variantName,
@@ -191,7 +198,7 @@ function ProductDetail() {
         <h1>Producto no disponible</h1>
         <p>{error || "No se pudo mostrar el producto solicitado."}</p>
         <Link to={PUBLIC_ROUTES.CATALOG} className="btn">
-          Ver catálogo
+          Ver catÃ¡logo
         </Link>
       </div>
     );
@@ -212,12 +219,12 @@ function ProductDetail() {
           />
         </div>
 
-        {/* Orden de lectura: quién es el producto, cuánto cuesta, qué opción se
-            elige y qué se puede hacer. La ficha técnica queda al final, como
+        {/* Orden de lectura: quiÃ©n es el producto, cuÃ¡nto cuesta, quÃ© opciÃ³n se
+            elige y quÃ© se puede hacer. La ficha tÃ©cnica queda al final, como
             consulta, en vez de separar el precio de su producto. */}
         <div className="product-detail-info">
           <Link to={PUBLIC_ROUTES.CATALOG} className="product-detail-back">
-            Volver al catálogo
+            Volver al catÃ¡logo
           </Link>
 
           <header className="product-detail-intro">
@@ -270,19 +277,19 @@ function ProductDetail() {
           </div>
 
           <section className="product-detail-sheet">
-            <h2>Ficha técnica</h2>
+            <h2>Ficha tÃ©cnica</h2>
             <dl className="product-detail-specs">
               <div>
-                <dt>Categoría</dt>
+                <dt>CategorÃ­a</dt>
                 <dd>{getCatalogProductCategoryName(product, normalizedCategories)}</dd>
               </div>
               <div>
-                <dt>Tamaño</dt>
-                <dd>{getCatalogProductAttributeText(product, "tamano")}</dd>
+                <dt>TamaÃ±o</dt>
+                <dd>{getCatalogProductAttributeText(selectedVariant || product, "tamano")}</dd>
               </div>
               <div>
                 <dt>Material</dt>
-                <dd>{getCatalogProductAttributeText(product, "material")}</dd>
+                <dd>{getCatalogProductAttributeText(selectedVariant || product, "material")}</dd>
               </div>
               <div>
                 <dt>Referencia</dt>
@@ -297,7 +304,7 @@ function ProductDetail() {
         <section className="product-related-section container">
           <div className="product-related-header">
             <h2>Productos relacionados</h2>
-            <Link to={PUBLIC_ROUTES.CATALOG}>Ver catálogo</Link>
+            <Link to={PUBLIC_ROUTES.CATALOG}>Ver catÃ¡logo</Link>
           </div>
 
           <div className="product-related-grid">

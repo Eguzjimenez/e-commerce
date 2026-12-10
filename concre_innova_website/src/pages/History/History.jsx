@@ -30,7 +30,7 @@ function formatOrderDate(value) {
   const date = new Date(value);
   return Number.isNaN(date.getTime())
     ? "Fecha no disponible"
-    : date.toLocaleString("es-CR");
+    : date.toLocaleString("es-CR", { timeZone: "America/Costa_Rica" });
 }
 
 function normalizeStatus(value) {
@@ -114,7 +114,7 @@ function History() {
 
   const totalOrders = orders.length;
   const totalAmount = useMemo(
-    () => orders.reduce((sum, order) => sum + (Number(order?.total) || 0), 0),
+    () => orders.filter((order) => !normalizeStatus(order.estado).includes("cancel")).reduce((sum, order) => sum + (Number(order?.total) || 0), 0),
     [orders]
   );
   const totalPages = Math.max(Math.ceil(orders.length / HISTORY_PAGE_SIZE), 1);

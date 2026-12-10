@@ -1,3 +1,4 @@
+import { selectProductForCart } from "../../services/cartSelectionService";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -247,18 +248,9 @@ function SmartAdvisor() {
   };
 
   const handleAddRecommendationToCart = async (product) => {
-    addToCart(
-      {
-        idProducto: product.idProducto,
-        nombre: product.nombre,
-        descripcion: product.descripcion,
-        precio: Number(product.precio) || 0,
-        imagen: product.imagen,
-        tamano: product.tamano,
-        material: product.material,
-      },
-      1
-    );
+    const selected = await selectProductForCart(product);
+    if (!selected) return;
+    addToCart(selected, 1);
 
     const result = await Swal.fire({
       icon: "success",

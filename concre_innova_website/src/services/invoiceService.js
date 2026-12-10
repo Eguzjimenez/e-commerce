@@ -9,6 +9,7 @@ export const INVOICE_STATUS = {
   PENDING: "pendiente",
   OVERDUE: "vencida",
   REVIEW: "revision",
+  VOID: "anulada",
 };
 
 export const INVOICE_STATUS_LABELS = {
@@ -16,6 +17,7 @@ export const INVOICE_STATUS_LABELS = {
   [INVOICE_STATUS.PENDING]: "Pendiente",
   [INVOICE_STATUS.OVERDUE]: "Vencida",
   [INVOICE_STATUS.REVIEW]: "En revisión",
+  [INVOICE_STATUS.VOID]: "Anulada",
 };
 
 export const INVOICE_STATUS_FILTERS = [
@@ -24,6 +26,7 @@ export const INVOICE_STATUS_FILTERS = [
   { value: INVOICE_STATUS.REVIEW, label: "En revisión" },
   { value: INVOICE_STATUS.PENDING, label: "Pendientes" },
   { value: INVOICE_STATUS.PAID, label: "Pagadas" },
+  { value: INVOICE_STATUS.VOID, label: "Anuladas" },
 ];
 
 /** Estados de cobro que el administrador puede asignar. */
@@ -52,7 +55,7 @@ export async function getInvoices({
 } = {}) {
   const params = new URLSearchParams();
 
-  if (String(searchTerm).trim()) params.set("busqueda", String(searchTerm).trim());
+  if (String(searchTerm).trim()) params.set("busqueda", String(searchTerm).trim().replace(/^PED\s*-\s*0*(\d+)$/i, "$1"));
   if (status) params.set("estado", status);
   if (from) params.set("desde", from);
   if (to) params.set("hasta", to);
