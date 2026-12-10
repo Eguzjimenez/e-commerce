@@ -141,3 +141,26 @@ test("an old 401 cannot log out a newly authenticated account", async () => {
   expect(JSON.parse(localStorage.getItem("concre_innova_auth")).idUsuario).toBe(2);
   expect(fetch).toHaveBeenCalledTimes(1);
 });
+
+test("retries a protected request within the same refreshed session", async () => {
+  setSession(1);
+  fetch.mockResolvedValueOnce(createResponse({ok:false,status:401}))
+    .mockResolvedValueOnce({ok:true,json:async()=>({token:"renewed"})})
+    .mockResolvedValueOnce(createResponse({body:'{"ok":true}'}));
+  await expect(request("/api/private")).resolves.toEqual({ok:true});
+  expect(fetch.mock.calls[2][1].headers.Authorization).toBe("Bearer renewed");
+});
+test("does not retry an old operation as a different account after refresh", async () => {
+  setSession(1);
+  const store=Storage.prototype.setItem;
+  jest.spyOn(Storage.prototype,"setItem").mockImplementation(function(key,value) {
+    store.call(this,key,value);
+    if(key==="concre_innova_auth" && value.includes("renewed")) queueMicrotask(()=>setSession(2));
+  });
+  fetch.mockResolvedValueOnce(createResponse({ok:false,status:401}))
+    .mockResolvedValueOnce({ok:true,json:async()=>({token:"renewed"})})
+    .mockResolvedValueOnce(createResponse());
+  await expect(request("/api/private-operation",{method:"POST"})).rejects.toMatchObject({name:"AbortError"});
+  expect(fetch).toHaveBeenCalledTimes(2);
+  expect(JSON.parse(localStorage.getItem("concre_innova_auth")).idUsuario).toBe(2);
+});

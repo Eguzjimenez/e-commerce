@@ -132,6 +132,7 @@ async function request(path, options = {}, reintentado = false) {
     if (response.status === 401 && !skipAuthHeaders) {
       // Un solo intento de renovacion antes de dar la sesion por perdida.
       if (!reintentado && (await tryRefreshSession(identity))) {
+        ensureSession();
         return request(path, options, true);
       }
 
