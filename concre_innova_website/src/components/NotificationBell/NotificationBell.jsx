@@ -41,7 +41,7 @@ function showInstantAlert(notification) {
     toast: true,
     position: "top-end",
     icon: "info",
-    title: notification.titulo,
+    titleText: notification.titulo,
     text: notification.mensaje,
     showConfirmButton: false,
     timer: 6000,

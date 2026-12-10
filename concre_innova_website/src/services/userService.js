@@ -32,13 +32,6 @@ export async function getUserDetail(idUsuario) {
   });
 }
 
-export async function newUser(user) {
-  return await request("/api/Users/NewUser", {
-    method: "POST",
-    body: user,
-  });
-}
-
 export async function updateUser(user) {
   return await request("/api/Users/UpdateUser", {
     method: "PUT",

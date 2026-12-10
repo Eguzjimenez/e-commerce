@@ -98,3 +98,46 @@ test("clears the stored session after an authenticated 401 response", async () =
   expect(authChangeListener).toHaveBeenCalledTimes(1);
   window.removeEventListener("authchange", authChangeListener);
 });
+
+function setSession(id) {
+  localStorage.setItem("concre_innova_auth", JSON.stringify({idUsuario:id,idRol:3,token:`token-${id}`,loggedAt:`login-${id}`}));
+}
+test("does not deliver another account's delayed private response", async () => {
+  setSession(1);
+  let finish;
+  fetch.mockReturnValue(new Promise(resolve => { finish=resolve; }));
+  const pending=request("/api/Users/info/me");
+  const assertion=expect(pending).rejects.toMatchObject({name:"AbortError"});
+  setSession(2);
+  finish(createResponse({body:JSON.stringify({correo:"private@example.test"})}));
+  await assertion;
+  expect(JSON.parse(localStorage.getItem("concre_innova_auth")).idUsuario).toBe(2);
+});
+test("a delayed refresh cannot restore an account after logout", async () => {
+  setSession(1);
+  let finish;
+  let started;
+  const refreshStarted=new Promise(resolve=>{started=resolve;});
+  fetch.mockResolvedValueOnce(createResponse({ok:false,status:401})).mockImplementationOnce(()=>{
+    started(); return new Promise(resolve=>{finish=resolve;});
+  });
+  const pending=request("/api/Users/info/me");
+  const assertion=expect(pending).rejects.toMatchObject({name:"AbortError"});
+  await refreshStarted;
+  localStorage.removeItem("concre_innova_auth");
+  finish({ok:true,json:async()=>({token:"renewed"})});
+  await assertion;
+  expect(localStorage.getItem("concre_innova_auth")).toBeNull();
+});
+test("an old 401 cannot log out a newly authenticated account", async () => {
+  setSession(1);
+  let finish;
+  fetch.mockReturnValue(new Promise(resolve=>{finish=resolve;}));
+  const pending=request("/api/Users/info/me");
+  const assertion=expect(pending).rejects.toMatchObject({name:"AbortError"});
+  setSession(2);
+  finish(createResponse({ok:false,status:401}));
+  await assertion;
+  expect(JSON.parse(localStorage.getItem("concre_innova_auth")).idUsuario).toBe(2);
+  expect(fetch).toHaveBeenCalledTimes(1);
+});

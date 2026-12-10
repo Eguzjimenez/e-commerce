@@ -8,13 +8,10 @@ import {
   getRoles,
   getUserDetail,
   getUserList,
-  newUser,
   updateUser,
 } from "../../services/userService";
 import "./AdminUsers.css";
-import { registerBitacora } from "../../services/bitacoraService";
 import { getAuth } from "../../services/authService";
-import { getPasswordPolicyMessage } from "../../services/passwordPolicyService";
 import { DEFAULT_PAGINATION, normalizePaginatedResponse } from "../../services/paginationService";
 
 const ADMIN_USERS_PAGE_SIZE = 10;
@@ -48,7 +45,6 @@ function AdminUsers() {
   const [isDetailOpen, setIsDetailOpen] = useState(false);
   const [detailLoading, setDetailLoading] = useState(false);
   const [selectedUser, setSelectedUser] = useState(null);
-  const [modalMode, setModalMode] = useState("add");
   const [formData, setFormData] = useState({
     idUsuario: null,
     nombre: "",
@@ -123,23 +119,7 @@ function AdminUsers() {
     return users;
   }, [users]);
 
-  const openAddModal = () => {
-    setModalMode("add");
-    setSelectedUser(null);
-    setFormData({
-      idUsuario: null,
-      nombre: "",
-      apellido: "",
-      correo: "",
-      contrasena: "",
-      telefono: "",
-      idRol: roles.length > 0 ? roles[0].idRol : 3,
-    });
-    setIsModalOpen(true);
-  };
-
   const openEditModal = (user) => {
-    setModalMode("edit");
     setSelectedUser(null);
     setFormData({
       ...user,
@@ -192,80 +172,12 @@ function AdminUsers() {
 
   const handleSaveUser = async (event) => {
     event.preventDefault();
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (!formData.nombre || !formData.apellido || !formData.correo || !formData.telefono) {
-      await Swal.fire({
-        icon: "warning",
-        title: "Datos incompletos",
-        text: "Completa todos los campos obligatorios.",
-      });
-      return;
-    }
-
-    if (!emailPattern.test(formData.correo.trim())) {
-      await Swal.fire({
-        icon: "warning",
-        title: "Correo inválido",
-        text: "Ingresa un correo electrónico válido.",
-      });
-      return;
-    }
-
-    if (!/^\d+$/.test(formData.telefono) || formData.telefono.length === 0) {
-      await Swal.fire({
-        icon: "warning",
-        title: "Teléfono inválido",
-        text: "El teléfono solo puede contener números.",
-      });
-      return;
-    }
-
-    if (modalMode === "add" && !formData.contrasena) {
-      await Swal.fire({
-        icon: "warning",
-        title: "Contraseña requerida",
-        text: "Ingresa una contraseña para el nuevo usuario.",
-      });
-      return;
-    }
-
-    const passwordMessage = modalMode === "add"
-      ? getPasswordPolicyMessage(formData.contrasena)
-      : "";
-
-    if (passwordMessage) {
-      await Swal.fire({
-        icon: "warning",
-        title: "Contraseña inválida",
-        text: passwordMessage,
-      });
-      return;
-    }
-
     try {
-      const payload = { ...formData };
-      if (modalMode === "edit" && !payload.contrasena) {
-        delete payload.contrasena;
-      }
-
-      await (modalMode === "add" ? newUser(payload) : updateUser(payload));
-      const auth = getAuth(); 
-      await registerBitacora({
-        idUsuario:     auth.idUsuario,
-        tablaAfectada: "Usuarios",
-        operacion:     modalMode === "add" ? "INSERT" : "UPDATE",
-        descripcion:   modalMode === "add"
-          ? `Usuario creado: ${formData.correo}`
-          : `Usuario actualizado: ${formData.correo}`,
-      });
+      await updateUser({ idUsuario: formData.idUsuario, idRol: formData.idRol });
       await Swal.fire({
         icon: "success",
-        title: modalMode === "add" ? "Usuario creado" : "Usuario actualizado",
-        text:
-          modalMode === "add"
-            ? "El usuario ha sido creado correctamente."
-            : "Los datos del usuario se han actualizado correctamente.",
+        title: "Rol actualizado",
+        text: "El rol y estado del usuario se actualizaron correctamente.",
       });
       closeModal();
       setUserPage(1);
@@ -363,9 +275,7 @@ function AdminUsers() {
             </select>
           </div>
 
-          <button className="admin-primary-button" onClick={openAddModal}>
-            Agregar usuario
-          </button>
+          <p>Cada persona registra su cuenta y contraseña. Aquí se administran roles y estado.</p>
         </div>
 
         <p className="admin-users-count">
@@ -416,6 +326,7 @@ function AdminUsers() {
                       type="button"
                       className="action-button edit"
                       onClick={() => openEditModal(user)}
+                      disabled={user.idUsuario === getAuth()?.idUsuario}
                     >
                       Editar
                     </button>
@@ -423,7 +334,7 @@ function AdminUsers() {
                       type="button"
                       className="action-button delete"
                       onClick={() => handleDeleteUser(user)}
-                      disabled={user.idRol === 4}
+                      disabled={user.idRol === 4 || user.idUsuario === getAuth()?.idUsuario}
                     >
                       Inactivar
                     </button>
@@ -455,7 +366,7 @@ function AdminUsers() {
             <div className="admin-modal">
               <div className="admin-modal-header">
                 <h2>
-                  {modalMode === "add" ? "Agregar usuario" : "Editar usuario"}
+                  Administrar rol y estado
                 </h2>
                 <button className="modal-close" onClick={closeModal}>
                   x
@@ -466,7 +377,7 @@ function AdminUsers() {
                 <div className="form-row">
                   <label>Nombre</label>
                   <input
-                    name="nombre"
+                    name="nombre" readOnly
                     value={formData.nombre}
                     onChange={handleFormChange}
                     required
@@ -475,7 +386,7 @@ function AdminUsers() {
                 <div className="form-row">
                   <label>Apellido</label>
                   <input
-                    name="apellido"
+                    name="apellido" readOnly
                     value={formData.apellido}
                     onChange={handleFormChange}
                     required
@@ -484,7 +395,7 @@ function AdminUsers() {
                 <div className="form-row">
                   <label>Correo</label>
                   <input
-                    name="correo"
+                    name="correo" readOnly
                     type="email"
                     value={formData.correo}
                     onChange={handleFormChange}
@@ -495,7 +406,7 @@ function AdminUsers() {
                 <div className="form-row">
                   <label>Teléfono</label>
                   <input
-                    name="telefono"
+                    name="telefono" readOnly
                     type="tel"
                     value={formData.telefono}
                     onChange={handleFormChange}
@@ -518,27 +429,12 @@ function AdminUsers() {
                     ))}
                   </select>
                 </div>
-                {modalMode === "add" && (
-                  <div className="form-row">
-                    <label>Contraseña</label>
-                    <input
-                      name="contrasena"
-                      type="password"
-                      value={formData.contrasena}
-                      onChange={handleFormChange}
-                      placeholder="Contraseña"
-                      minLength="8"
-                      required
-                    />
-                  </div>
-                )}
-
                 <div className="modal-actions">
                   <button type="button" className="secondary" onClick={closeModal}>
                     Cancelar
                   </button>
                   <button type="submit" className="admin-primary-button">
-                    {modalMode === "add" ? "Crear usuario" : "Guardar cambios"}
+                    Guardar cambios
                   </button>
                 </div>
               </form>

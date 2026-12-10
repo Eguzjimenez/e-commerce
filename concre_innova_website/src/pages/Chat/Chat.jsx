@@ -189,6 +189,8 @@ function ChatBot() {
       return;
     }
 
+    if (!window.confirm("Al solicitar soporte compartirás el historial de esta conversación con el personal de atención. ¿Deseas continuar?")) return;
+
     try {
       const result = await escalateChatToSupport();
 

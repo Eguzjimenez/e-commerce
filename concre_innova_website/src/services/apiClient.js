@@ -1,7 +1,10 @@
+import { sessionIdentity, assertSession, clearPersonalStorage } from "./sessionIdentity";
 const API_BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:5222";
 const AUTH_STORAGE_KEY = "concre_innova_auth";
 
-function clearExpiredSession() {
+function clearExpiredSession(identity) {
+  assertSession(identity);
+  clearPersonalStorage();
   localStorage.removeItem(AUTH_STORAGE_KEY);
   window.dispatchEvent(new Event("authchange"));
 }
@@ -11,7 +14,8 @@ function clearExpiredSession() {
  * responde 401: antes se cerraba la sesion de inmediato y la persona quedaba
  * fuera a mitad de una tarea.
  */
-async function tryRefreshSession() {
+async function tryRefreshSession(identity) {
+  assertSession(identity);
   const auth = JSON.parse(localStorage.getItem(AUTH_STORAGE_KEY) || "null");
 
   if (!auth?.token) {
@@ -38,6 +42,7 @@ async function tryRefreshSession() {
       return false;
     }
 
+    assertSession(identity);
     localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify({ ...auth, token: data.token }));
     return true;
   } catch {
@@ -76,6 +81,8 @@ function getAuthHeaders() {
 async function request(path, options = {}, reintentado = false) {
   const url = `${API_BASE_URL}${path}`;
   const { skipAuthHeaders = false, ...requestOptions } = options;
+  const identity = sessionIdentity();
+  const ensureSession = () => { if (!skipAuthHeaders) assertSession(identity); };
   const isFormDataBody = requestOptions.body instanceof FormData;
   const baseHeaders = {
     Accept: "application/json",
@@ -110,7 +117,9 @@ async function request(path, options = {}, reintentado = false) {
     );
   }
 
+  ensureSession();
   const responseText = await response.text();
+  ensureSession();
   let data;
 
   try {
@@ -122,11 +131,12 @@ async function request(path, options = {}, reintentado = false) {
   if (!response.ok) {
     if (response.status === 401 && !skipAuthHeaders) {
       // Un solo intento de renovacion antes de dar la sesion por perdida.
-      if (!reintentado && (await tryRefreshSession())) {
+      if (!reintentado && (await tryRefreshSession(identity))) {
         return request(path, options, true);
       }
 
-      clearExpiredSession();
+      ensureSession();
+      clearExpiredSession(identity);
     }
 
     const message =

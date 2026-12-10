@@ -1,4 +1,6 @@
-import { useEffect } from "react";
+import Swal from "sweetalert2";
+import { sessionIdentity } from "./services/sessionIdentity";
+import { Fragment, useEffect, useState } from "react";
 import { BrowserRouter as Router } from "react-router-dom";
 import Navbar from "./components/Navbar/Navbar";
 import Footer from "./components/Footer/Footer";
@@ -9,6 +11,18 @@ import { getStoredTheme } from "./services/preferencesService";
 import { iniciarVigilanciaDeSesion } from "./services/sessionService";
 
 function App() {
+  const [identity, setIdentity] = useState(sessionIdentity);
+  useEffect(() => {
+    const changed = () => setIdentity(sessionIdentity());
+    window.addEventListener("authchange", changed);
+    window.addEventListener("storage", changed);
+    return () => {
+      window.removeEventListener("authchange", changed);
+      window.removeEventListener("storage", changed);
+    };
+  }, []);
+  useEffect(() => { Swal.close(); }, [identity]);
+
   useEffect(() => {
     verifyStoredRecoveryToken();
   }, []);
@@ -34,14 +48,16 @@ function App() {
 
   return (
     <Router>
-      <div className="app-shell">
-        <Navbar />
-        <div className="app-content">
-          <AppRoutes />
+      <Fragment key={identity}>
+        <div className="app-shell">
+          <Navbar />
+          <div className="app-content">
+            <AppRoutes />
+          </div>
+          <Footer />
         </div>
-        <Footer />
-      </div>
-      <ChatBot />
+        <ChatBot />
+      </Fragment>
     </Router>
   );
 }

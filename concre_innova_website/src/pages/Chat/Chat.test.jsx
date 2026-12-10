@@ -32,6 +32,9 @@ jest.mock("../../services/authService", () => ({
   isLoggedIn: jest.fn(),
 }));
 
+beforeEach(() => { jest.spyOn(window, "confirm").mockReturnValue(true); });
+afterEach(() => { jest.restoreAllMocks(); });
+
 function buildBotResponse(overrides = {}) {
   return {
     exitoso: true,
@@ -202,4 +205,15 @@ test("ends the conversation and blocks further writing", async () => {
     await screen.findByText("Conversacion finalizada. Gracias por escribirnos.")
   ).toBeInTheDocument();
   expect(screen.getByPlaceholderText("Conversacion finalizada")).toBeDisabled();
+});
+
+test("does not share chat history when the customer declines consent", async () => {
+  window.confirm.mockReturnValue(false);
+  sendChatMessage.mockResolvedValueOnce(buildBotResponse({sugiereEscalamiento:true}));
+  await openAssistant();
+  fireEvent.change(screen.getByPlaceholderText("Escribe tu pregunta..."),{target:{value:"Necesito ayuda"}});
+  fireEvent.click(screen.getByRole("button",{name:"Enviar"}));
+  fireEvent.click(await screen.findByRole("button",{name:"Hablar con un agente"}));
+  expect(window.confirm).toHaveBeenCalledWith(expect.stringContaining("compartirás el historial"));
+  expect(escalateChatToSupport).not.toHaveBeenCalled();
 });

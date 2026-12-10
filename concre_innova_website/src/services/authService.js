@@ -1,3 +1,4 @@
+import { clearPersonalStorage } from "./sessionIdentity";
 import { request, API_BASE_URL } from "./apiClient";
 import { ROL_ID_MAP } from "../constants/roles";
 import { isVendorRole } from "../constants/roleAccess";
@@ -34,6 +35,7 @@ function extractToken(response) {
 }
 
 export async function login({ correo, contrasena }) {
+  if (getAuth()?.idUsuario) clearPersonalStorage();
   const data = await request("/api/Auth/login", {
     method: "POST",
     body: {
@@ -121,6 +123,7 @@ export async function resetPassword({ recoveryToken, nuevaContrasena }) {
 
 export async function logout() {
   const token = getAuth()?.token;
+  clearPersonalStorage();
   localStorage.removeItem(AUTH_STORAGE_KEY);
   notifyAuthChanged();
   if (token) {

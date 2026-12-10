@@ -38,10 +38,3 @@ export async function reportDeniedAccess(ruta) {
     // El registro es complementario y no debe afectar la navegacion.
   }
 }
-
-export async function registerBitacora({ idUsuario, tablaAfectada, operacion, descripcion }) {
-  return await request("/api/Bitacora/Register", {
-    method: "POST",
-    body: { idUsuario, tablaAfectada, operacion, descripcion },
-  });
-}

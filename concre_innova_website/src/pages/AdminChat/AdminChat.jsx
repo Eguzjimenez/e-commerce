@@ -25,7 +25,6 @@ const EMPTY_SUMMARY = {
 const STATE_FILTERS = [
   { value: "", label: "Todas" },
   { value: CHAT_STATES.ESCALATED, label: "Escaladas" },
-  { value: CHAT_STATES.OPEN, label: "Con el asistente" },
   { value: CHAT_STATES.CLOSED, label: "Finalizadas" },
 ];
 
@@ -254,7 +253,7 @@ function AdminChat() {
         <div className="admin-chat-sidebar">
           <div className="admin-chat-sidebar-header">
             <h2>Conversaciones</h2>
-            <p>Atiende las consultas escaladas por el asistente virtual.</p>
+            <p>Atiende únicamente conversaciones que el cliente decidió compartir con soporte.</p>
 
             <div className="admin-chat-summary" aria-label="Resumen de la bandeja">
               <span className="admin-chat-summary-item pending">

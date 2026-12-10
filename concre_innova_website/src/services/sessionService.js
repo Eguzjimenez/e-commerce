@@ -1,3 +1,4 @@
+import { sessionIdentity, assertSession } from "./sessionIdentity";
 import { request } from "./apiClient";
 import { getAuth, logout } from "./authService";
 
@@ -58,8 +59,10 @@ export async function renovarSesion() {
     return renovacionEnCurso;
   }
 
+  const identity = sessionIdentity();
   renovacionEnCurso = request("/api/Auth/refresh", { method: "POST" })
     .then((respuesta) => {
+      assertSession(identity);
       if (respuesta?.token) {
         guardarToken(respuesta.token);
         return true;
@@ -79,6 +82,7 @@ export async function renovarSesion() {
  * que venza y solo cierra sesión tras un rato real de inactividad.
  */
 export function iniciarVigilanciaDeSesion() {
+  window.addEventListener("authchange", registrarActividad);
   const eventos = ["click", "keydown", "pointerdown", "scroll"];
   eventos.forEach((evento) =>
     window.addEventListener(evento, registrarActividad, { passive: true })
@@ -104,6 +108,7 @@ export function iniciarVigilanciaDeSesion() {
   }, 60 * 1000);
 
   return () => {
+    window.removeEventListener("authchange", registrarActividad);
     window.clearInterval(intervalo);
     eventos.forEach((evento) =>
       window.removeEventListener(evento, registrarActividad)
